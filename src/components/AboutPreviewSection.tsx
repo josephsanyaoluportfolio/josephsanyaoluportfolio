@@ -25,7 +25,7 @@ const AboutPreviewSection = () => {
 
       <div className="flex flex-wrap gap-2 mb-8">
         {skills.map((skill) => (
-          <Badge key={skill} variant="secondary" className="font-sans text-xs px-3 py-1">
+          <Badge key={skill} variant="secondary" className="font-sans text-xs px-3 py-1 rounded-full">
             {skill}
           </Badge>
         ))}
@@ -37,7 +37,7 @@ const AboutPreviewSection = () => {
 
       <Link
         to="/about"
-        className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all font-sans"
+        className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-[hsl(220,80%,55%)] hover:gap-3 transition-all font-sans"
       >
         Learn More About Me <ArrowRight size={14} />
       </Link>

@@ -30,8 +30,8 @@ const HeroSection = () => {
         </div>
 
         <div className="flex-shrink-0">
-          <div className="w-40 h-40 md:w-48 md:h-48 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <span className="text-4xl font-serif text-muted-foreground">JS</span>
+          <div className="w-72 h-72 md:w-80 md:h-80 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <span className="text-6xl font-serif text-muted-foreground">JS</span>
           </div>
         </div>
       </div>

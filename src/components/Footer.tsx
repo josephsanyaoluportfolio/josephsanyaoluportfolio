@@ -12,16 +12,16 @@ const Footer = () => {
 
           <div className="flex gap-8">
             <div className="flex flex-col gap-2">
-              <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Home</Link>
-              <Link to="/work" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Work</Link>
-              <Link to="/about" className="text-sm text-muted-foreground hover:text-foreground transition-colors">About</Link>
-              <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contact</Link>
+              <Link to="/" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">Home</Link>
+              <Link to="/work" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">Work</Link>
+              <Link to="/about" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">About</Link>
+              <Link to="/contact" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">Contact</Link>
             </div>
 
             <div className="flex flex-col gap-2">
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">LinkedIn</a>
-              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Behance</a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">LinkedIn</a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">Behance</a>
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-[hsl(220,80%,55%)] transition-colors">GitHub</a>
             </div>
           </div>
         </div>
