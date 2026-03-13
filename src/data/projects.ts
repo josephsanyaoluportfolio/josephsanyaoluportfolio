@@ -76,39 +76,11 @@ export const projects: Project[] = [
     outcomeReflection: "Platform onboarded 150+ vendors in the first month. Customer satisfaction scores averaged 4.6/5. The integrated approach reduced vendor order management time by 60%. Reflection: designing for two distinct user groups requires constant balancing of competing needs."
   },
   {
-    slug: "shooty-referral",
-    title: "Shooty Referral System",
-    category: "Growth & Engagement",
-    description: "A gamified referral system designed to drive organic user acquisition and reward loyal customers.",
-    featured: true,
-    role: "Product Designer",
-    timeline: "4 months",
-    tags: ["Mobile App", "Gamification", "Growth"],
-    overview: "Shooty's referral system was designed to transform existing users into brand advocates through a gamified reward structure that makes sharing feel rewarding and fun.",
-    problemGoal: "The platform had strong retention but low organic growth. The goal was to design a referral system that felt natural within the user experience and motivated sharing without being intrusive.",
-    roleDetail: "Product Designer — owned the complete referral flow design, from initial concept through A/B testing and optimization.",
-    researchInsights: [
-      "Users were willing to refer but found existing share mechanisms too complex",
-      "Tiered rewards performed better than flat-rate incentives in competitor analysis",
-      "Social proof (showing how many friends joined) increased referral completion by 25%",
-      "Users preferred in-app sharing over external link copying"
-    ],
-    designExploration: "Explored 5 different referral flow concepts from simple share buttons to full gamified dashboards. Wireframed and prototyped 3 finalists. Conducted A/B tests on reward visualization approaches.",
-    finalSolution: "A milestone-based referral dashboard integrated into the main app experience. Users can track referrals, see rewards progress, and share via multiple channels with pre-crafted messages. Visual celebrations mark each milestone.",
-    keyDecisions: [
-      "Integrated referral prompts at natural user journey touchpoints",
-      "Designed visual progress indicators to encourage continued sharing",
-      "Created personalized referral messages to increase conversion",
-      "Built in social proof elements showing community participation"
-    ],
-    outcomeReflection: "Referral-driven signups increased by 180% in 3 months. The average user referred 2.3 friends compared to 0.4 before. Key insight: making progress visible and celebrating small wins drives sustained engagement better than large one-time rewards."
-  },
-  {
     slug: "lms-admin",
     title: "LMS Admin Portal & Course Cloning",
-    category: "EdTech",
+    category: "SaaS & EdTech",
     description: "An admin portal for learning management with a powerful course cloning feature to streamline content creation.",
-    featured: false,
+    featured: true,
     role: "Product Designer",
     timeline: "5 months",
     tags: ["Web App", "Dashboard", "Education"],
@@ -132,9 +104,37 @@ export const projects: Project[] = [
     outcomeReflection: "Course creation time reduced by 75%, exceeding the initial goal. Admin satisfaction scores increased from 3.2 to 4.7 out of 5. The cloning feature became the most-used admin function within 2 months of launch."
   },
   {
+    slug: "shooty-referral",
+    title: "Shooty Referral System",
+    category: "Growth & Engagement",
+    description: "A gamified referral system designed to drive organic user acquisition and reward loyal customers.",
+    featured: false,
+    role: "Product Designer",
+    timeline: "4 months",
+    tags: ["Mobile App", "Gamification", "Growth"],
+    overview: "Shooty's referral system was designed to transform existing users into brand advocates through a gamified reward structure that makes sharing feel rewarding and fun.",
+    problemGoal: "The platform had strong retention but low organic growth. The goal was to design a referral system that felt natural within the user experience and motivated sharing without being intrusive.",
+    roleDetail: "Product Designer — owned the complete referral flow design, from initial concept through A/B testing and optimization.",
+    researchInsights: [
+      "Users were willing to refer but found existing share mechanisms too complex",
+      "Tiered rewards performed better than flat-rate incentives in competitor analysis",
+      "Social proof (showing how many friends joined) increased referral completion by 25%",
+      "Users preferred in-app sharing over external link copying"
+    ],
+    designExploration: "Explored 5 different referral flow concepts from simple share buttons to full gamified dashboards. Wireframed and prototyped 3 finalists. Conducted A/B tests on reward visualization approaches.",
+    finalSolution: "A milestone-based referral dashboard integrated into the main app experience. Users can track referrals, see rewards progress, and share via multiple channels with pre-crafted messages. Visual celebrations mark each milestone.",
+    keyDecisions: [
+      "Integrated referral prompts at natural user journey touchpoints",
+      "Designed visual progress indicators to encourage continued sharing",
+      "Created personalized referral messages to increase conversion",
+      "Built in social proof elements showing community participation"
+    ],
+    outcomeReflection: "Referral-driven signups increased by 180% in 3 months. The average user referred 2.3 friends compared to 0.4 before. Key insight: making progress visible and celebrating small wins drives sustained engagement better than large one-time rewards."
+  },
+  {
     slug: "yelen",
     title: "Yelen",
-    category: "Social Impact",
+    category: "Mobile Product",
     description: "A platform connecting communities with essential services and resources, designed for accessibility and impact.",
     featured: false,
     role: "Lead Product Designer",
@@ -158,6 +158,34 @@ export const projects: Project[] = [
       "Designed for low-end devices with limited processing power"
     ],
     outcomeReflection: "Platform reached 10,000+ users across 3 communities in the pilot phase. Service discovery time reduced by 80%. The project reinforced that inclusive design isn't about adding accommodations—it's about designing from the margins to benefit everyone."
+  },
+  {
+    slug: "vibed-eu",
+    title: "Vibed EU",
+    category: "SocialTech",
+    description: "A roommate matching and social platform enabling users to find compatible living partners through smart matching, calls, and chats.",
+    featured: false,
+    role: "Product Designer",
+    timeline: "5 months",
+    tags: ["Mobile App", "Social", "Matching"],
+    overview: "Vibed EU is a social platform designed to help people find compatible roommates through intelligent matching algorithms, real-time chat, and video calls — making the roommate search less stressful and more human.",
+    problemGoal: "Finding a compatible roommate is stressful and often relies on shallow listings. The goal was to design a platform that goes beyond basic filters to match people based on lifestyle compatibility and communication preferences.",
+    roleDetail: "Product Designer — responsible for the end-to-end design of the matching flow, chat experience, and call interface.",
+    researchInsights: [
+      "72% of users said previous roommate platforms lacked personality-based matching",
+      "Video calls before committing to a roommate reduced conflict rates by 45%",
+      "Users valued lifestyle compatibility (sleep schedule, cleanliness) over location alone",
+      "In-app messaging with icebreaker prompts increased first-message rates by 60%"
+    ],
+    designExploration: "Explored swipe-based, questionnaire-based, and profile-browsing matching models. Tested 3 onboarding variations with 15 participants. Iterated on the chat interface to balance casual conversation with structured roommate compatibility questions.",
+    finalSolution: "A compatibility-first matching system with detailed lifestyle profiles, smart match scores, in-app messaging with icebreakers, and integrated video calls. The design prioritizes trust-building before commitment.",
+    keyDecisions: [
+      "Chose compatibility scoring over simple swiping for deeper matches",
+      "Integrated video calls directly into the matching flow",
+      "Designed icebreaker prompts to reduce first-message anxiety",
+      "Built verification badges to increase trust between potential roommates"
+    ],
+    outcomeReflection: "Match acceptance rate reached 68% compared to industry average of 30%. User satisfaction with roommate compatibility scored 4.5/5. Key learning: social products succeed when they reduce friction in vulnerable interactions."
   }
 ];
 
@@ -173,28 +201,28 @@ export const additionalWork: AdditionalWork[] = [
   {
     slug: "motobills",
     title: "Motobills",
-    category: "Utility",
+    category: "Fintech & Utility",
     description: "A bill management and payment tracking application that helps users stay on top of recurring expenses.",
     liveUrl: "https://example.com/motobills"
   },
   {
     slug: "parkt",
     title: "ParkT App",
-    category: "Transportation",
+    category: "PropTech & Transportation",
     description: "A smart parking solution that helps drivers find, reserve, and pay for parking spots in urban areas.",
     liveUrl: "https://example.com/parkt"
   },
   {
     slug: "ywb-halal",
     title: "YWB Halal Certified",
-    category: "Food & Lifestyle",
+    category: "Food & Restaurants",
     description: "A certification and discovery platform helping consumers find verified halal products and restaurants.",
     liveUrl: "https://example.com/ywb-halal"
   },
   {
     slug: "yelen-live",
     title: "Yelen",
-    category: "Social Impact",
+    category: "Mobile Product",
     description: "A live community platform connecting underserved populations with essential services and support networks.",
     liveUrl: "https://example.com/yelen"
   }
