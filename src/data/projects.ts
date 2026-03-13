@@ -4,10 +4,13 @@ export interface Project {
   category: string;
   description: string;
   featured: boolean;
+  role: string;
+  timeline: string;
+  tags: string[];
   liveUrl?: string;
   overview: string;
   problemGoal: string;
-  role: string;
+  roleDetail: string;
   researchInsights: string[];
   designExploration: string;
   finalSolution: string;
@@ -17,14 +20,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "paytal",
+    slug: "paytal-fintech",
     title: "Paytal Fintech App",
     category: "Fintech",
     description: "A seamless mobile payment platform enabling users to send, receive, and manage funds with ease across borders.",
     featured: true,
+    role: "Lead Product Designer",
+    timeline: "6 months",
+    tags: ["Mobile App", "iOS", "Android", "Finance"],
     overview: "Paytal is a fintech application designed to simplify digital payments and financial management for users across emerging markets. The app focuses on speed, security, and accessibility.",
     problemGoal: "Users in emerging markets struggle with complex payment flows and lack trust in digital financial platforms. The goal was to design a frictionless payment experience that builds confidence and encourages adoption.",
-    role: "Lead Product Designer — responsible for end-to-end design from research through to final handoff, collaborating closely with engineering and product teams.",
+    roleDetail: "Lead Product Designer — responsible for end-to-end design from research through to final handoff, collaborating closely with engineering and product teams.",
     researchInsights: [
       "78% of target users had experienced failed transactions on other platforms",
       "Trust indicators and transaction confirmations were the top requested features",
@@ -42,14 +48,17 @@ export const projects: Project[] = [
     outcomeReflection: "The redesigned payment flow reduced transaction abandonment by 35% and increased daily active users by 22% within the first quarter. Key learning: simplicity and trust signals are more impactful than feature density in fintech."
   },
   {
-    slug: "ecobank",
+    slug: "ecobank-ecommerce",
     title: "EcoBank E-commerce Platform",
     category: "E-commerce",
     description: "A comprehensive e-commerce platform connecting local vendors with customers, featuring integrated payment solutions.",
     featured: true,
+    role: "Product Designer",
+    timeline: "8 months",
+    tags: ["Web App", "Marketplace", "Payments"],
     overview: "EcoBank is an e-commerce platform designed to empower local vendors by providing them with a digital storefront and integrated payment processing, making online selling accessible and profitable.",
     problemGoal: "Local vendors lacked affordable, easy-to-use e-commerce tools. Customers wanted a trustworthy local marketplace. The goal was to bridge this gap with a platform that serves both sides effectively.",
-    role: "Product Designer — led the UX/UI design for the customer-facing marketplace and vendor dashboard, working with a cross-functional team of 8.",
+    roleDetail: "Product Designer — led the UX/UI design for the customer-facing marketplace and vendor dashboard, working with a cross-functional team of 8.",
     researchInsights: [
       "Vendors spent an average of 3 hours daily managing orders across multiple channels",
       "Customers abandoned carts 60% of the time due to unclear shipping information",
@@ -67,14 +76,17 @@ export const projects: Project[] = [
     outcomeReflection: "Platform onboarded 150+ vendors in the first month. Customer satisfaction scores averaged 4.6/5. The integrated approach reduced vendor order management time by 60%. Reflection: designing for two distinct user groups requires constant balancing of competing needs."
   },
   {
-    slug: "shooty",
+    slug: "shooty-referral",
     title: "Shooty Referral System",
     category: "Growth & Engagement",
     description: "A gamified referral system designed to drive organic user acquisition and reward loyal customers.",
     featured: true,
+    role: "Product Designer",
+    timeline: "4 months",
+    tags: ["Mobile App", "Gamification", "Growth"],
     overview: "Shooty's referral system was designed to transform existing users into brand advocates through a gamified reward structure that makes sharing feel rewarding and fun.",
     problemGoal: "The platform had strong retention but low organic growth. The goal was to design a referral system that felt natural within the user experience and motivated sharing without being intrusive.",
-    role: "Product Designer — owned the complete referral flow design, from initial concept through A/B testing and optimization.",
+    roleDetail: "Product Designer — owned the complete referral flow design, from initial concept through A/B testing and optimization.",
     researchInsights: [
       "Users were willing to refer but found existing share mechanisms too complex",
       "Tiered rewards performed better than flat-rate incentives in competitor analysis",
@@ -97,9 +109,12 @@ export const projects: Project[] = [
     category: "EdTech",
     description: "An admin portal for learning management with a powerful course cloning feature to streamline content creation.",
     featured: false,
+    role: "Product Designer",
+    timeline: "5 months",
+    tags: ["Web App", "Dashboard", "Education"],
     overview: "The LMS Admin Portal provides educational administrators with powerful tools to manage courses, students, and content. The course cloning feature allows rapid creation of new courses from existing templates.",
     problemGoal: "Administrators spent excessive time recreating similar courses from scratch. The goal was to design a cloning feature that preserved course structure while allowing easy customization, reducing course creation time by 70%.",
-    role: "Product Designer — responsible for the admin portal UX and the course cloning feature, collaborating with education specialists and developers.",
+    roleDetail: "Product Designer — responsible for the admin portal UX and the course cloning feature, collaborating with education specialists and developers.",
     researchInsights: [
       "Admins created an average of 15 similar courses per semester",
       "Manual course creation took 4-6 hours per course",
@@ -122,9 +137,12 @@ export const projects: Project[] = [
     category: "Social Impact",
     description: "A platform connecting communities with essential services and resources, designed for accessibility and impact.",
     featured: false,
+    role: "Lead Product Designer",
+    timeline: "7 months",
+    tags: ["Mobile App", "Accessibility", "Social Good"],
     overview: "Yelen is a social impact platform that connects underserved communities with essential services, resources, and information. The name means 'light' in Bambara, reflecting the platform's mission to illuminate pathways to support.",
     problemGoal: "Communities lacked a centralized, accessible platform to discover and access essential services. The goal was to create an inclusive digital solution that works across literacy levels and device capabilities.",
-    role: "Lead Product Designer — led design strategy and execution, conducted field research, and worked with NGO partners to ensure cultural sensitivity and accessibility.",
+    roleDetail: "Lead Product Designer — led design strategy and execution, conducted field research, and worked with NGO partners to ensure cultural sensitivity and accessibility.",
     researchInsights: [
       "40% of target users had limited literacy, requiring visual-first navigation",
       "Offline access was critical as internet connectivity was intermittent",
@@ -143,7 +161,15 @@ export const projects: Project[] = [
   }
 ];
 
-export const additionalWork = [
+export interface AdditionalWork {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  liveUrl?: string;
+}
+
+export const additionalWork: AdditionalWork[] = [
   {
     slug: "motobills",
     title: "Motobills",
@@ -157,6 +183,20 @@ export const additionalWork = [
     category: "Transportation",
     description: "A smart parking solution that helps drivers find, reserve, and pay for parking spots in urban areas.",
     liveUrl: "https://example.com/parkt"
+  },
+  {
+    slug: "ywb-halal",
+    title: "YWB Halal Certified",
+    category: "Food & Lifestyle",
+    description: "A certification and discovery platform helping consumers find verified halal products and restaurants.",
+    liveUrl: "https://example.com/ywb-halal"
+  },
+  {
+    slug: "yelen-live",
+    title: "Yelen",
+    category: "Social Impact",
+    description: "A live community platform connecting underserved populations with essential services and support networks.",
+    liveUrl: "https://example.com/yelen"
   }
 ];
 

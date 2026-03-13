@@ -14,23 +14,27 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
+  const isActive = (to: string) => {
+    if (to === "/") return location.pathname === "/";
+    return location.pathname.startsWith(to);
+  };
+
   return (
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="font-serif text-xl font-semibold text-foreground tracking-tight">
+        <Link to="/" className="font-serif text-xl font-semibold text-foreground tracking-tight hover:text-[hsl(220,80%,55%)] transition-colors">
           Joseph Sanyaolu
         </Link>
 
-        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-foreground",
-                location.pathname === link.to
-                  ? "text-foreground"
+                "text-sm font-medium transition-colors relative pb-1 hover:text-[hsl(220,80%,55%)]",
+                isActive(link.to)
+                  ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[hsl(220,80%,55%)] after:rounded-full"
                   : "text-muted-foreground"
               )}
             >
@@ -39,9 +43,8 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* Mobile Toggle */}
         <button
-          className="md:hidden text-foreground"
+          className="md:hidden text-foreground hover:text-[hsl(220,80%,55%)] transition-colors"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -49,7 +52,6 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Nav */}
       {mobileOpen && (
         <div className="md:hidden border-t border-border bg-background px-6 py-4 space-y-3">
           {navLinks.map((link) => (
@@ -58,10 +60,10 @@ const Navbar = () => {
               to={link.to}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "block text-sm font-medium transition-colors",
-                location.pathname === link.to
-                  ? "text-foreground"
-                  : "text-muted-foreground"
+                "block text-sm font-medium transition-colors hover:text-[hsl(220,80%,55%)]",
+                isActive(link.to)
+                  ? "text-foreground border-l-2 border-[hsl(220,80%,55%)] pl-3"
+                  : "text-muted-foreground pl-3"
               )}
             >
               {link.label}
