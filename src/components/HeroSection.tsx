@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 const HeroSection = () => {
   return (
     <section className="max-w-6xl mx-auto px-6 py-20 md:py-32">
-      <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+      <div className="flex flex-col-reverse md:flex-row items-start gap-10 md:gap-14">
         <motion.div
-          className="flex-1 text-center md:text-left"
+          className="flex-1 text-left"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
