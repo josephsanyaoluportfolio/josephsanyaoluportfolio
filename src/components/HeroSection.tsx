@@ -19,7 +19,7 @@ const HeroSection = () => {
           <p className="mt-6 text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-sans leading-relaxed">
             Product designer crafting meaningful, user-centered digital experiences that solve real problems and drive business impact.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-start">
             <Button asChild size="lg" className="gap-2">
               <Link to="/work">
                 View Selected Work
