@@ -9,7 +9,8 @@ const MoreWorkSection = () => {
   const homeWork = additionalWork.slice(0, 2);
 
   return (
-    <section className="max-w-6xl mx-auto px-6 py-20 border-t border-border">
+    <section className="bg-card border-t border-border">
+      <div className="max-w-6xl mx-auto px-6 py-20">
       <SectionLabel>Additional Work</SectionLabel>
       <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mt-3 mb-12">
         More Product Work

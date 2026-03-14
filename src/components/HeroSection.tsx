@@ -41,8 +41,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-72 h-72 md:w-80 md:h-80 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <span className="text-6xl font-serif text-muted-foreground">JS</span>
+          <div className="w-48 h-48 md:w-56 md:h-56 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <span className="text-5xl font-serif text-muted-foreground">JS</span>
           </div>
         </motion.div>
       </div>
