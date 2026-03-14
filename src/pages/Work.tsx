@@ -85,7 +85,7 @@ const Work = () => {
       </div>
 
       {/* Explorations Section */}
-      <div className="bg-[hsl(205,70%,95%)]">
+      <div className="bg-[hsl(207,60%,97%)]">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

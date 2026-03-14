@@ -6,9 +6,9 @@ import { motion } from "framer-motion";
 const HeroSection = () => {
   return (
     <section className="max-w-6xl mx-auto px-6 py-20 md:py-32">
-      <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+      <div className="flex flex-col-reverse md:flex-row items-start gap-10 md:gap-14">
         <motion.div
-          className="flex-1 text-center md:text-left"
+          className="flex-1 text-left"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -19,7 +19,7 @@ const HeroSection = () => {
           <p className="mt-6 text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-sans leading-relaxed">
             Product designer crafting meaningful, user-centered digital experiences that solve real problems and drive business impact.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-start">
             <Button asChild size="lg" className="gap-2">
               <Link to="/work">
                 View Selected Work
@@ -41,8 +41,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-72 h-72 md:w-80 md:h-80 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <span className="text-6xl font-serif text-muted-foreground">JS</span>
+          <div className="w-48 h-48 md:w-56 md:h-56 rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <span className="text-5xl font-serif text-muted-foreground">JS</span>
           </div>
         </motion.div>
       </div>
