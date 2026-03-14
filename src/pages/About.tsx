@@ -65,16 +65,16 @@ const About = () => {
   return (
     <>
       <main>
-        {/* Hero with avatar */}
+        {/* Hero with avatar — centered */}
         <section className="max-w-4xl mx-auto px-6 py-20">
-          <motion.div {...fadeUp} className="flex flex-col items-start">
+          <motion.div {...fadeUp} className="flex flex-col items-center text-center">
             <motion.div
               className="mb-8"
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[13rem] h-[13rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+              <div className="w-[14.5rem] h-[14.5rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
                 <span className="text-5xl font-serif text-muted-foreground">JS</span>
               </div>
             </motion.div>
@@ -82,13 +82,22 @@ const About = () => {
             <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
               About Me
             </h1>
-            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl mb-6 font-semibold">
+            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold">
               I'm Joseph, a product designer passionate about creating digital experiences that make a real difference in people's lives.
             </p>
-            <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl">
-              With experience spanning fintech, proptech, edtech, SaaS, and social impact, I've helped startups and enterprises ship products that are intuitive, scalable, and beautiful. I believe in deep user understanding, collaborative processes, and never settling for "good enough."
-            </p>
           </motion.div>
+        </section>
+
+        {/* My Story — left aligned */}
+        <section className="border-t border-border">
+          <div className="max-w-4xl mx-auto px-6 py-16">
+            <motion.div {...fadeUp}>
+              <SectionLabel>My Story</SectionLabel>
+              <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
+                With experience spanning fintech, proptech, edtech, SaaS, and social impact, I've helped startups and enterprises ship products that are intuitive, scalable, and beautiful. I believe in deep user understanding, collaborative processes, and never settling for "good enough."
+              </p>
+            </motion.div>
+          </div>
         </section>
 
         {/* Skills */}
