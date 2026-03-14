@@ -1,24 +1,110 @@
 import SectionLabel from "@/components/SectionLabel";
+import Footer from "@/components/Footer";
+import { motion } from "framer-motion";
+import { Mail, Linkedin, Github } from "lucide-react";
+
+const contactCards = [
+  {
+    icon: Mail,
+    title: "Email",
+    description: "Drop me a line anytime",
+    link: "mailto:hello@josephsanyaolu.com",
+    linkText: "hello@josephsanyaolu.com",
+  },
+  {
+    icon: Linkedin,
+    title: "LinkedIn",
+    description: "Let's connect professionally",
+    link: "https://linkedin.com",
+    linkText: "Connect on LinkedIn",
+  },
+  {
+    icon: () => (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+        <path d="M22 7h-7V2H9v5H2v15h20V7zM9 4h6v3H9V4zm11 16H4V9h16v11zm-5-8h-2v2h-2v-2H9v-2h2V8h2v2h2v2z" />
+      </svg>
+    ),
+    title: "Behance",
+    description: "See my visual explorations",
+    link: "https://behance.net",
+    linkText: "View on Behance",
+  },
+  {
+    icon: Github,
+    title: "GitHub",
+    description: "Check out my code",
+    link: "https://github.com",
+    linkText: "View on GitHub",
+  },
+];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.45, ease: "easeOut" as const },
+};
 
 const Contact = () => {
   return (
-    <main className="max-w-4xl mx-auto px-6 py-20">
-      <SectionLabel>Contact</SectionLabel>
-      <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
-        Get in Touch
-      </h1>
-      <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl mb-12">
-        I'm always open to discussing product design work or collaboration opportunities. Reach out and let's create something great together.
-      </p>
-      <div className="space-y-4 font-sans">
-        <a href="mailto:hello@josephsanyaolu.com" className="block text-foreground hover:text-muted-foreground transition-colors">
-          hello@josephsanyaolu.com
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="block text-foreground hover:text-muted-foreground transition-colors">
-          LinkedIn
-        </a>
-      </div>
-    </main>
+    <>
+      <main>
+        <section className="max-w-4xl mx-auto px-6 py-20">
+          <motion.div {...fadeUp}>
+            <SectionLabel>Get in Touch</SectionLabel>
+            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
+              Let's Create Something Together
+            </h1>
+            <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl">
+              I'm always excited to hear about new projects and opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </p>
+          </motion.div>
+        </section>
+
+        <section className="bg-card border-t border-border">
+          <div className="max-w-4xl mx-auto px-6 py-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {contactCards.map((card, i) => {
+                const Icon = card.icon;
+                return (
+                  <motion.a
+                    key={card.title}
+                    href={card.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.08 }}
+                    className="group block p-6 rounded-2xl border border-border bg-background hover:border-primary/30 hover:shadow-md transition-all duration-300"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5 text-primary" />
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold text-foreground mb-1">{card.title}</h3>
+                    <p className="text-sm text-muted-foreground font-sans mb-3">{card.description}</p>
+                    <span className="text-sm text-primary font-sans group-hover:underline">{card.linkText}</span>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="max-w-4xl mx-auto px-6 py-16 text-center">
+          <motion.div {...fadeUp}>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-200 bg-green-50 mb-6">
+              <span className="w-2 h-2 rounded-full bg-green-500" />
+              <span className="text-sm font-sans text-green-700">Currently available for new projects</span>
+            </div>
+            <p className="text-muted-foreground font-sans italic max-w-md mx-auto">
+              I typically respond within 24-48 hours. Looking forward to hearing from you!
+            </p>
+          </motion.div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 };
 
