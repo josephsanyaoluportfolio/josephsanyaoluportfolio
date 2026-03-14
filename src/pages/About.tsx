@@ -1,7 +1,10 @@
 import SectionLabel from "@/components/SectionLabel";
+import Footer from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, Wrench } from "lucide-react";
+import { Briefcase, GraduationCap, Wrench, ArrowRight, Download } from "lucide-react";
 
 const experience = [
   {
@@ -40,150 +43,197 @@ const education = [
 const tools = [
   "Figma", "Framer", "Adobe XD", "Photoshop", "Illustrator",
   "Miro", "FigJam", "Notion", "Jira", "Maze", "Hotjar", "Lottie",
+  "Claude", "VSCode", "ClickUp", "Microsoft Softwares", "Adobe Creative Cloud",
+  "Fusion", "Wix", "3D & Mockups",
 ];
 
 const skills = [
   "Product Strategy", "User Research", "Interaction Design",
   "Design Systems", "Prototyping", "Usability Testing",
   "Visual Design", "Information Architecture",
+  "Logo & Graphic Designer", "AI Engineering",
 ];
 
 const fadeUp = {
-  initial: { opacity: 0, y: 20 },
+  initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
-  transition: { duration: 0.5 },
+  transition: { duration: 0.45, ease: "easeOut" },
 };
 
 const About = () => {
   return (
-    <main>
-      {/* Hero */}
-      <section className="max-w-4xl mx-auto px-6 py-20">
-        <motion.div {...fadeUp}>
-          <SectionLabel>About</SectionLabel>
-          <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
-            About Me
-          </h1>
-          <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl mb-6">
-            I'm Joseph Sanyaolu — a product designer passionate about creating meaningful digital experiences that solve real problems. I work at the intersection of empathy, strategy, and craft to deliver outcomes that matter for users and businesses alike.
-          </p>
-          <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl">
-            With experience spanning fintech, proptech, edtech, SaaS, and social impact, I've helped startups and enterprises ship products that are intuitive, scalable, and beautiful. I believe in deep user understanding, collaborative processes, and never settling for "good enough."
-          </p>
-        </motion.div>
-      </section>
-
-      {/* Skills */}
-      <section className="bg-card">
-        <div className="max-w-4xl mx-auto px-6 py-16">
-          <motion.div {...fadeUp}>
-            <SectionLabel>Skills</SectionLabel>
-            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
-              What I Do
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {skills.map(skill => (
-                <Badge key={skill} variant="secondary" className="font-sans text-xs px-3 py-1.5 rounded-full">
-                  {skill}
-                </Badge>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <motion.div {...fadeUp}>
-          <SectionLabel>Experience</SectionLabel>
-          <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
-            Where I've Worked
-          </h2>
-        </motion.div>
-        <div className="space-y-0">
-          {experience.map((exp, i) => (
+    <>
+      <main>
+        {/* Hero with avatar */}
+        <section className="max-w-4xl mx-auto px-6 py-20">
+          <motion.div {...fadeUp} className="flex flex-col items-start">
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="flex gap-4 py-8 border-b border-border last:border-b-0"
+              className="mb-8"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="flex-shrink-0 mt-1">
-                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                  <Briefcase size={16} className="text-muted-foreground" />
-                </div>
-              </div>
-              <div className="flex-1">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
-                  <h3 className="font-serif text-lg font-semibold text-foreground">{exp.role}</h3>
-                  <span className="text-xs text-muted-foreground font-sans tracking-wide">{exp.period}</span>
-                </div>
-                <p className="text-sm font-medium text-accent font-sans mb-2">{exp.company}</p>
-                <p className="text-sm text-muted-foreground font-sans leading-relaxed">{exp.description}</p>
+              <div className="w-[13rem] h-[13rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+                <span className="text-5xl font-serif text-muted-foreground">JS</span>
               </div>
             </motion.div>
-          ))}
-        </div>
-      </section>
+            <SectionLabel>About</SectionLabel>
+            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
+              About Me
+            </h1>
+            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl mb-6 font-semibold">
+              I'm Joseph, a product designer passionate about creating digital experiences that make a real difference in people's lives.
+            </p>
+            <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl">
+              With experience spanning fintech, proptech, edtech, SaaS, and social impact, I've helped startups and enterprises ship products that are intuitive, scalable, and beautiful. I believe in deep user understanding, collaborative processes, and never settling for "good enough."
+            </p>
+          </motion.div>
+        </section>
 
-      {/* Education */}
-      <section className="bg-card">
-        <div className="max-w-4xl mx-auto px-6 py-16">
+        {/* Skills */}
+        <section className="bg-card border-t border-border">
+          <div className="max-w-4xl mx-auto px-6 py-16">
+            <motion.div {...fadeUp}>
+              <SectionLabel>Skills</SectionLabel>
+              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
+                What I Do
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {skills.map(skill => (
+                  <Badge key={skill} variant="secondary" className="font-sans text-xs px-3 py-1.5 rounded-full">
+                    {skill}
+                  </Badge>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="max-w-4xl mx-auto px-6 py-16">
           <motion.div {...fadeUp}>
-            <SectionLabel>Education</SectionLabel>
+            <SectionLabel>Experience</SectionLabel>
             <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
-              Learning & Certifications
+              Most Recent Work Environment
             </h2>
           </motion.div>
           <div className="space-y-0">
-            {education.map((edu, i) => (
+            {experience.map((exp, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
                 className="flex gap-4 py-8 border-b border-border last:border-b-0"
               >
                 <div className="flex-shrink-0 mt-1">
                   <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                    <GraduationCap size={16} className="text-muted-foreground" />
+                    <Briefcase size={16} className="text-muted-foreground" />
                   </div>
                 </div>
-                <div>
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
-                    <h3 className="font-serif text-lg font-semibold text-foreground">{edu.degree}</h3>
-                    <span className="text-xs text-muted-foreground font-sans tracking-wide">{edu.period}</span>
+                <div className="flex-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-2">
+                    <h3 className="font-serif text-lg font-semibold text-foreground">{exp.role}</h3>
+                    <span className="text-xs text-muted-foreground font-sans tracking-wide">{exp.period}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground font-sans">{edu.school}</p>
+                  <p className="text-sm font-medium text-accent font-sans mb-2">{exp.company}</p>
+                  <p className="text-sm text-muted-foreground font-sans leading-relaxed">{exp.description}</p>
                 </div>
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Tools */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <motion.div {...fadeUp}>
-          <SectionLabel>Tools</SectionLabel>
-          <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
-            <Wrench size={20} className="inline mr-2 text-muted-foreground" />
-            Tools I Use
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {tools.map(tool => (
-              <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors">
-                {tool}
-              </Badge>
-            ))}
+        {/* Education */}
+        <section className="bg-card border-t border-border">
+          <div className="max-w-4xl mx-auto px-6 py-16">
+            <motion.div {...fadeUp}>
+              <SectionLabel>Education</SectionLabel>
+              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
+                Learning & Certifications
+              </h2>
+            </motion.div>
+            <div className="space-y-0">
+              {education.map((edu, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className="flex gap-4 py-8 border-b border-border last:border-b-0"
+                >
+                  <div className="flex-shrink-0 mt-1">
+                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+                      <GraduationCap size={16} className="text-muted-foreground" />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
+                      <h3 className="font-serif text-lg font-semibold text-foreground">{edu.degree}</h3>
+                      <span className="text-xs text-muted-foreground font-sans tracking-wide">{edu.period}</span>
+                    </div>
+                    <p className="text-sm text-muted-foreground font-sans">{edu.school}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </motion.div>
-      </section>
-    </main>
+        </section>
+
+        {/* Tools */}
+        <section className="max-w-4xl mx-auto px-6 py-16">
+          <motion.div {...fadeUp}>
+            <SectionLabel>Tools</SectionLabel>
+            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
+              <Wrench size={20} className="inline mr-2 text-muted-foreground" />
+              Tools I Use
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {tools.map(tool => (
+                <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors">
+                  {tool}
+                </Badge>
+              ))}
+            </div>
+          </motion.div>
+        </section>
+
+        {/* Let's Work Together */}
+        <section className="bg-card border-t border-border">
+          <div className="max-w-4xl mx-auto px-6 py-20 text-center">
+            <motion.div {...fadeUp}>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground font-sans">
+                Let's Connect
+              </span>
+              <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mt-4 mb-4">
+                Let's work together
+              </h2>
+              <p className="text-muted-foreground font-sans mb-10 max-w-md mx-auto">
+                I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button variant="outline" size="lg" className="gap-2" asChild>
+                  <a href="/resume.pdf" download>
+                    <Download size={16} />
+                    Download Resume
+                  </a>
+                </Button>
+                <Button asChild size="lg" className="gap-2">
+                  <Link to="/contact">
+                    Get in Touch
+                    <ArrowRight size={16} />
+                  </Link>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 };
 
