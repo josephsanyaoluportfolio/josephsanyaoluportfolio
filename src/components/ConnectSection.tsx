@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 
 const ConnectSection = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-24 text-center">
+    <section className="bg-card border-t border-border">
+      <div className="max-w-6xl mx-auto px-6 py-24 text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
