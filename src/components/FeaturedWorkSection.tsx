@@ -56,7 +56,7 @@ const FeaturedWorkSection = () => {
           to="/work"
           className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent hover:gap-3 transition-all font-sans"
         >
-          View All Projects <ArrowRight size={14} />
+          View More Projects <ArrowRight size={14} />
         </Link>
       </div>
     </section>

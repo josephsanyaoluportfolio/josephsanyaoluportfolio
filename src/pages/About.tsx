@@ -1,10 +1,10 @@
+import { useState } from "react";
 import SectionLabel from "@/components/SectionLabel";
-import Footer from "@/components/Footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Briefcase, GraduationCap, Wrench, ArrowRight, Download } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Briefcase, Wrench, ArrowRight, Download, Quote, X } from "lucide-react";
 
 const experience = [
   {
@@ -27,17 +27,11 @@ const experience = [
   },
 ];
 
-const education = [
-  {
-    degree: "B.Sc. Computer Science",
-    school: "University of Lagos",
-    period: "2015 — 2019",
-  },
-  {
-    degree: "Google UX Design Certificate",
-    school: "Coursera",
-    period: "2021",
-  },
+const designPhilosophy = [
+  "User research isn't optional—it's the foundation",
+  "Simplicity is the ultimate sophistication",
+  "Design with empathy, validate with data",
+  "Good design is good business",
 ];
 
 const tools = [
@@ -48,6 +42,7 @@ const tools = [
 ];
 
 const skills = [
+  "Strategic Business Analyst", "Creative Thinking",
   "Product Strategy", "User Research", "Interaction Design",
   "Design Systems", "Prototyping", "Usability Testing",
   "Visual Design", "Information Architecture",
@@ -63,7 +58,6 @@ const fadeUp = {
 
 const About = () => {
   return (
-    <>
       <main>
         {/* Hero with avatar — centered */}
         <section className="max-w-4xl mx-auto px-6 py-20">
@@ -74,15 +68,12 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[14.5rem] h-[14.5rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+              <div className="w-[15rem] h-[15rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
                 <span className="text-5xl font-serif text-muted-foreground">JS</span>
               </div>
             </motion.div>
-            <SectionLabel>About</SectionLabel>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
-              About Me
-            </h1>
-            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold">
+            <SectionLabel>About Me</SectionLabel>
+            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
               I'm Joseph, a product designer passionate about creating digital experiences that make a real difference in people's lives.
             </p>
           </motion.div>
@@ -155,37 +146,30 @@ const About = () => {
           </div>
         </section>
 
-        {/* Education */}
+        {/* Design Philosophy */}
         <section className="bg-card border-t border-border">
           <div className="max-w-4xl mx-auto px-6 py-16">
             <motion.div {...fadeUp}>
-              <SectionLabel>Education</SectionLabel>
-              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
-                Learning & Certifications
-              </h2>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Quote size={18} className="text-accent" />
+                </div>
+                <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">
+                  Design Philosophy
+                </h2>
+              </div>
             </motion.div>
-            <div className="space-y-0">
-              {education.map((edu, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {designPhilosophy.map((item, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="flex gap-4 py-8 border-b border-border last:border-b-0"
+                  className="p-6 rounded-2xl border border-border bg-background"
                 >
-                  <div className="flex-shrink-0 mt-1">
-                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                      <GraduationCap size={16} className="text-muted-foreground" />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
-                      <h3 className="font-serif text-lg font-semibold text-foreground">{edu.degree}</h3>
-                      <span className="text-xs text-muted-foreground font-sans tracking-wide">{edu.period}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground font-sans">{edu.school}</p>
-                  </div>
+                  <p className="font-serif text-base font-medium text-foreground">{item}</p>
                 </motion.div>
               ))}
             </div>
@@ -202,7 +186,7 @@ const About = () => {
             </h2>
             <div className="flex flex-wrap gap-2">
               {tools.map(tool => (
-                <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors">
+                 <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full">
                   {tool}
                 </Badge>
               ))}
@@ -241,8 +225,6 @@ const About = () => {
           </div>
         </section>
       </main>
-      <Footer />
-    </>
   );
 };
 

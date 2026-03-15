@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, User, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const sectionIcons: Record<string, React.ReactNode> = {
   overview: <Lightbulb size={20} className="text-accent" />,
@@ -20,6 +22,8 @@ const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug || "");
   const allProjects = getAllProjects();
+  const [lightboxOpen, setLightboxOpen] = useState<string | null>(null);
+  const [heroLightbox, setHeroLightbox] = useState(false);
 
   if (!project) {
     return (
@@ -81,9 +85,17 @@ const ProjectDetail = () => {
       </div>
 
       {/* Full-width hero image */}
-      <div className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16">
+      <div
+        className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16 cursor-pointer hover:opacity-90 transition-opacity"
+        onClick={() => setHeroLightbox(true)}
+      >
         <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
       </div>
+      <ImageLightbox isOpen={heroLightbox} onClose={() => setHeroLightbox(false)} label={project.title}>
+        <div className="aspect-[16/9] bg-muted flex items-center justify-center">
+          <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+        </div>
+      </ImageLightbox>
 
       {/* Content Sections */}
       <div className="max-w-4xl mx-auto px-6">
@@ -117,11 +129,16 @@ const ProjectDetail = () => {
             <p className="text-muted-foreground font-sans leading-relaxed text-base mb-8">{project.designExploration}</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {["Flows", "Wireframes", "Iterations"].map((label) => (
-                <div key={label} className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors">
+                <div
+                  key={label}
+                  className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer"
+                  onClick={() => setLightboxOpen(label)}
+                >
                   <span className="text-sm text-muted-foreground font-sans">{label}</span>
                 </div>
               ))}
             </div>
+            <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""} />
           </CaseSection>
 
           <CaseSection icon={sectionIcons.solution} title="Final Solution" index={5}>

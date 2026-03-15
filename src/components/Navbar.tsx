@@ -53,23 +53,29 @@ const Navbar = () => {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-border bg-background px-6 py-4 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setMobileOpen(false)}
-              className={cn(
-                "block text-sm font-medium transition-colors hover:text-[hsl(220,80%,55%)]",
-                isActive(link.to)
-                  ? "text-foreground border-l-2 border-[hsl(220,80%,55%)] pl-3"
-                  : "text-muted-foreground pl-3"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
+        <>
+          <div
+            className="md:hidden fixed inset-0 top-[57px] bg-foreground/40 z-40"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="md:hidden relative z-50 border-t border-border bg-background px-6 py-4 space-y-3">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "block text-sm font-medium transition-colors hover:text-[hsl(220,80%,55%)]",
+                  isActive(link.to)
+                    ? "text-foreground border-l-2 border-[hsl(220,80%,55%)] pl-3"
+                    : "text-muted-foreground pl-3"
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </>
       )}
     </nav>
   );

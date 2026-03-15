@@ -1,7 +1,6 @@
 import SectionLabel from "@/components/SectionLabel";
-import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 
 const contactCards = [
   {
@@ -30,11 +29,15 @@ const contactCards = [
     linkText: "View on Behance",
   },
   {
-    icon: Github,
-    title: "GitHub",
-    description: "Check out my code",
-    link: "https://github.com",
-    linkText: "View on GitHub",
+    icon: () => (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+    title: "Twitter / X",
+    description: "Follow me on X",
+    link: "https://x.com",
+    linkText: "Follow on X",
   },
 ];
 
@@ -47,7 +50,6 @@ const fadeUp = {
 
 const Contact = () => {
   return (
-    <>
       <main>
         <section className="max-w-4xl mx-auto px-6 py-20">
           <motion.div {...fadeUp}>
@@ -76,14 +78,14 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
-                    className="group block p-6 rounded-2xl border border-border bg-background hover:border-primary/30 hover:shadow-md transition-all duration-300"
+                    className="group block p-6 rounded-2xl border border-border bg-background hover:border-accent/30 hover:shadow-md transition-all duration-300"
                   >
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <Icon className="w-5 h-5 text-primary" />
+                    <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5 text-accent" />
                     </div>
                     <h3 className="font-serif text-lg font-semibold text-foreground mb-1">{card.title}</h3>
                     <p className="text-sm text-muted-foreground font-sans mb-3">{card.description}</p>
-                    <span className="text-sm text-primary font-sans group-hover:underline">{card.linkText}</span>
+                    <span className="text-sm text-accent font-sans group-hover:underline">{card.linkText}</span>
                   </motion.a>
                 );
               })}
@@ -103,8 +105,6 @@ const Contact = () => {
           </motion.div>
         </section>
       </main>
-      <Footer />
-    </>
   );
 };
 
