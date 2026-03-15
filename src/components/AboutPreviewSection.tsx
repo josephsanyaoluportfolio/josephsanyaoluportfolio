@@ -26,9 +26,9 @@ const AboutPreviewSection = () => {
       >
         <SectionLabel>About Me</SectionLabel>
 
-        <blockquote className="font-serif text-2xl md:text-4xl font-medium text-foreground mt-6 mb-8 leading-snug max-w-3xl italic">
-          "I believe great design sits at the intersection of empathy, strategy, and craft."
-        </blockquote>
+        <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-8 leading-relaxed max-w-3xl">
+          I'm Joseph Sanyaolu, a product designer passionate about turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+        </p>
 
         <div className="flex flex-wrap gap-2 mb-8">
           {skills.map((skill) => (
@@ -37,10 +37,6 @@ const AboutPreviewSection = () => {
             </Badge>
           ))}
         </div>
-
-        <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mb-8">
-          I'm a product designer with a passion for solving complex problems through thoughtful, user-centered design. I've worked across fintech, e-commerce, edtech, and social impact — always focusing on outcomes over outputs.
-        </p>
 
         <Link
           to="/about"

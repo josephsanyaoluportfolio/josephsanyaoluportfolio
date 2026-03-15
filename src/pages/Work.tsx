@@ -102,7 +102,7 @@ const Work = () => {
               I occasionally share smaller UI experiments, layout explorations, and visual design studies on Behance. These help me explore new ideas and refine design craft outside structured product work.
             </p>
             <Button asChild size="lg" className="gap-2">
-              <a href="https://behance.net" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.behance.net/Josephsanyaolu_" target="_blank" rel="noopener noreferrer">
                 View on Behance <ArrowRight size={16} />
               </a>
             </Button>

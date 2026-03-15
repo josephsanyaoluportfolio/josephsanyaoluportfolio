@@ -175,28 +175,28 @@ export const additionalWork: AdditionalWork[] = [
     title: "Motobills",
     category: "Fintech & Utility",
     description: "A bill management and payment tracking application that helps users stay on top of recurring expenses.",
-    liveUrl: "https://example.com/motobills"
+    liveUrl: "https://www.motobills.com/"
   },
   {
     slug: "parkt",
     title: "ParkT App",
     category: "PropTech & Transportation",
     description: "A smart parking solution that helps drivers find, reserve, and pay for parking spots in urban areas.",
-    liveUrl: "https://example.com/parkt"
+    liveUrl: "https://parkt.app/"
   },
   {
     slug: "ywb-halal",
     title: "YWB Halal Certified",
     category: "Food & Restaurants",
     description: "A certification and discovery platform helping consumers find verified halal products and restaurants.",
-    liveUrl: "https://example.com/ywb-halal"
+    liveUrl: "https://www.youwantbeef.co.uk/"
   },
   {
     slug: "yelen-live",
     title: "Yelen",
     category: "Mobile Product",
     description: "A live community platform connecting underserved populations with essential services and support networks.",
-    liveUrl: "https://example.com/yelen"
+    liveUrl: "https://taap.it/yelen"
   }
 ];
 

@@ -7,14 +7,14 @@ const contactCards = [
     icon: Mail,
     title: "Email",
     description: "Drop me a line anytime",
-    link: "mailto:hello@josephsanyaolu.com",
-    linkText: "hello@josephsanyaolu.com",
+    link: "https://mail.google.com/mail/u/2/#inbox?compose=GTvVlcSMVJXlMlFfJVtNbnbdrMjtRQClSSNlTHRPsWtStBLlQWrGjJQNXrvbWsgglXWSHkPwxxMXx",
+    linkText: "josephsanyaolu22@gmail.com",
   },
   {
     icon: Linkedin,
     title: "LinkedIn",
     description: "Let's connect professionally",
-    link: "https://linkedin.com",
+    link: "https://www.linkedin.com/in/josephsanyaolu22",
     linkText: "Connect on LinkedIn",
   },
   {
@@ -25,7 +25,7 @@ const contactCards = [
     ),
     title: "Behance",
     description: "See my visual explorations",
-    link: "https://behance.net",
+    link: "https://www.behance.net/Josephsanyaolu_",
     linkText: "View on Behance",
   },
   {
@@ -36,7 +36,7 @@ const contactCards = [
     ),
     title: "Twitter / X",
     description: "Follow me on X",
-    link: "https://x.com",
+    link: "https://x.com/Dreamwurld_ng",
     linkText: "Follow on X",
   },
 ];
