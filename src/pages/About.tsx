@@ -42,6 +42,7 @@ const tools = [
 ];
 
 const skills = [
+  "Strategic Business Analyst", "Creative Thinking",
   "Product Strategy", "User Research", "Interaction Design",
   "Design Systems", "Prototyping", "Usability Testing",
   "Visual Design", "Information Architecture",
