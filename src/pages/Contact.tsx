@@ -50,7 +50,6 @@ const fadeUp = {
 
 const Contact = () => {
   return (
-    <>
       <main>
         <section className="max-w-4xl mx-auto px-6 py-20">
           <motion.div {...fadeUp}>
