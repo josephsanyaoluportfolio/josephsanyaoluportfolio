@@ -85,9 +85,17 @@ const ProjectDetail = () => {
       </div>
 
       {/* Full-width hero image */}
-      <div className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16">
+      <div
+        className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16 cursor-pointer hover:opacity-90 transition-opacity"
+        onClick={() => setHeroLightbox(true)}
+      >
         <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
       </div>
+      <ImageLightbox isOpen={heroLightbox} onClose={() => setHeroLightbox(false)} label={project.title}>
+        <div className="aspect-[16/9] bg-muted flex items-center justify-center">
+          <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+        </div>
+      </ImageLightbox>
 
       {/* Content Sections */}
       <div className="max-w-4xl mx-auto px-6">
