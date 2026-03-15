@@ -27,17 +27,11 @@ const experience = [
   },
 ];
 
-const education = [
-  {
-    degree: "B.Sc. Computer Science",
-    school: "University of Lagos",
-    period: "2015 — 2019",
-  },
-  {
-    degree: "Google UX Design Certificate",
-    school: "Coursera",
-    period: "2021",
-  },
+const designPhilosophy = [
+  "User research isn't optional—it's the foundation",
+  "Simplicity is the ultimate sophistication",
+  "Design with empathy, validate with data",
+  "Good design is good business",
 ];
 
 const tools = [
