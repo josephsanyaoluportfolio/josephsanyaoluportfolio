@@ -22,6 +22,8 @@ const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug || "");
   const allProjects = getAllProjects();
+  const [lightboxOpen, setLightboxOpen] = useState<string | null>(null);
+  const [heroLightbox, setHeroLightbox] = useState(false);
 
   if (!project) {
     return (
