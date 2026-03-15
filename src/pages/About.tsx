@@ -186,7 +186,7 @@ const About = () => {
             </h2>
             <div className="flex flex-wrap gap-2">
               {tools.map(tool => (
-                <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full hover:border-accent hover:text-accent transition-colors">
+                 <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full">
                   {tool}
                 </Badge>
               ))}
