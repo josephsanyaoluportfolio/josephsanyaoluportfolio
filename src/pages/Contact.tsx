@@ -1,7 +1,6 @@
 import SectionLabel from "@/components/SectionLabel";
-import Footer from "@/components/Footer";
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 
 const contactCards = [
   {
