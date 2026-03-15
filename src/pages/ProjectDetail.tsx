@@ -129,11 +129,16 @@ const ProjectDetail = () => {
             <p className="text-muted-foreground font-sans leading-relaxed text-base mb-8">{project.designExploration}</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {["Flows", "Wireframes", "Iterations"].map((label) => (
-                <div key={label} className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors">
+                <div
+                  key={label}
+                  className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer"
+                  onClick={() => setLightboxOpen(label)}
+                >
                   <span className="text-sm text-muted-foreground font-sans">{label}</span>
                 </div>
               ))}
             </div>
+            <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""} />
           </CaseSection>
 
           <CaseSection icon={sectionIcons.solution} title="Final Solution" index={5}>
