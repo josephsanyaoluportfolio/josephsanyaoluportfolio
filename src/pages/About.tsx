@@ -58,7 +58,6 @@ const fadeUp = {
 
 const About = () => {
   return (
-    <>
       <main>
         {/* Hero with avatar — centered */}
         <section className="max-w-4xl mx-auto px-6 py-20">
@@ -69,15 +68,12 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[14.5rem] h-[14.5rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+              <div className="w-[15rem] h-[15rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
                 <span className="text-5xl font-serif text-muted-foreground">JS</span>
               </div>
             </motion.div>
-            <SectionLabel>About</SectionLabel>
-            <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
-              About Me
-            </h1>
-            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold">
+            <SectionLabel>About Me</SectionLabel>
+            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
               I'm Joseph, a product designer passionate about creating digital experiences that make a real difference in people's lives.
             </p>
           </motion.div>
