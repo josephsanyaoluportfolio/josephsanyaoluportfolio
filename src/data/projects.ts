@@ -132,34 +132,6 @@ export const projects: Project[] = [
     outcomeReflection: "Referral-driven signups increased by 180% in 3 months. The average user referred 2.3 friends compared to 0.4 before. Key insight: making progress visible and celebrating small wins drives sustained engagement better than large one-time rewards."
   },
   {
-    slug: "yelen",
-    title: "Yelen",
-    category: "Mobile Product",
-    description: "A platform connecting communities with essential services and resources, designed for accessibility and impact.",
-    featured: false,
-    role: "Lead Product Designer",
-    timeline: "7 months",
-    tags: ["Mobile App", "Accessibility", "Social Good"],
-    overview: "Yelen is a social impact platform that connects underserved communities with essential services, resources, and information. The name means 'light' in Bambara, reflecting the platform's mission to illuminate pathways to support.",
-    problemGoal: "Communities lacked a centralized, accessible platform to discover and access essential services. The goal was to create an inclusive digital solution that works across literacy levels and device capabilities.",
-    roleDetail: "Lead Product Designer — led design strategy and execution, conducted field research, and worked with NGO partners to ensure cultural sensitivity and accessibility.",
-    researchInsights: [
-      "40% of target users had limited literacy, requiring visual-first navigation",
-      "Offline access was critical as internet connectivity was intermittent",
-      "Trust in digital platforms was low; community endorsement was essential",
-      "Voice-based interaction was preferred for complex information queries"
-    ],
-    designExploration: "Conducted extensive field research in 3 communities. Designed icon-based navigation systems. Created and tested low-fidelity prototypes with community members. Iterated on information architecture based on mental models observed during contextual inquiry.",
-    finalSolution: "An icon-driven interface with minimal text, offline-capable service directory, and community validation system. Features voice search, high-contrast mode, and progressive content loading for low-bandwidth environments.",
-    keyDecisions: [
-      "Prioritized icon-based navigation to support low-literacy users",
-      "Built offline-first architecture for unreliable connectivity",
-      "Incorporated community trust signals and verification",
-      "Designed for low-end devices with limited processing power"
-    ],
-    outcomeReflection: "Platform reached 10,000+ users across 3 communities in the pilot phase. Service discovery time reduced by 80%. The project reinforced that inclusive design isn't about adding accommodations—it's about designing from the margins to benefit everyone."
-  },
-  {
     slug: "vibed-eu",
     title: "Vibed EU",
     category: "SocialTech",
