@@ -1,10 +1,10 @@
-import { useState } from "react";
 import SectionLabel from "@/components/SectionLabel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, Wrench, ArrowRight, Download, Quote, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Briefcase, Wrench, ArrowRight, Download, Quote } from "lucide-react";
+import josephPortrait from "@/assets/joseph-portrait.png";
 
 const experience = [
   {
@@ -69,12 +69,12 @@ const About = () => {
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
               <div className="w-[15rem] h-[15rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <span className="text-5xl font-serif text-muted-foreground">JS</span>
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              I'm Joseph, a product designer passionate about creating digital experiences that make a real difference in people's lives.
+              I'm Joseph Sanyaolu, a product designer passionate about turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
             </p>
           </motion.div>
         </section>
@@ -85,7 +85,10 @@ const About = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                With experience spanning fintech, proptech, edtech, SaaS, and social impact, I've helped startups and enterprises ship products that are intuitive, scalable, and beautiful. I believe in deep user understanding, collaborative processes, and never settling for "good enough."
+                My journey into design began with a simple curiosity about why some digital products feel effortless while others feel frustrating. That curiosity grew into a passion for understanding people, breaking down complex problems, and designing solutions that genuinely improve how we interact with technology.
+              </p>
+              <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
+                Since then, I've worked across fintech, proptech, edtech, SaaS, and social impact products, helping teams transform ideas into thoughtful, scalable experiences. I believe great design happens at the intersection of empathy, clarity, and purpose.
               </p>
             </motion.div>
           </div>
@@ -209,7 +212,7 @@ const About = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href="/resume.pdf" download>
+                  <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer">
                     <Download size={16} />
                     Download Resume
                   </a>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,18 @@ const Navbar = () => {
     if (to === "/") return location.pathname === "/";
     return location.pathname.startsWith(to);
   };
+
+  // Prevent scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   return (
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -55,7 +67,7 @@ const Navbar = () => {
       {mobileOpen && (
         <>
           <div
-            className="md:hidden fixed inset-0 top-[57px] bg-foreground/40 z-40"
+            className="md:hidden fixed inset-0 top-[57px] bg-foreground/[0.63] z-40"
             onClick={() => setMobileOpen(false)}
           />
           <div className="md:hidden relative z-50 border-t border-border bg-background px-6 py-4 space-y-3">

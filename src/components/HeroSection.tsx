@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
+import josephPortrait from "@/assets/joseph-portrait.png";
 
 const HeroSection = () => {
   return (
@@ -17,8 +18,15 @@ const HeroSection = () => {
             Joseph Sanyaolu
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-sans leading-relaxed">
-            Product designer crafting meaningful, user-centered digital experiences that solve real problems and drive business impact.
+            Product Designer creating thoughtful digital products that solve real user problems and deliver measurable business value.
           </p>
+          <div className="mt-4 flex items-center gap-2 text-sm font-medium text-accent font-sans">
+            <span>UI/UX Design</span>
+            <span className="text-muted-foreground">•</span>
+            <span>Product Strategy</span>
+            <span className="text-muted-foreground">•</span>
+            <span>User Research</span>
+          </div>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-start">
             <Button asChild size="lg" className="gap-2">
               <Link to="/work">
@@ -27,7 +35,7 @@ const HeroSection = () => {
               </Link>
             </Button>
             <Button variant="outline" size="lg" className="gap-2" asChild>
-              <a href="/resume.pdf" download>
+              <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer">
                 <Download size={16} />
                 Download Resume
               </a>
@@ -41,8 +49,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-[13rem] h-[13rem] md:w-[13rem] md:h-[13rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <span className="text-5xl font-serif text-muted-foreground">JS</span>
+          <div className="w-[13rem] h-[13rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover" />
           </div>
         </motion.div>
       </div>
