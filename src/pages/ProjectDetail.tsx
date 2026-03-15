@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, User, Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const sectionIcons: Record<string, React.ReactNode> = {
   overview: <Lightbulb size={20} className="text-accent" />,
