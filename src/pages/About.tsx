@@ -146,37 +146,30 @@ const About = () => {
           </div>
         </section>
 
-        {/* Education */}
+        {/* Design Philosophy */}
         <section className="bg-card border-t border-border">
           <div className="max-w-4xl mx-auto px-6 py-16">
             <motion.div {...fadeUp}>
-              <SectionLabel>Education</SectionLabel>
-              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
-                Learning & Certifications
-              </h2>
+              <div className="flex items-center gap-3 mb-8">
+                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                  <Quote size={18} className="text-accent" />
+                </div>
+                <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">
+                  Design Philosophy
+                </h2>
+              </div>
             </motion.div>
-            <div className="space-y-0">
-              {education.map((edu, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {designPhilosophy.map((item, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="flex gap-4 py-8 border-b border-border last:border-b-0"
+                  className="p-6 rounded-2xl border border-border bg-background"
                 >
-                  <div className="flex-shrink-0 mt-1">
-                    <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
-                      <GraduationCap size={16} className="text-muted-foreground" />
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-1">
-                      <h3 className="font-serif text-lg font-semibold text-foreground">{edu.degree}</h3>
-                      <span className="text-xs text-muted-foreground font-sans tracking-wide">{edu.period}</span>
-                    </div>
-                    <p className="text-sm text-muted-foreground font-sans">{edu.school}</p>
-                  </div>
+                  <p className="font-serif text-base font-medium text-foreground">{item}</p>
                 </motion.div>
               ))}
             </div>
