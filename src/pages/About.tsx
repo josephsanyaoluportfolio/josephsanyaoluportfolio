@@ -144,7 +144,12 @@ const About = () => {
                     <h3 className="font-serif text-lg font-semibold text-foreground">{exp.role}</h3>
                     <span className="text-xs text-muted-foreground font-sans tracking-wide">{exp.period}</span>
                   </div>
-                  <p className="text-sm font-medium text-accent font-sans mb-2">{exp.company}</p>
+                  <div className="flex items-center gap-2 mb-2">
+                    <p className="text-sm font-medium text-accent font-sans">{exp.company}</p>
+                    {exp.workType && (
+                      <span className="text-xs text-accent/70 font-sans">{exp.workType}</span>
+                    )}
+                  </div>
                   <p className="text-sm text-muted-foreground font-sans leading-relaxed">{exp.description}</p>
                 </div>
               </motion.div>
