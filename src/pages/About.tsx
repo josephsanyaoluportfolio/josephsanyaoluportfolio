@@ -11,7 +11,7 @@ const experience = [
     role: "Senior Product Designer",
     company: "Freelance / Contract",
     period: "2023 — Present",
-    description: "Leading end-to-end product design for clients across fintech, proptech, and edtech. Driving user research, design systems, and cross-functional collaboration.",
+    description: "Leading end to end product design for clients across fintech, proptech, and edtech. Driving user research, design systems, and cross-functional collaboration.",
   },
   {
     role: "Product Designer",
