@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import SectionLabel from "@/components/SectionLabel";
 import { getAllProjects, additionalWork } from "@/data/projects";
 import { motion } from "framer-motion";
+import coverPaytal from "@/assets/cover-paytal.png";
 
 const Work = () => {
   const allProjects = getAllProjects();
