@@ -28,7 +28,7 @@ const experience = [
 ];
 
 const designPhilosophy = [
-  "User research isn't optional—it's the foundation",
+  "User research isn't optional, it's the foundation",
   "Simplicity is the ultimate sophistication",
   "Design with empathy, validate with data",
   "Good design is good business",
