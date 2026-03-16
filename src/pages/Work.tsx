@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import SectionLabel from "@/components/SectionLabel";
 import { getAllProjects, additionalWork } from "@/data/projects";
 import { motion } from "framer-motion";
+import coverPaytal from "@/assets/cover-paytal.png";
 
 const Work = () => {
   const allProjects = getAllProjects();
@@ -37,8 +38,12 @@ const Work = () => {
             >
               <Link to={`/work/${project.slug}`} className="group block h-full">
                 <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
-                  <div className="aspect-[4/3] bg-muted flex items-center justify-center">
-                    <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">{project.title.charAt(0)}</span>
+                  <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
+                    {project.slug === 'paytal-fintech' ? (
+                      <img src={coverPaytal} alt={project.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">{project.title.charAt(0)}</span>
+                    )}
                   </div>
                   <div className="p-6">
                     <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{project.category}</Badge>
@@ -101,10 +106,8 @@ const Work = () => {
             <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mx-auto mb-10">
               I occasionally share smaller UI experiments, layout explorations, and visual design studies on Behance. These help me explore new ideas and refine design craft outside structured product work.
             </p>
-            <Button asChild size="lg" className="gap-2">
-              <a href="https://www.behance.net/Josephsanyaolu_" target="_blank" rel="noopener noreferrer">
+            <Button size="lg" className="gap-2" onClick={() => window.open('https://www.behance.net/Josephsanyaolu_', '_blank')}>
                 View on Behance <ArrowRight size={16} />
-              </a>
             </Button>
           </motion.div>
         </div>

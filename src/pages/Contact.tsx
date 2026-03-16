@@ -25,8 +25,8 @@ const contactCards = [
     ),
     title: "Behance",
     description: "See my visual explorations",
-    link: "https://www.behance.net/Josephsanyaolu_",
     linkText: "View on Behance",
+    onClick: () => window.open('https://www.behance.net/Josephsanyaolu_', '_blank'),
   },
   {
     icon: () => (
@@ -68,12 +68,19 @@ const Contact = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {contactCards.map((card, i) => {
                 const Icon = card.icon;
+                const handleClick = (e: React.MouseEvent) => {
+                  if ('onClick' in card && card.onClick) {
+                    e.preventDefault();
+                    (card as any).onClick();
+                  }
+                };
                 return (
                   <motion.a
                     key={card.title}
                     href={card.link}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={handleClick}
                     initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
