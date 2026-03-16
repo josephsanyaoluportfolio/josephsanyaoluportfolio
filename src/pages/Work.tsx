@@ -38,8 +38,12 @@ const Work = () => {
             >
               <Link to={`/work/${project.slug}`} className="group block h-full">
                 <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
-                  <div className="aspect-[4/3] bg-muted flex items-center justify-center">
-                    <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">{project.title.charAt(0)}</span>
+                  <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
+                    {project.slug === 'paytal-fintech' ? (
+                      <img src={coverPaytal} alt={project.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">{project.title.charAt(0)}</span>
+                    )}
                   </div>
                   <div className="p-6">
                     <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{project.category}</Badge>
