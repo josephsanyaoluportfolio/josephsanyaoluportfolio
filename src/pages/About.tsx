@@ -23,7 +23,7 @@ const experience = [
     role: "UI/UX Designer",
     company: "Startup Studio",
     period: "2019 — 2021",
-    description: "Designed and shipped mobile and web products from 0→1 across social impact, food-tech, and utility platforms.",
+    description: "Designed and shipped mobile and web products from 0 to 1 across social impact, food tech, and utility platforms.",
   },
 ];
 
