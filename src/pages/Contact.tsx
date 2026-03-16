@@ -25,8 +25,8 @@ const contactCards = [
     ),
     title: "Behance",
     description: "See my visual explorations",
-    link: "https://www.behance.net/Josephsanyaolu_",
     linkText: "View on Behance",
+    onClick: () => window.open('https://www.behance.net/Josephsanyaolu_', '_blank'),
   },
   {
     icon: () => (

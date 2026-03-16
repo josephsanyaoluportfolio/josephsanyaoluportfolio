@@ -101,10 +101,8 @@ const Work = () => {
             <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mx-auto mb-10">
               I occasionally share smaller UI experiments, layout explorations, and visual design studies on Behance. These help me explore new ideas and refine design craft outside structured product work.
             </p>
-            <Button asChild size="lg" className="gap-2">
-              <a href="https://www.behance.net/Josephsanyaolu_" target="_blank" rel="noopener noreferrer">
+            <Button size="lg" className="gap-2" onClick={() => window.open('https://www.behance.net/Josephsanyaolu_', '_blank')}>
                 View on Behance <ArrowRight size={16} />
-              </a>
             </Button>
           </motion.div>
         </div>

@@ -8,22 +8,25 @@ import josephPortrait from "@/assets/joseph-portrait.png";
 
 const experience = [
   {
-    role: "Senior Product Designer",
-    company: "Freelance / Contract",
-    period: "2023 — Present",
-    description: "Leading end to end product design for clients across fintech, proptech, and edtech. Driving user research, design systems, and cross-functional collaboration.",
-  },
-  {
     role: "Product Designer",
-    company: "EcoBank Digital",
-    period: "2021 — 2023",
-    description: "Redesigned core banking flows, improving task completion rates and reducing support tickets through user centered design.",
+    company: "LINTECH GROUP  UK, London",
+    workType: "Remote",
+    period: "Jan 2024 — Present",
+    description: "I drove product optimization through comprehensive UX research and iterative prototype testing, successfully delivering over 30 interface designs that aligned technical requirements with user satisfaction.",
   },
   {
-    role: "UI/UX Designer",
-    company: "Startup Studio",
-    period: "2019 — 2021",
-    description: "Designed and shipped mobile and web products from 0 to 1 across social impact, food tech, and utility platforms.",
+    role: "UX Product Designer",
+    company: "MOTOPAY Lagos, NG",
+    workType: "Hybrid / Full-time",
+    period: "Jan 2023 — Feb 2024",
+    description: "I lead the end to end design of accessible B2B and marketplace products by translating user research into high fidelity mockups and interaction designs that effectively communicate product vision.",
+  },
+  {
+    role: "Senior User Experience Designer",
+    company: "SUJIMOTO",
+    workType: "Onsite / Full-time",
+    period: "Dec 2021 — Jan 2023",
+    description: "I spearheaded user centered design initiatives for web and mobile platforms, managing multiple projects simultaneously and optimizing landing pages to achieve a 32% increase in annual revenue.",
   },
 ];
 
