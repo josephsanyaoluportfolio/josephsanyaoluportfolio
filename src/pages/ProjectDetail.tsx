@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
+import coverPaytal from "@/assets/cover-paytal.png";
+
+const coverImages: Record<string, string> = {
+  "paytal-fintech": coverPaytal,
+};
 
 const sectionIcons: Record<string, React.ReactNode> = {
   overview: <Lightbulb size={20} className="text-accent" />,
@@ -39,6 +44,9 @@ const ProjectDetail = () => {
   const currentIndex = allProjects.findIndex(p => p.slug === project.slug);
   const nextProject = allProjects[(currentIndex + 1) % allProjects.length];
   const prevProject = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
+
+  const hasCoverImage = coverImages[project.slug];
+  const explorationLabels = project.explorationLabels || ["Flows", "Wireframes", "Iterations"];
 
   return (
     <main>
@@ -86,14 +94,22 @@ const ProjectDetail = () => {
 
       {/* Full-width hero image */}
       <div
-        className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16 cursor-pointer hover:opacity-90 transition-opacity"
+        className="w-full bg-muted aspect-[21/9] flex items-center justify-center mb-16 cursor-pointer hover:opacity-90 transition-opacity overflow-hidden"
         onClick={() => setHeroLightbox(true)}
       >
-        <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+        {hasCoverImage ? (
+          <img src={hasCoverImage} alt={project.title} className="w-full h-full object-cover" />
+        ) : (
+          <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+        )}
       </div>
       <ImageLightbox isOpen={heroLightbox} onClose={() => setHeroLightbox(false)} label={project.title}>
-        <div className="aspect-[16/9] bg-muted flex items-center justify-center">
-          <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+        <div className="aspect-[16/9] bg-muted flex items-center justify-center overflow-hidden">
+          {hasCoverImage ? (
+            <img src={hasCoverImage} alt={project.title} className="w-full h-full object-cover" />
+          ) : (
+            <span className="text-6xl font-serif text-muted-foreground/40">{project.title.charAt(0)}</span>
+          )}
         </div>
       </ImageLightbox>
 
@@ -101,15 +117,21 @@ const ProjectDetail = () => {
       <div className="max-w-4xl mx-auto px-6">
         <div className="space-y-0">
           <CaseSection icon={sectionIcons.overview} title="Overview" index={0}>
-            <p className="text-muted-foreground font-sans leading-relaxed text-base">{project.overview}</p>
+            {project.overview.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+            ))}
           </CaseSection>
 
           <CaseSection icon={sectionIcons.problem} title="Problem & Goal" index={1}>
-            <p className="text-muted-foreground font-sans leading-relaxed text-base">{project.problemGoal}</p>
+            {project.problemGoal.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+            ))}
           </CaseSection>
 
           <CaseSection icon={sectionIcons.role} title="My Role" index={2}>
-            <p className="text-muted-foreground font-sans leading-relaxed text-base">{project.roleDetail}</p>
+            {project.roleDetail.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+            ))}
           </CaseSection>
 
           <CaseSection icon={sectionIcons.research} title="Research Insights" index={3}>
@@ -126,9 +148,11 @@ const ProjectDetail = () => {
           </CaseSection>
 
           <CaseSection icon={sectionIcons.exploration} title="Design Exploration" index={4}>
-            <p className="text-muted-foreground font-sans leading-relaxed text-base mb-8">{project.designExploration}</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {["Flows", "Wireframes", "Iterations"].map((label) => (
+            {project.designExploration.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4">{p}</p>
+            ))}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+              {explorationLabels.map((label) => (
                 <div
                   key={label}
                   className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer"
@@ -142,7 +166,9 @@ const ProjectDetail = () => {
           </CaseSection>
 
           <CaseSection icon={sectionIcons.solution} title="Final Solution" index={5}>
-            <p className="text-muted-foreground font-sans leading-relaxed text-base">{project.finalSolution}</p>
+            {project.finalSolution.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+            ))}
           </CaseSection>
 
           <CaseSection icon={sectionIcons.decisions} title="Key Decisions" index={6}>
@@ -160,7 +186,9 @@ const ProjectDetail = () => {
 
           <CaseSection icon={sectionIcons.outcome} title="Outcome & Reflection" index={7} last>
             <div className="bg-muted/60 rounded-lg p-6 border border-border">
-              <p className="text-foreground font-sans leading-relaxed text-base">{project.outcomeReflection}</p>
+              {project.outcomeReflection.split("\n\n").map((p, i) => (
+                <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+              ))}
             </div>
           </CaseSection>
         </div>

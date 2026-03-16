@@ -11,24 +11,24 @@ const experience = [
     role: "Senior Product Designer",
     company: "Freelance / Contract",
     period: "2023 — Present",
-    description: "Leading end-to-end product design for clients across fintech, proptech, and edtech. Driving user research, design systems, and cross-functional collaboration.",
+    description: "Leading end to end product design for clients across fintech, proptech, and edtech. Driving user research, design systems, and cross-functional collaboration.",
   },
   {
     role: "Product Designer",
     company: "EcoBank Digital",
     period: "2021 — 2023",
-    description: "Redesigned core banking flows, improving task completion rates and reducing support tickets through user-centered design.",
+    description: "Redesigned core banking flows, improving task completion rates and reducing support tickets through user centered design.",
   },
   {
     role: "UI/UX Designer",
     company: "Startup Studio",
     period: "2019 — 2021",
-    description: "Designed and shipped mobile and web products from 0→1 across social impact, food-tech, and utility platforms.",
+    description: "Designed and shipped mobile and web products from 0 to 1 across social impact, food tech, and utility platforms.",
   },
 ];
 
 const designPhilosophy = [
-  "User research isn't optional—it's the foundation",
+  "User research isn't optional, it's the foundation",
   "Simplicity is the ultimate sophistication",
   "Design with empathy, validate with data",
   "Good design is good business",
@@ -74,7 +74,7 @@ const About = () => {
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              I'm Joseph Sanyaolu, a product designer passionate about turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+              UX-focused Product Designer &amp; AI Engineer, passionate about accessibility, clean interfaces, and data-driven decisions, turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
             </p>
           </motion.div>
         </section>

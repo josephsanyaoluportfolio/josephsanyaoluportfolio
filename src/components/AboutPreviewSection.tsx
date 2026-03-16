@@ -26,8 +26,12 @@ const AboutPreviewSection = () => {
       >
         <SectionLabel>About Me</SectionLabel>
 
-        <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-8 leading-relaxed max-w-3xl">
-          I'm Joseph Sanyaolu, a product designer passionate about turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+        <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
+          UX-focused Product Designer &amp; AI Engineer, passionate about accessibility, clean interfaces, and data-driven decisions, turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+        </p>
+
+        <p className="font-sans text-base italic text-muted-foreground mb-8 leading-relaxed max-w-3xl">
+          "I believe great design sits at the intersection of empathy, strategy, and craft."
         </p>
 
         <div className="flex flex-wrap gap-2 mb-8">

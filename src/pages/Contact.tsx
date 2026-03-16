@@ -7,7 +7,7 @@ const contactCards = [
     icon: Mail,
     title: "Email",
     description: "Drop me a line anytime",
-    link: "https://mail.google.com/mail/u/2/#inbox?compose=GTvVlcSMVJXlMlFfJVtNbnbdrMjtRQClSSNlTHRPsWtStBLlQWrGjJQNXrvbWsgglXWSHkPwxxMXx",
+    link: "mailto:josephsanyaolu22@gmail.com",
     linkText: "josephsanyaolu22@gmail.com",
   },
   {
