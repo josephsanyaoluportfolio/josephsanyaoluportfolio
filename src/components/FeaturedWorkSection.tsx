@@ -4,6 +4,7 @@ import SectionLabel from "./SectionLabel";
 import { Badge } from "@/components/ui/badge";
 import { getFeaturedProjects } from "@/data/projects";
 import { motion } from "framer-motion";
+import coverPaytal from "@/assets/cover-paytal.png";
 
 const FeaturedWorkSection = () => {
   const featured = getFeaturedProjects();
