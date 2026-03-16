@@ -17,7 +17,7 @@ const experience = [
     role: "Product Designer",
     company: "EcoBank Digital",
     period: "2021 — 2023",
-    description: "Redesigned core banking flows, improving task completion rates and reducing support tickets through user-centered design.",
+    description: "Redesigned core banking flows, improving task completion rates and reducing support tickets through user centered design.",
   },
   {
     role: "UI/UX Designer",
