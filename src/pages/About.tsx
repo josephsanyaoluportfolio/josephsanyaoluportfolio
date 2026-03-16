@@ -74,7 +74,7 @@ const About = () => {
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              I'm Joseph Sanyaolu, a product designer passionate about turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+              UX-focused Product Designer &amp; AI Engineer, passionate about accessibility, clean interfaces, and data-driven decisions, turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
             </p>
           </motion.div>
         </section>
