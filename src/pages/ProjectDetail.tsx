@@ -7,9 +7,20 @@ import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import coverPaytal from "@/assets/cover-paytal.png";
+import paytalDesignSystem from "@/assets/paytal-design-system.png";
+import paytalUserFlow from "@/assets/paytal-user-flow.png";
+import paytalUiScreens from "@/assets/paytal-ui-screens.png";
 
 const coverImages: Record<string, string> = {
   "paytal-fintech": coverPaytal,
+};
+
+const explorationImages: Record<string, Record<string, string>> = {
+  "paytal-fintech": {
+    Flows: paytalUserFlow,
+    "Design System": paytalDesignSystem,
+    "UI Screens": paytalUiScreens,
+  },
 };
 
 const sectionIcons: Record<string, React.ReactNode> = {
