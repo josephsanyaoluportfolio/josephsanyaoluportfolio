@@ -58,6 +58,7 @@ const ProjectDetail = () => {
 
   const hasCoverImage = coverImages[project.slug];
   const explorationLabels = project.explorationLabels || ["Flows", "Wireframes", "Iterations"];
+  const selectedExplorationImage = lightboxOpen ? explorationImages[project.slug]?.[lightboxOpen] : undefined;
 
   return (
     <main>
