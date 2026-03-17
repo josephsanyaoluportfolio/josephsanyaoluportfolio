@@ -10,7 +10,7 @@ const experience = [
   {
     role: "Product Designer",
     company: "LINTECH GROUP  UK, London",
-    workType: "Remote",
+    workType: "",
     period: "Jan 2024 — Present",
     description: "I drove product optimization through comprehensive UX research and iterative prototype testing, successfully delivering over 30 interface designs that aligned technical requirements with user satisfaction.",
   },
