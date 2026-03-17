@@ -3,10 +3,12 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Download } from "lucide-react";
 import { motion } from "framer-motion";
 import josephPortrait from "@/assets/joseph-portrait.png";
+import { HeroDoodles } from "./Doodles";
 
 const HeroSection = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-20 md:py-32">
+    <section className="relative max-w-6xl mx-auto px-6 py-20 md:py-32">
+      <HeroDoodles />
       <div className="flex flex-col-reverse md:flex-row items-start gap-10 md:gap-14">
         <motion.div
           className="flex-1 text-left"

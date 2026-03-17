@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { ConnectDoodle } from "./Doodles";
 
 const ConnectSection = () => {
   return (
-    <section className="bg-card border-t border-border">
+    <section className="relative bg-card border-t border-border">
+      <ConnectDoodle />
       <div className="max-w-6xl mx-auto px-6 py-24 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
