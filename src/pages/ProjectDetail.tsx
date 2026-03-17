@@ -7,9 +7,20 @@ import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import coverPaytal from "@/assets/cover-paytal.png";
+import paytalDesignSystem from "@/assets/paytal-design-system.png";
+import paytalUserFlow from "@/assets/paytal-user-flow.png";
+import paytalUiScreens from "@/assets/paytal-ui-screens.png";
 
 const coverImages: Record<string, string> = {
   "paytal-fintech": coverPaytal,
+};
+
+const explorationImages: Record<string, Record<string, string>> = {
+  "paytal-fintech": {
+    Flows: paytalUserFlow,
+    "Design System": paytalDesignSystem,
+    "UI Screens": paytalUiScreens,
+  },
 };
 
 const sectionIcons: Record<string, React.ReactNode> = {
@@ -47,6 +58,7 @@ const ProjectDetail = () => {
 
   const hasCoverImage = coverImages[project.slug];
   const explorationLabels = project.explorationLabels || ["Flows", "Wireframes", "Iterations"];
+  const selectedExplorationImage = lightboxOpen ? explorationImages[project.slug]?.[lightboxOpen] : undefined;
 
   return (
     <main>
@@ -152,17 +164,46 @@ const ProjectDetail = () => {
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4">{p}</p>
             ))}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              {explorationLabels.map((label) => (
-                <div
-                  key={label}
-                  className="aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer"
-                  onClick={() => setLightboxOpen(label)}
-                >
-                  <span className="text-sm text-muted-foreground font-sans">{label}</span>
-                </div>
-              ))}
+              {explorationLabels.map((label) => {
+                const previewImage = explorationImages[project.slug]?.[label];
+
+                return (
+                  <div
+                    key={label}
+                    className="group relative aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer overflow-hidden"
+                    onClick={() => setLightboxOpen(label)}
+                  >
+                    {previewImage ? (
+                      <img src={previewImage} alt={`${project.title} ${label}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+                    ) : (
+                      <span className="text-sm text-muted-foreground font-sans">{label}</span>
+                    )}
+                    {previewImage && (
+                      <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
+                        {label}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-            <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""} />
+            {project.slug === "paytal-fintech" && (
+              <a
+                href="https://www.behance.net/gallery/188406433/PAYTAL-FINTECH-APP"
+                target="_top"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
+              >
+                View full case study on Behance <ArrowRight size={14} />
+              </a>
+            )}
+            <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
+              {selectedExplorationImage ? (
+                <div className="bg-muted flex items-center justify-center overflow-hidden">
+                  <img src={selectedExplorationImage} alt={`${project.title} ${lightboxOpen}`} className="w-full h-auto max-h-[85vh] object-contain" />
+                </div>
+              ) : undefined}
+            </ImageLightbox>
           </CaseSection>
 
           <CaseSection icon={sectionIcons.solution} title="Final Solution" index={5}>
