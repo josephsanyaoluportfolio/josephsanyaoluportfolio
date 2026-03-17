@@ -35,7 +35,7 @@ const HeroSection = () => {
               </Link>
             </Button>
             <Button variant="outline" size="lg" className="gap-2" asChild>
-              <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer">
+              <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer" download="Joseph_Sanyaolu_Resume">
                 <Download size={16} />
                 Download Resume
               </a>

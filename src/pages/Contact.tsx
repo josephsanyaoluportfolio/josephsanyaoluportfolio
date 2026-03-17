@@ -26,7 +26,7 @@ const contactCards = [
     title: "Behance",
     description: "See my visual explorations",
     link: "https://www.behance.net/Josephsanyaolu_",
-    target: "_top",
+    target: "_blank",
     linkText: "View on Behance",
   },
   {
