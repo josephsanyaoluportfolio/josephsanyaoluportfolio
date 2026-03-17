@@ -1,11 +1,14 @@
-import { motion } from "framer-motion";
+import { motion, type Easing } from "framer-motion";
 
 const draw = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: (i: number) => ({
     pathLength: 1,
     opacity: 0.15,
-    transition: { pathLength: { delay: i * 0.3, duration: 1.5, ease: "easeInOut" }, opacity: { delay: i * 0.3, duration: 0.5 } },
+    transition: {
+      pathLength: { delay: i * 0.3, duration: 1.5, ease: "easeInOut" as Easing },
+      opacity: { delay: i * 0.3, duration: 0.5 },
+    },
   }),
 };
 

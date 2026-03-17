@@ -39,7 +39,6 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Controls */}
             <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
               <button onClick={handleZoomOut} className="w-9 h-9 rounded-full bg-background/80 border border-border flex items-center justify-center hover:bg-muted transition-colors">
                 <ZoomOut size={16} className="text-foreground" />
@@ -56,9 +55,7 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
             </div>
             <div className="overflow-auto max-h-[90vh]" style={{ cursor: zoom > 1 ? 'grab' : 'default' }}>
               <div style={{ transform: `scale(${zoom})`, transformOrigin: 'center center', transition: 'transform 0.2s ease' }}>
-                {children ? (
-                  children
-                ) : (
+                {children ? children : (
                   <div className="aspect-[16/9] bg-muted flex items-center justify-center">
                     <span className="text-lg text-muted-foreground font-sans">{label}</span>
                   </div>
