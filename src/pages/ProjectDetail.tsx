@@ -187,16 +187,14 @@ const ProjectDetail = () => {
                 );
               })}
             </div>
-            {project.slug === "paytal-fintech" && (
-              <a
-                href="https://www.behance.net/gallery/188406433/PAYTAL-FINTECH-APP"
-                target="_top"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
-              >
-                View full case study on Behance <ArrowRight size={14} />
-              </a>
-            )}
+            <a
+              href={project.slug === "paytal-fintech" ? "https://www.behance.net/gallery/188406433/PAYTAL-FINTECH-APP" : "https://www.behance.net/Josephsanyaolu_"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
+            >
+              View full idea <ArrowRight size={14} />
+            </a>
             <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
               {selectedExplorationImage ? (
                 <div className="bg-muted flex items-center justify-center overflow-hidden">

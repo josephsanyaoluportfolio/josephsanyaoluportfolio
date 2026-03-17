@@ -71,8 +71,8 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[15rem] h-[15rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover" />
+              <div className="w-[30rem] h-[30rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-110" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
@@ -220,7 +220,7 @@ const About = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer">
+                  <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer" download="Joseph_Sanyaolu_Resume">
                     <Download size={16} />
                     Download Resume
                   </a>

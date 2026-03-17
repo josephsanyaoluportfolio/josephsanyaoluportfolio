@@ -108,7 +108,7 @@ const Work = () => {
             </p>
             <a
               href="https://www.behance.net/Josephsanyaolu_"
-              target="_top"
+              target="_blank"
               rel="noopener noreferrer"
               className={buttonVariants({ size: "lg", className: "gap-2" })}
             >
