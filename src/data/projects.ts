@@ -18,6 +18,7 @@ export interface Project {
   keyDecisions: string[];
   outcomeReflection: string;
   explorationLabels?: string[];
+  viewFullIdeaUrl?: string;
 }
 
 export const projects: Project[] = [
@@ -28,7 +29,7 @@ export const projects: Project[] = [
     description: "A modern mobile finance application that helps users manage spending, track budgets, and monitor financial activity through a clean and intuitive mobile experience.",
     featured: true,
     role: "Product Designer",
-    timeline: "5 months",
+    timeline: "2 months",
     tags: ["Mobile App", "iOS", "Android", "Finance"],
     coverImage: "/assets/cover-paytal.png",
     overview: "Paytal is a fintech mobile application designed to simplify financial management for everyday users. The platform allows users to track expenses, manage budgets, and monitor their financial activity from a single dashboard.\n\nThe goal of the project was to create a clean and structured mobile interface that helps users easily understand their financial status while maintaining trust and clarity throughout the experience.\n\nThe project included the design of 70+ mobile screens covering budgeting, financial overview, transaction tracking, and account management.",
@@ -48,91 +49,100 @@ export const projects: Project[] = [
       "Maintained a clean and minimal interface so financial data remains easy to read and understand."
     ],
     outcomeReflection: "The Paytal project demonstrates how thoughtful product design can transform complex financial tools into a simple and accessible experience.\n\nBy focusing on clarity and structured information design, the interface helps users better understand their financial activity and maintain awareness of their spending habits.\n\nKey learning: simplifying financial data and presenting it clearly significantly improves how users interact with digital finance platforms.",
-    explorationLabels: ["Flows", "Design System", "UI Screens"],
+    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    viewFullIdeaUrl: "https://www.behance.net/gallery/188406433/PAYTAL-FINTECH-APP",
   },
   {
-    slug: "ecobank-ecommerce",
-    title: "EcoBank E-commerce Platform",
+    slug: "dijos-ordering",
+    title: "Dijos Menu & Ordering App",
     category: "E-commerce",
-    description: "A comprehensive e-commerce platform connecting local vendors with customers, featuring integrated payment solutions.",
+    description: "A mobile marketplace app that allows users to order food easily while enabling riders to accept deliveries and earn through a simple and connected system.",
     featured: true,
     role: "Product Designer",
-    timeline: "8 months",
-    tags: ["Web App", "Marketplace", "Payments"],
-    overview: "EcoBank is an e-commerce platform designed to empower local vendors by providing them with a digital storefront and integrated payment processing, making online selling accessible and profitable.",
-    problemGoal: "Local vendors lacked affordable, easy to use e-commerce tools. Customers wanted a trustworthy local marketplace. The goal was to bridge this gap with a platform that serves both sides effectively.",
-    roleDetail: "Product Designer — led the UX/UI design for the customer facing marketplace and vendor dashboard, working with a cross-functional team of 8.",
+    timeline: "6 months",
+    tags: ["Mobile and Website", "Marketplace", "E-commerce", "Payment"],
+    overview: "Dijos is a food ordering and delivery mobile application that connects users with local food vendors and restaurants.\n\nThe platform also allows individuals to register as riders, accept delivery requests, and earn directly within the app.\n\nThe goal of the project was to design a simple and structured experience that supports both customers and riders while keeping ordering, tracking, and payments easy to use.\n\nThe project includes multiple features such as food ordering, delivery tracking, wallet payments, rider onboarding, and admin management.",
+    problemGoal: "Most food delivery apps focus mainly on customers and do not properly support riders, which leads to delays, poor coordination, and a weak delivery experience.\n\nUsers also face issues with complicated ordering steps and lack of clear tracking during deliveries.\n\nThe goal of Dijos was to create a balanced platform that improves both the ordering experience for users and the workflow for riders while keeping everything simple and easy to understand.",
+    roleDetail: "Product Designer (Subtle/Collaborative idea) responsible for designing the overall product experience from research to final UI.\n\nWorked collaboratively to structure both user and rider flows, focusing on simplicity, clarity, and smooth interaction across the platform.",
     researchInsights: [
-      "Vendors spent an average of 3 hours daily managing orders across multiple channels",
-      "Customers abandoned carts 60% of the time due to unclear shipping information",
-      "Mobile first design was critical as 85% of users accessed via smartphones",
-      "Trust badges and verified seller indicators significantly increased purchase intent"
+      "Users want a fast and simple way to order food without too many steps.",
+      "Clear tracking and updates improve trust during delivery.",
+      "Riders need a simple onboarding process and clear earnings visibility.",
+      "Flexible payment options like wallet, transfer, and card are important for users."
     ],
-    designExploration: "Created user journey maps for both vendors and customers. Designed and tested 4 variations of the product listing page. Iterated on the checkout flow through 3 rounds of usability testing with 20 participants.",
-    finalSolution: "A dual interface platform with an intuitive vendor dashboard for inventory and order management, paired with a clean, mobile optimized marketplace featuring smart search, transparent pricing, and streamlined checkout.",
+    designExploration: "The design process focused on creating a simple flow for both ordering food and managing deliveries.\n\nDifferent layout ideas were explored to balance multiple features like menu browsing, cart, payments, and tracking without overwhelming the user.\n\nThe goal was to keep the experience clean while supporting both customers and riders in one system.",
+    finalSolution: "The final design provides a simple and connected platform where users can order food, track deliveries, and manage payments easily.\n\nRiders can accept orders, track deliveries, and monitor their earnings within a clear and structured interface.\n\nThe system supports both users and riders without making the experience complex.",
     keyDecisions: [
-      "Designed separate but connected experiences for vendors and customers",
-      "Implemented real time order tracking to build buyer confidence",
-      "Used a card based layout for easy scanning on mobile devices",
-      "Integrated multiple local payment methods beyond credit cards"
+      "Simplified ordering flow to reduce steps and improve speed.",
+      "Designed a system that supports both users and riders in one platform.",
+      "Used clear tracking to improve delivery transparency.",
+      "Integrated wallet and multiple payment options for flexibility.",
+      "Maintained a clean interface to keep the experience easy to use."
     ],
-    outcomeReflection: "Platform onboarded 150+ vendors in the first month. Customer satisfaction scores averaged 4.6/5. The integrated approach reduced vendor order management time by 60%. Reflection: designing for two distinct user groups requires constant balancing of competing needs."
+    outcomeReflection: "The Dijos project shows how a well-structured product can improve both customer and rider experiences in a delivery system.\n\nBy focusing on simplicity and balance, the platform becomes easier to use and more effective.\n\nKey learning: designing for multiple users in one system requires clarity, structure, and simplicity to work well.",
+    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    viewFullIdeaUrl: "https://www.figma.com/design/UJyRsplaFH83WEvMbrkEZB/Dijos-E-commerce-Mobile-app?node-id=3-7&t=r4k35yRaK1QuLwvi-1",
   },
   {
-    slug: "lms-admin",
-    title: "LMS Admin Portal & Course Cloning",
+    slug: "emozioni-edu",
+    title: "Emozioni in Movimento",
     category: "SaaS & EdTech",
-    description: "An admin portal for learning management with a powerful course cloning feature to streamline content creation.",
+    description: "A modern educational platform that connects parents with tutors and learning programs for children through a structured and engaging digital experience.",
     featured: true,
     role: "Product Designer",
     timeline: "5 months",
     tags: ["Web App", "Dashboard", "Education"],
-    overview: "The LMS Admin Portal provides educational administrators with powerful tools to manage courses, students, and content. The course cloning feature allows rapid creation of new courses from existing templates.",
-    problemGoal: "Administrators spent excessive time recreating similar courses from scratch. The goal was to design a cloning feature that preserved course structure while allowing easy customization, reducing course creation time by 70%.",
-    roleDetail: "Product Designer — responsible for the admin portal UX and the course cloning feature, collaborating with education specialists and developers.",
+    overview: "Emozioni in Movimento is an educational platform designed to help parents find trusted tutors and structured learning programs for their children.\n\nThe project focused on redesigning the existing website to improve clarity, user experience, and conversion.\n\nThe platform allows teachers and tutors to showcase their services while enabling parents to discover, connect, and enroll their children in learning activities.\n\nThis project was designed for an Italian client in 2023 and was not launched publicly.",
+    problemGoal: "The existing platform lacked structure, clarity, and engagement, making it difficult for users to understand services and take action.\n\nParents struggled to navigate the platform and complete sign-ups, which affected overall conversion and growth.\n\nThe goal was to redesign the platform to improve usability, increase trust, and create a more engaging experience that drives user conversion.",
+    roleDetail: "Product Designer responsible for redesigning the platform experience from research to final interface.\n\nWorked collaboratively to improve structure, simplify navigation, and design a more engaging and conversion-focused interface.\n\nA key challenge was working with mixed Italian and English content, which required translating and restructuring information to fully understand the product scope and design a clear user experience.",
     researchInsights: [
-      "Admins created an average of 15 similar courses per semester",
-      "Manual course creation took 4 to 6 hours per course",
-      "Most courses shared 60 to 80% of their structure with existing ones",
-      "Bulk editing capabilities were the most requested admin feature"
+      "Users need clear information before trusting educational platforms.",
+      "Parents prefer simple navigation and quick access to services.",
+      "Visual structure and content clarity improve engagement and conversion.",
+      "Trust indicators are important when choosing tutors for children."
     ],
-    designExploration: "Mapped the complete course creation workflow and identified redundancies. Explored template based, drag and drop, and wizard based cloning approaches. Tested prototypes with 8 administrators across 3 institutions.",
-    finalSolution: "A smart cloning system that allows admins to duplicate courses with granular control over which elements to copy. Includes a visual diff view for comparing original and cloned courses, and batch editing for simultaneous updates across cloned courses.",
+    designExploration: "The design process focused on restructuring the website layout to improve clarity and flow.\n\nDifferent layout approaches were explored for the homepage, service sections, and call-to-action areas to guide users toward sign-up.\n\nThe goal was to create a clean and engaging interface that communicates value quickly and encourages action.",
+    finalSolution: "The final design introduces a clean and structured platform that clearly presents services, builds trust, and guides users toward conversion.\n\nImproved layout, visual hierarchy, and clear call-to-action sections make it easier for parents to explore and enroll in programs.\n\nThe platform supports both tutors and parents while maintaining a simple and engaging experience.",
     keyDecisions: [
-      "Provided granular cloning controls rather than all or nothing duplication",
-      "Added a visual diff tool for comparing course versions",
-      "Implemented batch operations for efficiency at scale",
-      "Designed clear status indicators for cloned vs original content"
+      "Simplified the website structure to improve navigation and clarity.",
+      "Focused on strong call-to-action sections to increase conversions.",
+      "Used clean layouts to improve readability and user engagement.",
+      "Designed trust-focused sections to support decision making."
     ],
-    outcomeReflection: "Course creation time reduced by 75%, exceeding the initial goal. Admin satisfaction scores increased from 3.2 to 4.7 out of 5. The cloning feature became the most used admin function within 2 months of launch."
+    outcomeReflection: "The redesign led to a significant improvement in user engagement and platform growth.\n\nUser base increased from 12,355 to over 76,000 users within 1.5 years.\n\nThe project demonstrates how improving structure, clarity, and user experience can directly impact conversion and growth.\n\nKey learning: clear communication and simple design decisions can significantly improve user trust and platform performance.",
+    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    viewFullIdeaUrl: "https://www.figma.com/design/LkvWKFJe873ZPgDvl02JVr/Project-Emozioni-in-movimento?node-id=0-1&t=uoKD0X1TJd7zVLiU-1",
   },
   {
     slug: "shooty-referral",
     title: "Shooty Referral System",
     category: "Growth & Engagement",
-    description: "A gamified referral system designed to drive organic user acquisition and reward loyal customers.",
+    description: "A referral-based platform that allows users to invite others and earn rewards through a simple sharing system.",
     featured: false,
     role: "Product Designer",
-    timeline: "4 months",
-    tags: ["Mobile App", "Gamification", "Growth"],
-    overview: "Shooty's referral system was designed to transform existing users into brand advocates through a gamified reward structure that makes sharing feel rewarding and fun.",
-    problemGoal: "The platform had strong retention but low organic growth. The goal was to design a referral system that felt natural within the user experience and motivated sharing without being intrusive.",
-    roleDetail: "Product Designer — owned the complete referral flow design, from initial concept through A/B testing and optimization.",
+    timeline: "2 months",
+    tags: ["Web App (Responsive)", "Gamification", "Growth", "Referral"],
+    overview: "Shooty is a referral-based platform that allows users to invite others and earn rewards through a simple sharing system.\n\nBoth the referrer and the referred user receive 5GB of free storage upon successful registration.\n\nThe project focused on designing a responsive website that clearly communicates the referral process, builds trust, and encourages users to participate.\n\nThe platform includes sections such as testimonials, partners, achievements, milestones, and key product information.",
+    problemGoal: "Many referral systems are confusing or do not clearly explain how users benefit, leading to low participation and drop-offs.\n\nUsers often do not trust referral platforms or understand how rewards are earned.\n\nThe goal was to design a simple and transparent referral experience that clearly explains the process, builds trust, and encourages users to invite others.",
+    roleDetail: "Product Designer responsible for designing the referral experience and overall website structure.\n\nWorked collaboratively to create a clear user flow, improve content structure, and design both light and dark mode interfaces for better usability.",
     researchInsights: [
-      "Users were willing to refer but found existing share mechanisms too complex",
-      "Tiered rewards performed better than flat rate incentives in competitor analysis",
-      "Social proof (showing how many friends joined) increased referral completion by 25%",
-      "Users preferred in app sharing over external link copying"
+      "Users are more likely to refer others when the reward is clear and easy to understand.",
+      "Simple steps increase participation in referral programs.",
+      "Trust elements like testimonials and partners improve credibility.",
+      "Visual clarity helps users quickly understand how the system works."
     ],
-    designExploration: "Explored 5 different referral flow concepts from simple share buttons to full gamified dashboards. Wireframed and prototyped 3 finalists. Conducted A/B tests on reward visualization approaches.",
-    finalSolution: "A milestone based referral dashboard integrated into the main app experience. Users can track referrals, see rewards progress, and share via multiple channels with pre crafted messages. Visual celebrations mark each milestone.",
+    designExploration: "The design focused on simplifying how the referral system is presented to users.\n\nDifferent layout structures were explored to clearly explain the process, highlight rewards, and guide users toward sharing their referral code.\n\nThe goal was to make the experience straightforward, engaging, and easy to follow.",
+    finalSolution: "The final design introduces a clear and engaging referral platform that explains the process in simple steps.\n\nUsers can easily understand how to invite others, track rewards, and benefit from the system.\n\nThe responsive design with light and dark mode ensures accessibility across devices while maintaining a clean and modern interface.",
     keyDecisions: [
-      "Integrated referral prompts at natural user journey touchpoints",
-      "Designed visual progress indicators to encourage continued sharing",
-      "Created personalized referral messages to increase conversion",
-      "Built in social proof elements showing community participation"
+      "Simplified the referral process into clear and easy steps.",
+      "Highlighted rewards early to motivate user participation.",
+      "Added trust elements like testimonials and partners.",
+      "Designed for both light and dark mode for better usability.",
+      "Maintained a clean layout to improve clarity and engagement."
     ],
-    outcomeReflection: "Referral driven signups increased by 180% in 3 months. The average user referred 2.3 friends compared to 0.4 before. Key insight: making progress visible and celebrating small wins drives sustained engagement better than large one time rewards."
+    outcomeReflection: "The Shooty project shows how simplifying a referral system can improve user understanding and engagement.\n\nBy focusing on clarity, motivation, and trust, the platform creates a more effective growth experience.\n\nKey learning: users are more likely to engage with referral systems when the value is clear and the process is simple.",
+    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    viewFullIdeaUrl: "https://www.behance.net/gallery/201300989/Shooty-Referral-%28Mobile-View%29",
   },
   {
     slug: "vibed-eu",
@@ -141,26 +151,29 @@ export const projects: Project[] = [
     description: "A roommate matching and social platform enabling users to find compatible living partners through smart matching, calls, and chats.",
     featured: false,
     role: "Product Designer",
-    timeline: "5 months",
-    tags: ["Mobile App", "Social", "Matching"],
-    overview: "Vibed EU is a social platform designed to help people find compatible roommates through intelligent matching algorithms, real time chat, and video calls, making the roommate search less stressful and more human.",
-    problemGoal: "Finding a compatible roommate is stressful and often relies on shallow listings. The goal was to design a platform that goes beyond basic filters to match people based on lifestyle compatibility and communication preferences.",
-    roleDetail: "Product Designer — responsible for the end to end design of the matching flow, chat experience, and call interface.",
+    timeline: "1 month 2 weeks",
+    tags: ["Mobile App", "Web App (responsive)"],
+    overview: "Vibed is a consumer-to-consumer platform designed to help expats, students, and workers find compatible roommates through intelligent matching algorithms, real time chat, and video calls, making the roommate search less stressful and more human.\n\nThe app combines social matching with housing by allowing users to discover people with similar lifestyles, connect, and split rent easily.\n\nUsers can browse listings, match with potential roommates, chat, shared apartments and agree on housing decisions while using secure payment and agreement features.\n\nThe platform also supports solo renting and allows landlords to upload documents and manage agreements safely.",
+    problemGoal: "Finding affordable housing is difficult, especially for users who cannot afford to pay full rent alone.\n\nMost rental platforms only focus on listings and do not help users find the right people to live with, leading to mismatched expectations and trust issues.\n\nThe goal of Vibed was to design a simple and secure platform that helps users find compatible roommates, explore shared housing, and manage rental decisions with confidence.",
+    roleDetail: "Product Designer responsible for the end to end design process including research, ideation, interface design, and prototyping.\n\nWorked collaboratively to design matching flows, onboarding, and rental interactions while keeping the experience simple, clear, and secure.",
     researchInsights: [
-      "72% of users said previous roommate platforms lacked personality based matching",
-      "Video calls before committing to a roommate reduced conflict rates by 45%",
-      "Users valued lifestyle compatibility (sleep schedule, cleanliness) over location alone",
-      "In app messaging with icebreaker prompts increased first message rates by 60%"
+      "Users struggle to find trustworthy roommates online.",
+      "Compatibility and shared lifestyle are key when choosing who to live with.",
+      "Trust and safety features increase confidence in shared housing.",
+      "Users prefer simple, familiar interactions similar to social apps."
     ],
-    designExploration: "Explored swipe based, questionnaire based, and profile browsing matching models. Tested 3 onboarding variations with 15 participants. Iterated on the chat interface to balance casual conversation with structured roommate compatibility questions.",
-    finalSolution: "A compatibility first matching system with detailed lifestyle profiles, smart match scores, in app messaging with icebreakers, and integrated video calls. The design prioritizes trust building before commitment.",
+    designExploration: "The design process focused on combining social matching with property search in a simple and intuitive way.\n\nDifferent layout concepts were explored for swipe matching, profile setup, and listing discovery to reduce friction and improve usability.\n\nThe goal was to create a platform that feels familiar while solving a real housing problem.",
+    finalSolution: "The final design introduces a platform where users can easily find roommates, explore listings, and manage shared housing.\n\nSwipe-based matching helps users connect with compatible people, while chat and agreement features support decision making.\n\nSecure payment and document handling ensure safety throughout the rental process.",
     keyDecisions: [
-      "Chose compatibility scoring over simple swiping for deeper matches",
-      "Integrated video calls directly into the matching flow",
-      "Designed icebreaker prompts to reduce first message anxiety",
-      "Built verification badges to increase trust between potential roommates"
+      "Used swipe-based matching to simplify roommate discovery.",
+      "Focused on profile verification to improve trust and safety.",
+      "Combined social interaction with rental listings in one system.",
+      "Designed simple onboarding to capture preferences quickly.",
+      "Maintained a clean and structured interface across web and mobile."
     ],
-    outcomeReflection: "Match acceptance rate reached 68% compared to industry average of 30%. User satisfaction with roommate compatibility scored 4.5/5. Key learning: social products succeed when they reduce friction in vulnerable interactions."
+    outcomeReflection: "The Vibed project shows how combining social matching with housing can solve both affordability and trust challenges.\n\nBy focusing on compatibility and simplicity, the platform creates a better shared living experience.\n\nKey learning: using familiar social patterns can make complex real world problems easier to solve and understand.",
+    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    viewFullIdeaUrl: "https://www.figma.com/design/qJylOFPEd7DjGWW15ZIqKb/Vibed-EU?node-id=0-1&t=Vje6hHj1CmL9XudX-1",
   }
 ];
 

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Briefcase, Wrench, ArrowRight, Download, Quote } from "lucide-react";
 import josephPortrait from "@/assets/joseph-portrait.png";
+import { SectionDoodle, ConnectDoodle } from "@/components/Doodles";
 
 const experience = [
   {
@@ -63,7 +64,8 @@ const About = () => {
   return (
       <main>
         {/* Hero with avatar — centered */}
-        <section className="max-w-4xl mx-auto px-6 py-20">
+        <section className="relative max-w-4xl mx-auto px-6 py-20">
+          <SectionDoodle position="right" />
           <motion.div {...fadeUp} className="flex flex-col items-center text-center">
             <motion.div
               className="mb-8"
@@ -71,8 +73,8 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[30rem] h-[30rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-110" />
+              <div className="w-[27rem] h-[27rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-contain" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
@@ -206,7 +208,8 @@ const About = () => {
         </section>
 
         {/* Let's Work Together */}
-        <section className="bg-card border-t border-border">
+        <section className="relative bg-card border-t border-border">
+          <ConnectDoodle />
           <div className="max-w-4xl mx-auto px-6 py-20 text-center">
             <motion.div {...fadeUp}>
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground font-sans">

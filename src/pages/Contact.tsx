@@ -1,6 +1,7 @@
 import SectionLabel from "@/components/SectionLabel";
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
+import { SectionDoodle } from "@/components/Doodles";
 
 const contactCards = [
   {
@@ -52,17 +53,18 @@ const fadeUp = {
 const Contact = () => {
   return (
       <main>
-        <section className="max-w-4xl mx-auto px-6 py-20">
+        <section className="relative max-w-4xl mx-auto px-6 py-20">
+          <SectionDoodle position="left" />
           <motion.div {...fadeUp}>
             <SectionLabel>Get in Touch</SectionLabel>
             <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-6">
               Let's Create Something Together
             </h1>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl">
-              Beyond my portfolio, I have additional projects I'd be happy to share, some aren't included here due to confidentiality, but I can walk you through them privately via call.
+              Beyond these, I have additional projects, that are not included here (restricted by confidentiality) but I am happy to walk you through privately if you looking for more.
             </p>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-              I'm always excited to hear about new projects and opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+              I am always excited to discuss new opportunities; whether you have a specific project or just want to say hi, I'll get back to you as soon as possible!
             </p>
           </motion.div>
         </section>

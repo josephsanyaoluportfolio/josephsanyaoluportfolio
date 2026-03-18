@@ -32,9 +32,10 @@ const MoreWorkSection = () => {
               <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">
                 {work.title}
               </h3>
-              <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4">
+              <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-3">
                 {work.description}
               </p>
+              <p className="text-xs text-muted-foreground font-sans mb-4">Available for download on iOS & Android</p>
               {work.liveUrl && (
                 <a
                   href={work.liveUrl}
