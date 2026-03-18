@@ -6,6 +6,7 @@ import SectionLabel from "@/components/SectionLabel";
 import { getAllProjects, additionalWork } from "@/data/projects";
 import { motion } from "framer-motion";
 import coverPaytal from "@/assets/cover-paytal.png";
+import { SectionDoodle } from "@/components/Doodles";
 
 const Work = () => {
   const allProjects = getAllProjects();
@@ -77,7 +78,8 @@ const Work = () => {
               >
                 <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{work.category}</Badge>
                 <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">{work.title}</h3>
-                <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4">{work.description}</p>
+                <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-3">{work.description}</p>
+                <p className="text-xs text-muted-foreground font-sans mb-4">Available for download on iOS & Android</p>
                 {work.liveUrl && (
                   <a href={work.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-accent hover:gap-2 transition-all font-sans">
                     View Live <ExternalLink size={14} />
@@ -90,7 +92,8 @@ const Work = () => {
       </div>
 
       {/* Explorations Section */}
-      <div className="bg-[hsl(207,60%,97%)]">
+      <div className="relative bg-[hsl(207,60%,97%)]">
+        <SectionDoodle position="left" />
         <div className="max-w-6xl mx-auto px-6 py-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

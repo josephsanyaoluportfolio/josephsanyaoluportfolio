@@ -51,8 +51,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-[26rem] h-[26rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-110" />
+          <div className="w-[24rem] h-[24rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-contain" />
           </div>
         </motion.div>
       </div>
