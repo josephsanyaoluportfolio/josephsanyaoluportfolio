@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Maintained a clean and minimal interface so financial data remains easy to read and understand."
     ],
     outcomeReflection: "The Paytal project demonstrates how thoughtful product design can transform complex financial tools into a simple and accessible experience.\n\nBy focusing on clarity and structured information design, the interface helps users better understand their financial activity and maintain awareness of their spending habits.\n\nKey learning: simplifying financial data and presenting it clearly significantly improves how users interact with digital finance platforms.",
-    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.behance.net/gallery/188406433/PAYTAL-FINTECH-APP",
   },
   {
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       "Maintained a clean interface to keep the experience easy to use."
     ],
     outcomeReflection: "The Dijos project shows how a well-structured product can improve both customer and rider experiences in a delivery system.\n\nBy focusing on simplicity and balance, the platform becomes easier to use and more effective.\n\nKey learning: designing for multiple users in one system requires clarity, structure, and simplicity to work well.",
-    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.figma.com/design/UJyRsplaFH83WEvMbrkEZB/Dijos-E-commerce-Mobile-app?node-id=3-7&t=r4k35yRaK1QuLwvi-1",
   },
   {
@@ -90,9 +90,9 @@ export const projects: Project[] = [
     description: "A modern educational platform that connects parents with tutors and learning programs for children through a structured and engaging digital experience.",
     featured: true,
     role: "Product Designer",
-    timeline: "5 months",
+    timeline: "2 months",
     tags: ["Web App", "Dashboard", "Education"],
-    overview: "Emozioni in Movimento is an educational platform designed to help parents find trusted tutors and structured learning programs for their children.\n\nThe project focused on redesigning the existing website to improve clarity, user experience, and conversion.\n\nThe platform allows teachers and tutors to showcase their services while enabling parents to discover, connect, and enroll their children in learning activities.\n\nThis project was designed for an Italian client in 2023 and was not launched publicly.",
+    overview: "Emozioni in Movimento is an educational platform designed to help parents find trusted tutors and structured learning programs for their children.\n\nThe project focused on redesigning the existing website to improve clarity, user experience, and conversion.\n\nThe platform allows teachers and tutors to showcase their services while enabling parents to discover, connect, and enroll their children in learning activities.\n\nThis project was designed for an Italian client in 2023.",
     problemGoal: "The existing platform lacked structure, clarity, and engagement, making it difficult for users to understand services and take action.\n\nParents struggled to navigate the platform and complete sign-ups, which affected overall conversion and growth.\n\nThe goal was to redesign the platform to improve usability, increase trust, and create a more engaging experience that drives user conversion.",
     roleDetail: "Product Designer responsible for redesigning the platform experience from research to final interface.\n\nWorked collaboratively to improve structure, simplify navigation, and design a more engaging and conversion-focused interface.\n\nA key challenge was working with mixed Italian and English content, which required translating and restructuring information to fully understand the product scope and design a clear user experience.",
     researchInsights: [
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       "Designed trust-focused sections to support decision making."
     ],
     outcomeReflection: "The redesign led to a significant improvement in user engagement and platform growth.\n\nUser base increased from 12,355 to over 76,000 users within 1.5 years.\n\nThe project demonstrates how improving structure, clarity, and user experience can directly impact conversion and growth.\n\nKey learning: clear communication and simple design decisions can significantly improve user trust and platform performance.",
-    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.figma.com/design/LkvWKFJe873ZPgDvl02JVr/Project-Emozioni-in-movimento?node-id=0-1&t=uoKD0X1TJd7zVLiU-1",
   },
   {
@@ -141,18 +141,18 @@ export const projects: Project[] = [
       "Maintained a clean layout to improve clarity and engagement."
     ],
     outcomeReflection: "The Shooty project shows how simplifying a referral system can improve user understanding and engagement.\n\nBy focusing on clarity, motivation, and trust, the platform creates a more effective growth experience.\n\nKey learning: users are more likely to engage with referral systems when the value is clear and the process is simple.",
-    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.behance.net/gallery/201300989/Shooty-Referral-%28Mobile-View%29",
   },
   {
     slug: "vibed-eu",
     title: "Vibed EU",
-    category: "SocialTech",
+    category: "Mobile App - Web App (Responsive) Social - Matching",
     description: "A roommate matching and social platform enabling users to find compatible living partners through smart matching, calls, and chats.",
     featured: false,
     role: "Product Designer",
     timeline: "1 month 2 weeks",
-    tags: ["Mobile App", "Web App (responsive)"],
+    tags: ["Mobile App", "Web App (Responsive)", "Social", "Matching"],
     overview: "Vibed is a consumer-to-consumer platform designed to help expats, students, and workers find compatible roommates through intelligent matching algorithms, real time chat, and video calls, making the roommate search less stressful and more human.\n\nThe app combines social matching with housing by allowing users to discover people with similar lifestyles, connect, and split rent easily.\n\nUsers can browse listings, match with potential roommates, chat, shared apartments and agree on housing decisions while using secure payment and agreement features.\n\nThe platform also supports solo renting and allows landlords to upload documents and manage agreements safely.",
     problemGoal: "Finding affordable housing is difficult, especially for users who cannot afford to pay full rent alone.\n\nMost rental platforms only focus on listings and do not help users find the right people to live with, leading to mismatched expectations and trust issues.\n\nThe goal of Vibed was to design a simple and secure platform that helps users find compatible roommates, explore shared housing, and manage rental decisions with confidence.",
     roleDetail: "Product Designer responsible for the end to end design process including research, ideation, interface design, and prototyping.\n\nWorked collaboratively to design matching flows, onboarding, and rental interactions while keeping the experience simple, clear, and secure.",
@@ -172,7 +172,7 @@ export const projects: Project[] = [
       "Maintained a clean and structured interface across web and mobile."
     ],
     outcomeReflection: "The Vibed project shows how combining social matching with housing can solve both affordability and trust challenges.\n\nBy focusing on compatibility and simplicity, the platform creates a better shared living experience.\n\nKey learning: using familiar social patterns can make complex real world problems easier to solve and understand.",
-    explorationLabels: ["Flows", "Design System", "Some UI Screens"],
+    explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.figma.com/design/qJylOFPEd7DjGWW15ZIqKb/Vibed-EU?node-id=0-1&t=Vje6hHj1CmL9XudX-1",
   }
 ];
