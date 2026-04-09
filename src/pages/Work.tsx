@@ -6,7 +6,17 @@ import SectionLabel from "@/components/SectionLabel";
 import { getAllProjects, additionalWork } from "@/data/projects";
 import { motion } from "framer-motion";
 import coverPaytal from "@/assets/cover-paytal.png";
+import coverVibed from "@/assets/cover-vibed.png";
+import coverShooty from "@/assets/cover-shooty.png";
+import coverDijos from "@/assets/cover-dijos.png";
 import { SectionDoodle } from "@/components/Doodles";
+
+const projectCovers: Record<string, string> = {
+  "paytal-fintech": coverPaytal,
+  "vibed-eu": coverVibed,
+  "shooty-referral": coverShooty,
+  "dijos-ordering": coverDijos,
+};
 
 const Work = () => {
   const allProjects = getAllProjects();
@@ -40,8 +50,8 @@ const Work = () => {
               <Link to={`/work/${project.slug}`} className="group block h-full">
                 <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
                   <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
-                    {project.slug === 'paytal-fintech' ? (
-                      <img src={coverPaytal} alt={project.title} className="w-full h-full object-cover" />
+                    {projectCovers[project.slug] ? (
+                      <img src={projectCovers[project.slug]} alt={project.title} className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">{project.title.charAt(0)}</span>
                     )}
