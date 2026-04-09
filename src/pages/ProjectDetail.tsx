@@ -10,16 +10,40 @@ import coverPaytal from "@/assets/cover-paytal.png";
 import paytalDesignSystem from "@/assets/paytal-design-system.png";
 import paytalUserFlow from "@/assets/paytal-user-flow.png";
 import paytalUiScreens from "@/assets/paytal-ui-screens.png";
+import coverVibed from "@/assets/cover-vibed.png";
+import vibedDesignSystem from "@/assets/vibed-design-system.png";
+import vibedUiScreens from "@/assets/vibed-ui-screens.png";
+import coverShooty from "@/assets/cover-shooty.png";
+import shootyDesignSystem from "@/assets/shooty-design-system.png";
+import shootyUiScreens from "@/assets/shooty-ui-screens.png";
+import coverDijos from "@/assets/cover-dijos.png";
+import dijosDesignSystem from "@/assets/dijos-design-system.png";
+import dijosUiScreens from "@/assets/dijos-ui-screens.png";
 
 const coverImages: Record<string, string> = {
   "paytal-fintech": coverPaytal,
+  "vibed-eu": coverVibed,
+  "shooty-referral": coverShooty,
+  "dijos-ordering": coverDijos,
 };
 
 const explorationImages: Record<string, Record<string, string>> = {
   "paytal-fintech": {
-    "Flows": paytalUserFlow,
+    "UX Highlight": paytalUserFlow,
     "Design System": paytalDesignSystem,
     "Some UI Screens": paytalUiScreens,
+  },
+  "vibed-eu": {
+    "Design System": vibedDesignSystem,
+    "Some UI Screens": vibedUiScreens,
+  },
+  "shooty-referral": {
+    "Design System": shootyDesignSystem,
+    "Some UI Screens": shootyUiScreens,
+  },
+  "dijos-ordering": {
+    "Design System": dijosDesignSystem,
+    "Some UI Screens": dijosUiScreens,
   },
 };
 
@@ -57,8 +81,9 @@ const ProjectDetail = () => {
   const prevProject = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
 
   const hasCoverImage = coverImages[project.slug];
-  const explorationLabels = project.explorationLabels || ["Flows", "Design System", "Some UI Screens"];
+  const explorationLabels = project.explorationLabels || ["UX Highlight", "Design System", "Some UI Screens"];
   const selectedExplorationImage = lightboxOpen ? explorationImages[project.slug]?.[lightboxOpen] : undefined;
+  const isUiScreens = lightboxOpen === "Some UI Screens";
 
   return (
     <main>
@@ -178,11 +203,9 @@ const ProjectDetail = () => {
                     ) : (
                       <span className="text-sm text-muted-foreground font-sans">{label}</span>
                     )}
-                    {previewImage && (
-                      <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
-                        {label}
-                      </span>
-                    )}
+                    <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
+                      {label}
+                    </span>
                   </div>
                 );
               })}
