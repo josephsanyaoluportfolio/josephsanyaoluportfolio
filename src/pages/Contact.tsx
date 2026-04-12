@@ -53,7 +53,7 @@ const fadeUp = {
 const Contact = () => {
   return (
       <main>
-        <section className="relative max-w-4xl mx-auto px-6 py-20">
+        <section className="relative max-w-4xl mx-auto px-6 py-14">
           <SectionDoodle position="left" />
           <motion.div {...fadeUp}>
             <SectionLabel>Get in Touch</SectionLabel>
