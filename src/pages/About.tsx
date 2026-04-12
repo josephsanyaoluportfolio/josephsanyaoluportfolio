@@ -73,8 +73,8 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[20rem] h-[20rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-[90%] h-[90%] object-contain object-center" />
+              <div className="w-[16rem] h-[16rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-125" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>

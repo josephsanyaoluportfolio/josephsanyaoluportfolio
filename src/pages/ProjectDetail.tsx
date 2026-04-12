@@ -8,42 +8,54 @@ import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import coverPaytal from "@/assets/cover-paytal.png";
 import paytalDesignSystem from "@/assets/paytal-design-system.png";
-import paytalUserFlow from "@/assets/paytal-user-flow.png";
+import paytalUxHighlight from "@/assets/paytal-ux-highlight.png";
 import paytalUiScreens from "@/assets/paytal-ui-screens.png";
 import coverVibed from "@/assets/cover-vibed.png";
 import vibedDesignSystem from "@/assets/vibed-design-system.png";
+import vibedUxHighlight from "@/assets/vibed-ux-highlight.png";
 import vibedUiScreens from "@/assets/vibed-ui-screens.png";
 import coverShooty from "@/assets/cover-shooty.png";
 import shootyDesignSystem from "@/assets/shooty-design-system.png";
+import shootyUxHighlight from "@/assets/shooty-ux-highlight.png";
 import shootyUiScreens from "@/assets/shooty-ui-screens.png";
 import coverDijos from "@/assets/cover-dijos.png";
 import dijosDesignSystem from "@/assets/dijos-design-system.png";
+import dijosUxHighlight from "@/assets/dijos-ux-highlight.png";
 import dijosUiScreens from "@/assets/dijos-ui-screens.png";
+import coverEmozioni from "@/assets/cover-emozioni.png";
+import emozionUxHighlight from "@/assets/emozioni-ux-highlight.png";
 
 const coverImages: Record<string, string> = {
   "paytal-fintech": coverPaytal,
   "vibed-eu": coverVibed,
   "shooty-referral": coverShooty,
   "dijos-ordering": coverDijos,
+  "emozioni-edu": coverEmozioni,
 };
 
 const explorationImages: Record<string, Record<string, string>> = {
   "paytal-fintech": {
-    "UX Highlight": paytalUserFlow,
+    "UX Highlight": paytalUxHighlight,
     "Design System": paytalDesignSystem,
     "Some UI Screens": paytalUiScreens,
   },
   "vibed-eu": {
+    "UX Highlight": vibedUxHighlight,
     "Design System": vibedDesignSystem,
     "Some UI Screens": vibedUiScreens,
   },
   "shooty-referral": {
+    "UX Highlight": shootyUxHighlight,
     "Design System": shootyDesignSystem,
     "Some UI Screens": shootyUiScreens,
   },
   "dijos-ordering": {
+    "UX Highlight": dijosUxHighlight,
     "Design System": dijosDesignSystem,
     "Some UI Screens": dijosUiScreens,
+  },
+  "emozioni-edu": {
+    "UX Highlight": emozionUxHighlight,
   },
 };
 
