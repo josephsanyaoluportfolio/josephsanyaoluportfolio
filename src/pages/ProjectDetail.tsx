@@ -24,6 +24,8 @@ import dijosUxHighlight from "@/assets/dijos-ux-highlight.png";
 import dijosUiScreens from "@/assets/dijos-ui-screens.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import emozionUxHighlight from "@/assets/emozioni-ux-highlight.png";
+import emozionDesignSystem from "@/assets/emozioni-design-system.png";
+import emozionUiScreens from "@/assets/emozioni-ui-screens.png";
 
 const coverImages: Record<string, string> = {
   "paytal-fintech": coverPaytal,
@@ -56,6 +58,8 @@ const explorationImages: Record<string, Record<string, string>> = {
   },
   "emozioni-edu": {
     "UX Highlight": emozionUxHighlight,
+    "Design System": emozionDesignSystem,
+    "Some UI Screens": emozionUiScreens,
   },
 };
 

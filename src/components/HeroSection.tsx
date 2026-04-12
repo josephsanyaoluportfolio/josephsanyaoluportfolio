@@ -7,7 +7,7 @@ import { HeroDoodles } from "./Doodles";
 
 const HeroSection = () => {
   return (
-    <section className="relative max-w-6xl mx-auto px-6 py-20 md:py-32">
+    <section className="relative max-w-6xl mx-auto px-6 py-14 md:py-24">
       <HeroDoodles />
       <div className="flex flex-col-reverse md:flex-row items-start gap-10 md:gap-14">
         <motion.div
@@ -37,7 +37,7 @@ const HeroSection = () => {
               </Link>
             </Button>
             <Button variant="outline" size="lg" className="gap-2" asChild>
-              <a href="https://resume.io/r/lqHTwZYBp" target="_blank" rel="noopener noreferrer" download="Joseph_Sanyaolu_Resume">
+              <a href="https://drive.google.com/uc?export=download&id=1aRs-faIbWrlV0C4NLuMamtTLPrzZFLhw" download="Joseph_Sanyaolu_Resume">
                 <Download size={16} />
                 Download Resume
               </a>
@@ -51,8 +51,8 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-[16rem] h-[16rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-125" />
+          <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-center scale-[1.4]" />
           </div>
         </motion.div>
       </div>

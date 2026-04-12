@@ -64,7 +64,7 @@ const About = () => {
   return (
       <main>
         {/* Hero with avatar — centered */}
-        <section className="relative max-w-4xl mx-auto px-6 py-20">
+        <section className="relative max-w-4xl mx-auto px-6 py-14">
           <SectionDoodle position="right" />
           <motion.div {...fadeUp} className="flex flex-col items-center text-center">
             <motion.div
@@ -73,8 +73,8 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[16rem] h-[16rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-top scale-125" />
+              <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-center scale-[1.4]" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
@@ -86,7 +86,7 @@ const About = () => {
 
         {/* My Story — left aligned */}
         <section className="border-t border-border">
-          <div className="max-w-4xl mx-auto px-6 py-16">
+          <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
@@ -101,7 +101,7 @@ const About = () => {
 
         {/* Skills */}
         <section className="bg-card border-t border-border">
-          <div className="max-w-4xl mx-auto px-6 py-16">
+          <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>Skills</SectionLabel>
               <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
@@ -119,7 +119,7 @@ const About = () => {
         </section>
 
         {/* Experience */}
-        <section className="max-w-4xl mx-auto px-6 py-16">
+        <section className="max-w-4xl mx-auto px-6 py-12">
           <motion.div {...fadeUp}>
             <SectionLabel>Experience</SectionLabel>
             <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-10">
@@ -161,7 +161,7 @@ const About = () => {
 
         {/* Design Philosophy */}
         <section className="bg-card border-t border-border">
-          <div className="max-w-4xl mx-auto px-6 py-16">
+          <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
@@ -190,7 +190,7 @@ const About = () => {
         </section>
 
         {/* Tools */}
-        <section className="max-w-4xl mx-auto px-6 py-16">
+        <section className="max-w-4xl mx-auto px-6 py-12">
           <motion.div {...fadeUp}>
             <SectionLabel>Tools</SectionLabel>
             <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
@@ -210,7 +210,7 @@ const About = () => {
         {/* Let's Work Together */}
         <section className="relative bg-card border-t border-border">
           <ConnectDoodle />
-          <div className="max-w-4xl mx-auto px-6 py-20 text-center">
+          <div className="max-w-4xl mx-auto px-6 py-14 text-center">
             <motion.div {...fadeUp}>
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground font-sans">
                 Let's Connect

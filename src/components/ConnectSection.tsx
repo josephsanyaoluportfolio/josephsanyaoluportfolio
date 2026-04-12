@@ -8,7 +8,7 @@ const ConnectSection = () => {
   return (
     <section className="relative bg-card border-t border-border">
       <ConnectDoodle />
-      <div className="max-w-6xl mx-auto px-6 py-24 text-center">
+      <div className="max-w-6xl mx-auto px-6 py-16 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
