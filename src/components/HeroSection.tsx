@@ -7,7 +7,7 @@ import { HeroDoodles } from "./Doodles";
 
 const HeroSection = () => {
   return (
-    <section className="relative max-w-6xl mx-auto px-6 py-20 md:py-32">
+    <section className="relative max-w-6xl mx-auto px-6 py-14 md:py-24">
       <HeroDoodles />
       <div className="flex flex-col-reverse md:flex-row items-start gap-10 md:gap-14">
         <motion.div
