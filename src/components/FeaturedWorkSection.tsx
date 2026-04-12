@@ -8,12 +8,14 @@ import coverPaytal from "@/assets/cover-paytal.png";
 import coverVibed from "@/assets/cover-vibed.png";
 import coverShooty from "@/assets/cover-shooty.png";
 import coverDijos from "@/assets/cover-dijos.png";
+import coverEmozioni from "@/assets/cover-emozioni.png";
 
 const projectCovers: Record<string, string> = {
   "paytal-fintech": coverPaytal,
   "vibed-eu": coverVibed,
   "shooty-referral": coverShooty,
   "dijos-ordering": coverDijos,
+  "emozioni-edu": coverEmozioni,
 };
 
 const FeaturedWorkSection = () => {
