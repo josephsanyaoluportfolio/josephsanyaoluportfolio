@@ -79,7 +79,10 @@ const About = () => {
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              UX-focused Product Designer &amp; AI Engineer, passionate about accessibility, clean interfaces, and data-driven decisions, turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+              Joseph is a Civil Engineer, UX focused Product Designer and AI Engineer who enjoys creating simple, thoughtful, and easy to use digital experiences 💡
+            </p>
+            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
+              He turns complex ideas into clear solutions, using user research and design thinking to build products that feel natural and genuinely helpful 🎯✨
             </p>
           </motion.div>
         </section>
