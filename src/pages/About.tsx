@@ -13,7 +13,7 @@ const experience = [
     company: "LINTECH GROUP  UK, London",
     workType: "",
     period: "Jan 2024 — Present",
-    description: "I drove product optimization through comprehensive UX research and iterative prototype testing, successfully delivering over 30 interface designs that aligned technical requirements with user satisfaction.",
+    description: "I drive product optimization through UX research and iterative prototyping, delivering over 30 interface designs that balance technical requirements with user satisfaction.",
   },
   {
     role: "UX Product Designer",
