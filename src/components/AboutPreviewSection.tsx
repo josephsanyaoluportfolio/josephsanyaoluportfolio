@@ -27,10 +27,10 @@ const AboutPreviewSection = () => {
         <SectionLabel>About Me</SectionLabel>
 
         <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
-          I design intuitive digital experiences that turn complex ideas into simple products 🎯
+          Not just a regular product designer, I understand the business side of products 🎯
         </p>
         <p className="font-sans text-lg font-semibold text-foreground mb-4 leading-relaxed max-w-3xl">
-          Focused on solving real user problems through clarity and thoughtful interaction design ✨
+          Identifying gaps, what's missing, and improving experiences with a consistent focus on intent and outcomes ✨ with a strong track record of meaningful product impact 👏
         </p>
 
         <p className="font-sans text-base italic text-muted-foreground mb-8 leading-relaxed max-w-3xl">
