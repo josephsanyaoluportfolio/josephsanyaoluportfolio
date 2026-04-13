@@ -41,7 +41,11 @@ const FeaturedWorkSection = () => {
               <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
                 <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
                   {projectCovers[project.slug] ? (
-                    <img src={projectCovers[project.slug]} alt={project.title} className="w-full h-full object-cover" />
+                    <img
+                      src={projectCovers[project.slug]}
+                      alt={project.title}
+                      className="w-full h-full object-cover animate-banner-pan group-hover:[animation-play-state:paused]"
+                    />
                   ) : (
                     <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">
                       {project.title.charAt(0)}

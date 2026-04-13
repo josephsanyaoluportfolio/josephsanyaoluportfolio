@@ -20,7 +20,7 @@ const HeroSection = () => {
             Joseph Sanyaolu
           </h1>
           <p className="mt-6 text-lg text-muted-foreground max-w-md mx-auto md:mx-0 font-sans leading-relaxed">
-            Product Designer creating thoughtful digital products that solve real user problems and deliver measurable business value.
+            Product Designer creating thoughtful digital products that solve real user problems and deliver measurable business value 💼
           </p>
           <div className="mt-4 flex items-center gap-2 text-sm font-medium text-accent font-sans">
             <span>UI/UX Design</span>
@@ -52,7 +52,7 @@ const HeroSection = () => {
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
           <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-center scale-[1.4]" />
+            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_20%]" />
           </div>
         </motion.div>
       </div>
