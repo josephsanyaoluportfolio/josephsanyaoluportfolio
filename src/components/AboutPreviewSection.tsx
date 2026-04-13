@@ -27,7 +27,10 @@ const AboutPreviewSection = () => {
         <SectionLabel>About Me</SectionLabel>
 
         <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
-          UX-focused Product Designer &amp; AI Engineer, passionate about accessibility, clean interfaces, and data-driven decisions, turning complex ideas into simple, meaningful digital experiences. I enjoy solving real user problems and designing products that are both intuitive and impactful.
+          I design intuitive digital experiences that turn complex ideas into simple products 🎯
+        </p>
+        <p className="font-sans text-lg font-semibold text-foreground mb-4 leading-relaxed max-w-3xl">
+          Focused on solving real user problems through clarity and thoughtful interaction design ✨
         </p>
 
         <p className="font-sans text-base italic text-muted-foreground mb-8 leading-relaxed max-w-3xl">

@@ -74,7 +74,7 @@ const About = () => {
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
               <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-center scale-[1.4]" />
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_20%]" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
@@ -90,7 +90,7 @@ const About = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                My journey into design began with a simple curiosity about why some digital products feel effortless while others feel frustrating. That curiosity grew into a passion for understanding people, breaking down complex problems, and designing solutions that genuinely improve how we interact with technology.
+                My journey into design began 2019 with a simple curiosity about why some digital products feel effortless while others feel frustrating. That curiosity grew into a passion for understanding people, breaking down complex problems, and designing solutions that genuinely improve how we interact with technology.
               </p>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
                 Since then, I've worked across fintech, proptech, edtech, SaaS, and social impact products, helping teams transform ideas into thoughtful, scalable experiences. I believe great design happens at the intersection of empathy, clarity, and purpose.
