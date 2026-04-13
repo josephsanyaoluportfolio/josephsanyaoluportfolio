@@ -42,7 +42,8 @@ const tools = [
   "Figma", "Framer", "Adobe XD", "Photoshop", "Illustrator",
   "Miro", "FigJam", "Notion", "Jira", "Maze", "Hotjar", "Lottie",
   "Claude", "VSCode", "ClickUp", "Microsoft Softwares", "Adobe Creative Cloud",
-  "Fusion", "Wix", "3D & Mockups",
+  "Fusion", "Wix", "3D & Mockups", "Javascript", "Cursor", "ChatGPT",
+  "HTML", "Vercel", "Expo", "Supabase", "GitHub", "CSS", "WordPress",
 ];
 
 const skills = [
@@ -50,7 +51,7 @@ const skills = [
   "Product Strategy", "User Research", "Interaction Design",
   "Design Systems", "Prototyping", "Usability Testing",
   "Visual Design", "Information Architecture",
-  "Logo & Graphic Designer", "AI Engineering",
+  "Logo & Graphic Designer", "Prompt Engineer",
 ];
 
 const fadeUp = {
@@ -74,15 +75,15 @@ const About = () => {
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
               <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_20%]" />
+                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              Joseph is a Civil Engineer, UX focused Product Designer and AI Engineer who enjoys creating simple, thoughtful, and easy to use digital experiences 💡
+              Joseph is a Civil Engineer, UX-focused Product Designer, and AI Engineer focused on building simple, thoughtful digital products grounded in real user needs.
             </p>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              He turns complex ideas into clear solutions, using user research and design thinking to build products that feel natural and genuinely helpful 🎯✨
+              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences.
             </p>
           </motion.div>
         </section>
@@ -93,10 +94,10 @@ const About = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                My journey into design began 2019 with a simple curiosity about why some digital products feel effortless while others feel frustrating. That curiosity grew into a passion for understanding people, breaking down complex problems, and designing solutions that genuinely improve how we interact with technology.
+                My tech journey began in 2019 when I transitioned into product design, leveraging my background in graphics and logo design to create user-focused digital experiences. It started with a curiosity about the why, how, who, when, and what behind every experience, which grew into a passion for understanding people, solving complex problems, and designing solutions that improve how we interact with technology.
               </p>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                Since then, I've worked across fintech, proptech, edtech, SaaS, and social impact products, helping teams transform ideas into thoughtful, scalable experiences. I believe great design happens at the intersection of empathy, clarity, and purpose.
+                Since then, I've worked across fintech, proptech, edtech, SaaS, and social impact products, helping teams turn ideas into thoughtful, scalable experiences. I believe great design sits at the intersection of empathy, clarity, and purpose. Along the way, I've continued to grow my skill set, stay aligned with evolving trends, and expand my capabilities as a versatile designer, achieving key milestones while consistently pushing boundaries and delivering meaningful product improvements.
               </p>
             </motion.div>
           </div>
