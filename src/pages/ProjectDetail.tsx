@@ -215,7 +215,7 @@ const ProjectDetail = () => {
                     onClick={() => setLightboxOpen(label)}
                   >
                     {previewImage ? (
-                      <img src={previewImage} alt={`${project.title} ${label}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />
+                      <img src={previewImage} alt={`${project.title} ${label}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" style={{ imageRendering: 'auto' }} loading="eager" />
                     ) : (
                       <span className="text-sm text-muted-foreground font-sans">{label}</span>
                     )}
@@ -239,7 +239,7 @@ const ProjectDetail = () => {
             <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
               {selectedExplorationImage ? (
                 <div className="bg-muted flex items-center justify-center overflow-hidden">
-                  <img src={selectedExplorationImage} alt={`${project.title} ${lightboxOpen}`} className="w-full h-auto max-h-[85vh] object-contain" />
+                  <img src={selectedExplorationImage} alt={`${project.title} ${lightboxOpen}`} className="w-full h-auto max-h-[85vh] object-contain" style={{ imageRendering: 'auto' }} loading="eager" />
                 </div>
               ) : undefined}
             </ImageLightbox>

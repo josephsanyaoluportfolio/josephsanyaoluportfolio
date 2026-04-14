@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/logo.png";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -12,12 +13,33 @@ const navLinks = [
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const lastScrollY = useRef(0);
   const location = useLocation();
 
   const isActive = (to: string) => {
     if (to === "/") return location.pathname === "/";
     return location.pathname.startsWith(to);
   };
+
+  // Hide/show navbar on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 80) {
+        setVisible(true);
+      } else if (currentScrollY > lastScrollY.current) {
+        // scrolling down → hide
+        setVisible(false);
+      } else {
+        // scrolling up → show
+        setVisible(true);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Prevent scroll when mobile menu is open
   useEffect(() => {
@@ -32,45 +54,46 @@ const Navbar = () => {
   }, [mobileOpen]);
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link to="/" className="font-serif text-xl font-semibold text-foreground tracking-tight hover:text-[hsl(220,80%,55%)] transition-colors">
-          Joseph Sanyaolu
-        </Link>
+    <nav
+      className={cn(
+        "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-5xl transition-all duration-300",
+        visible ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"
+      )}
+    >
+      <div className="bg-background/70 backdrop-blur-xl border border-border rounded-2xl shadow-lg">
+        <div className="px-6 py-3 flex items-center justify-between">
+          <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
+            <img src={logo} alt="Joseph Sanyaolu" className="h-8 w-auto" />
+          </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={cn(
-                "text-sm font-medium transition-colors relative pb-1 hover:text-[hsl(220,80%,55%)]",
-                isActive(link.to)
-                  ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[hsl(220,80%,55%)] after:rounded-full"
-                  : "text-muted-foreground"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={cn(
+                  "text-sm font-medium transition-colors relative pb-1 hover:text-[hsl(220,80%,55%)]",
+                  isActive(link.to)
+                    ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[hsl(220,80%,55%)] after:rounded-full"
+                    : "text-muted-foreground"
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <button
+            className="md:hidden text-foreground hover:text-[hsl(220,80%,55%)] transition-colors"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
 
-        <button
-          className="md:hidden text-foreground hover:text-[hsl(220,80%,55%)] transition-colors"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <>
-          <div
-            className="md:hidden fixed inset-0 top-[57px] bg-foreground/[0.63] z-40"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="md:hidden relative z-50 border-t border-border bg-background px-6 py-4 space-y-3">
+        {mobileOpen && (
+          <div className="md:hidden border-t border-border px-6 py-4 space-y-3">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
@@ -87,7 +110,14 @@ const Navbar = () => {
               </Link>
             ))}
           </div>
-        </>
+        )}
+      </div>
+
+      {mobileOpen && (
+        <div
+          className="md:hidden fixed inset-0 top-0 -z-10 bg-foreground/[0.63]"
+          onClick={() => setMobileOpen(false)}
+        />
       )}
     </nav>
   );

@@ -53,7 +53,6 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
 
   const handleMouseUp = useCallback(() => setIsDragging(false), []);
 
-  // Touch support for mobile drag
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     if (zoom <= 1) return;
     const touch = e.touches[0];
@@ -94,7 +93,7 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
             className={`relative overflow-hidden shadow-2xl ${
               isMobile
                 ? 'w-full h-full bg-background'
-                : 'w-full max-w-[95vw] max-h-[95vh] bg-background rounded-2xl border border-border'
+                : 'w-auto max-w-[85vw] max-h-[90vh] bg-background rounded-2xl border border-border'
             }`}
             initial={{ scale: isMobile ? 1 : 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -118,7 +117,7 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
             </div>
             <div
               ref={containerRef}
-              className={`overflow-hidden ${isMobile ? 'h-full flex items-center justify-center' : 'max-h-[95vh]'}`}
+              className={`overflow-hidden ${isMobile ? 'h-full flex items-center justify-center' : 'max-h-[90vh]'}`}
               style={{ cursor: zoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default' }}
               onMouseDown={handleMouseDown}
               onMouseMove={handleMouseMove}
