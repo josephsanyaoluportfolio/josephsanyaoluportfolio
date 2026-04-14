@@ -80,10 +80,10 @@ const About = () => {
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              Joseph is a Civil Engineer, UX-focused Product Designer, and AI Engineer focused on building simple, thoughtful digital products grounded in real user needs.
+              Joseph is a Civil Engineer, UX focused Product Designer, and AI Engineer focused on building simple, thoughtful digital products grounded in real user needs💡
             </p>
             <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences.
+              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences 🎯✨
             </p>
           </motion.div>
         </section>
@@ -97,7 +97,7 @@ const About = () => {
                 My tech journey began in 2019 when I transitioned into product design, leveraging my background in graphics and logo design to create user-focused digital experiences. It started with a curiosity about the why, how, who, when, and what behind every experience, which grew into a passion for understanding people, solving complex problems, and designing solutions that improve how we interact with technology.
               </p>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                Since then, I've worked across fintech, proptech, edtech, SaaS, and social impact products, helping teams turn ideas into thoughtful, scalable experiences. I believe great design sits at the intersection of empathy, clarity, and purpose. Along the way, I've continued to grow my skill set, stay aligned with evolving trends, and expand my capabilities as a versatile designer, achieving key milestones while consistently pushing boundaries and delivering meaningful product improvements.
+                Since then, I've worked across fintech, edtech, SaaS, e-commerce, proptech, and social impact products, spanning B2B, B2C, C2C, D2C, and B2B2C models, helping teams turn ideas into scalable, user centered experiences with measurable impact. I continue to refine my craft across evolving product spaces, consistently improving product outcomes and delivery quality.
               </p>
             </motion.div>
           </div>
