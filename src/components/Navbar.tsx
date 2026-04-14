@@ -56,14 +56,14 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-5xl transition-all duration-300",
+        "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-6xl transition-all duration-300",
         visible ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"
       )}
     >
       <div className="bg-background/70 backdrop-blur-xl border border-border rounded-2xl shadow-lg">
         <div className="px-6 py-3 flex items-center justify-between">
           <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
-            <img src={logo} alt="Joseph Sanyaolu" className="h-8 w-auto" />
+            <img src={logo} alt="Joseph Sanyaolu" className="h-10 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
