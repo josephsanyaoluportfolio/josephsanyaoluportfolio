@@ -24,7 +24,7 @@ const App = () => (
         <ScrollToTop />
         <div className="min-h-screen flex flex-col">
           <Navbar />
-          <div className="flex-1">
+          <div className="flex-1 pt-20">
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/work" element={<Work />} />
