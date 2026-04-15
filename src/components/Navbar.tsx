@@ -22,6 +22,13 @@ const Navbar = () => {
     return location.pathname.startsWith(to);
   };
 
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (location.pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   // Hide/show navbar on scroll
   useEffect(() => {
     const handleScroll = () => {
@@ -29,10 +36,8 @@ const Navbar = () => {
       if (currentScrollY < 80) {
         setVisible(true);
       } else if (currentScrollY > lastScrollY.current) {
-        // scrolling down → hide
         setVisible(false);
       } else {
-        // scrolling up → show
         setVisible(true);
       }
       lastScrollY.current = currentScrollY;
@@ -62,8 +67,8 @@ const Navbar = () => {
     >
       <div className="bg-background/70 backdrop-blur-xl border border-border rounded-2xl shadow-lg">
         <div className="px-6 py-3 flex items-center justify-between">
-          <Link to="/" className="flex items-center hover:opacity-80 transition-opacity">
-            <img src={logo} alt="Joseph Sanyaolu" className="h-10 w-auto" />
+          <Link to="/" onClick={handleLogoClick} className="flex items-center hover:opacity-80 transition-opacity">
+            <img src={logo} alt="Joseph Sanyaolu" className="h-12 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
