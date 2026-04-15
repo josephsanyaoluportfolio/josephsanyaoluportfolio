@@ -16,20 +16,34 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
   const dragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const handleZoomIn = useCallback(() => setZoom(z => Math.min(z + 0.25, 3)), []);
-  const handleZoomOut = useCallback(() => {
+  const handleZoomIn = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
+    setZoom(z => Math.min(z + 0.25, 3));
+  }, []);
+
+  const handleZoomOut = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
     setZoom(z => {
       const newZ = Math.max(z - 0.25, 0.5);
       if (newZ <= 1) setPan({ x: 0, y: 0 });
       return newZ;
     });
   }, []);
-  const handleReset = useCallback(() => {
+
+  const handleReset = useCallback((e: React.MouseEvent) => {
+    e.stopPropagation();
     setZoom(1);
     setPan({ x: 0, y: 0 });
   }, []);
 
-  const handleClose = useCallback(() => {
+  const handleClose = useCallback((e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    onClose();
+  }, [onClose]);
+
+  const handleBackdropClick = useCallback(() => {
     setZoom(1);
     setPan({ x: 0, y: 0 });
     onClose();
@@ -83,10 +97,10 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={handleClose}
+          onClick={handleBackdropClick}
         >
           {/* Controls */}
-          <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-2" onClick={e => e.stopPropagation()}>
             <button onClick={handleZoomOut} className="w-9 h-9 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors">
               <ZoomOut size={16} className="text-foreground" />
             </button>
