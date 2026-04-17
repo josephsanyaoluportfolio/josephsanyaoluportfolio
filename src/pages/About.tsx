@@ -94,10 +94,10 @@ const About = () => {
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                My tech journey began in 2019 when I transitioned into product design, leveraging my background in graphics and logo design to create user-focused digital experiences. It started with a curiosity about the why, how, who, when, and what behind every experience, which grew into a passion for understanding people, solving complex problems, and designing solutions that improve how we interact with technology.
+                With a strong foundation in Graphics and Logo design, I transitioned into product design to create thoughtful, user centered digital experiences. I focus on understanding user behavior, simplifying complexity, and delivering solutions that align user needs with business goals.
               </p>
               <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                Since then, I've worked across fintech, edtech, SaaS, e-commerce, proptech, and social impact products, spanning B2B, B2C, C2C, D2C, and B2B2C models, helping teams turn ideas into scalable, user centered experiences with measurable impact. I continue to refine my craft across evolving product spaces, consistently improving product outcomes and delivery quality.
+                Since then, I've worked across fintech, edtech, SaaS, and e-commerce products, spanning multiple business models, where I've helped teams translate ideas into scalable, user centered experiences with measurable impact. My work focuses on improving product outcomes through thoughtful design decisions, strong collaboration, and a focus on measurable outcomes.
               </p>
             </motion.div>
           </div>
