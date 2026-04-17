@@ -124,16 +124,9 @@ const Navbar = () => {
             ))}
           </div>
         )}
-      </div>
-
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 top-0 -z-10 bg-foreground/[0.63] md:hidden"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-    </nav>
+        </div>
+      </nav>
+    </>
   );
 };
 
