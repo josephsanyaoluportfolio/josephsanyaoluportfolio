@@ -61,10 +61,10 @@ const Contact = () => {
               Let's Create Something Together
             </h1>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl">
-              Beyond these, I have additional projects, that are not included here (restricted by confidentiality) but I am happy to walk you through privately if you looking for more.
+              These are selected highlights from my work. Some projects aren't publicly available, but I'm happy to walk you through additional work and context on request.
             </p>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-              I am always excited to discuss new opportunities; whether you have a specific project or just want to say hi, I'll get back to you as soon as possible!
+              If you're exploring a relevant opportunity or see a potential fit, kindly feel free to reach out. I'll get back to you shortly.
             </p>
           </motion.div>
         </section>
