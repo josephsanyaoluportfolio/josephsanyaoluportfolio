@@ -1,16 +1,18 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 
-import paytalUi from "@/assets/paytal-ui-screens.png";
-import vibedUi from "@/assets/vibed-ui-screens.png";
-import dijosUi from "@/assets/dijos-ui-screens.png";
-import emozioniUi from "@/assets/emozioni-ui-screens.png";
-import shootyUi from "@/assets/shooty-ui-screens.png";
-import paytalSystem from "@/assets/paytal-design-system.png";
-import vibedSystem from "@/assets/vibed-design-system.png";
-import dijosSystem from "@/assets/dijos-design-system.png";
+import glass1 from "@/assets/glassrow-1.png";
+import glass2 from "@/assets/glassrow-2.png";
+import glass3 from "@/assets/glassrow-3.png";
+import glass4 from "@/assets/glassrow-4.png";
+import glass5 from "@/assets/glassrow-5.png";
+import glass7 from "@/assets/glassrow-7.png";
+import glass8 from "@/assets/glassrow-8.png";
+import ncNavApp from "@/assets/nc-navapp.png";
+import luxeUi from "@/assets/vibed-ui-screens.png";
+import giovanniUi from "@/assets/dijos-ui-screens.png";
 
 interface ProductWorkItem {
   id: string;
@@ -25,70 +27,52 @@ interface ProductWorkItem {
 
 const productWork: ProductWorkItem[] = [
   {
-    id: "paytal-screens",
-    title: "Paytal Mobile Screens",
-    context: "Fintech mobile interface for budgeting and tracking.",
-    focus: "Visual hierarchy and clarity across 70+ screens.",
-    cover: paytalUi,
-    images: [paytalUi, paytalSystem],
-    description: "A selection of shipped mobile screens for the Paytal fintech app, focused on clear financial summaries and structured spending insights.",
-    decision: "Prioritized scannable typography and minimal chrome so users can interpret balances at a glance.",
+    id: "glassrow-deck",
+    title: "GlassRow Security pitch deck",
+    context: "AR powered platform for large-scale security monitoring.",
+    focus: "Improved real-time visibility and response coordination.",
+    cover: glass1,
+    images: [glass1, glass2, glass3, glass4, glass5, glass7, glass8],
+    description: "Pitch deck design for GlassRow Security covering brand introduction, expertise, services, team, and recognition.",
+    decision: "Used a confident editorial layout with strong dark and light contrast to communicate trust and technical authority.",
   },
   {
-    id: "vibed-ui",
-    title: "Vibed Event Interface",
-    context: "Event discovery and social ticketing flows.",
-    focus: "Card systems and discovery layouts.",
-    cover: vibedUi,
-    images: [vibedUi, vibedSystem],
-    description: "Shipped UI explorations for Vibed covering discovery, event details, and ticket purchase patterns.",
-    decision: "Used a soft, image first card system to make event browsing feel inviting and editorial.",
+    id: "luxe-transformation",
+    title: "Luxe Transformation website",
+    context: "Platform for premium home upgrades and services.",
+    focus: "Streamlined service discovery and high-value conversions.",
+    cover: luxeUi,
+    images: [luxeUi],
+    description: "Marketing website design for Luxe Transformation focused on premium home services, lead capture, and conversion.",
+    decision: "Built an editorial layout with generous spacing so premium services feel curated and intentional.",
   },
   {
-    id: "dijos-ordering",
-    title: "Dijos Ordering UI",
-    context: "Food ordering and checkout interface.",
-    focus: "Reducing friction in cart and checkout.",
-    cover: dijosUi,
-    images: [dijosUi, dijosSystem],
-    description: "Production interface work for Dijos covering menu browsing, cart, and order tracking.",
-    decision: "Collapsed checkout into a single scrollable surface to reduce drop off on mobile.",
+    id: "nc-navapp",
+    title: "NC NavApp",
+    context: "Real-time navigation and journey planning platform.",
+    focus: "Reduced decision friction in route planning and navigation.",
+    cover: ncNavApp,
+    images: [ncNavApp],
+    description: "Marketing site for NC NavApp covering hero, value proposition, and app store distribution.",
+    decision: "Anchored the hero around a single clear navigation promise to reduce cognitive load on first visit.",
   },
   {
-    id: "emozioni-edu",
-    title: "Emozioni Learning UI",
-    context: "Edtech interface for emotional learning.",
-    focus: "Friendly, accessible learning patterns.",
-    cover: emozioniUi,
-    images: [emozioniUi],
-    description: "Interface work for Emozioni focusing on lesson flows and progress states for younger learners.",
-    decision: "Balanced playful illustration with a calm grid so the experience stays focused and accessible.",
-  },
-  {
-    id: "shooty-referral",
-    title: "Shooty Referral Flows",
-    context: "Referral and rewards interface.",
-    focus: "Onboarding and reward visualization.",
-    cover: shootyUi,
-    images: [shootyUi],
-    description: "Shipped screens covering Shooty's referral onboarding, share flows, and reward tracking.",
-    decision: "Made the reward state the hero of every screen so users always know their next milestone.",
-  },
-  {
-    id: "design-systems",
-    title: "Component & Design Systems",
-    context: "Reusable component libraries across products.",
-    focus: "Tokens, components, and consistency.",
-    cover: paytalSystem,
-    images: [paytalSystem, vibedSystem, dijosSystem],
-    description: "Snapshots of design systems built across multiple products covering color tokens, typography scales, and core components.",
-    decision: "Standardized spacing and elevation tokens so teams could ship consistent UI faster.",
+    id: "giovanni-webinar",
+    title: "Giovanni by Sujimoto Webinar",
+    context: "Luxury real estate platform for premium living and investment.",
+    focus: "Enhanced property discovery and investment clarity.",
+    cover: giovanniUi,
+    images: [giovanniUi],
+    description: "Webinar and brand presentation design for Giovanni by Sujimoto focused on premium real estate positioning.",
+    decision: "Used refined typography and warm contrast to reinforce a luxury, investor-grade tone.",
   },
 ];
 
 const ProductWorkSection = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [imageIndex, setImageIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const touchDeltaX = useRef(0);
 
   const active = productWork.find((p) => p.id === activeId) ?? null;
 
@@ -123,11 +107,28 @@ const ProductWorkSection = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [active, closeItem, next, prev]);
 
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchDeltaX.current = 0;
+  };
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    touchDeltaX.current = e.touches[0].clientX - touchStartX.current;
+  };
+  const onTouchEnd = () => {
+    if (Math.abs(touchDeltaX.current) > 40) {
+      if (touchDeltaX.current < 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+    touchDeltaX.current = 0;
+  };
+
   return (
     <section className="border-t border-border">
       <div className="max-w-6xl mx-auto px-6 py-20">
         <SectionLabel>Product Work</SectionLabel>
-        <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-3">
+        <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-8">
           Product Work
         </h2>
         <p className="text-muted-foreground font-sans mb-12 max-w-xl">
@@ -197,11 +198,17 @@ const ProductWorkSection = () => {
               className="relative w-full max-w-5xl max-h-[90vh] flex flex-col gap-4 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="relative bg-muted rounded-lg overflow-hidden border border-border">
+              <div
+                className="relative bg-muted rounded-lg overflow-hidden border border-border"
+                onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
+                onTouchEnd={onTouchEnd}
+              >
                 <img
                   src={active.images[imageIndex]}
                   alt={`${active.title} ${imageIndex + 1}`}
-                  className="w-full h-auto max-h-[70vh] object-contain bg-card"
+                  className="w-full h-auto max-h-[70vh] object-contain bg-card select-none"
+                  draggable={false}
                 />
 
                 {active.images.length > 1 && (
