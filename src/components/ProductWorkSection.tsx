@@ -10,9 +10,9 @@ import glass4 from "@/assets/glassrow-4.png";
 import glass5 from "@/assets/glassrow-5.png";
 import glass7 from "@/assets/glassrow-7.png";
 import glass8 from "@/assets/glassrow-8.png";
-import ncNavApp from "@/assets/nc-navapp.png";
-import luxeUi from "@/assets/vibed-ui-screens.png";
-import giovanniUi from "@/assets/dijos-ui-screens.png";
+import giovanni1 from "@/assets/giovanni-1.png";
+import giovanni2 from "@/assets/giovanni-2.png";
+import giovanni3 from "@/assets/giovanni-3.png";
 
 interface ProductWorkItem {
   id: string;
@@ -37,32 +37,12 @@ const productWork: ProductWorkItem[] = [
     decision: "Used a confident editorial layout with strong dark and light contrast to communicate trust and technical authority.",
   },
   {
-    id: "luxe-transformation",
-    title: "Luxe Transformation website",
-    context: "Platform for premium home upgrades and services.",
-    focus: "Streamlined service discovery and high-value conversions.",
-    cover: luxeUi,
-    images: [luxeUi],
-    description: "Marketing website design for Luxe Transformation focused on premium home services, lead capture, and conversion.",
-    decision: "Built an editorial layout with generous spacing so premium services feel curated and intentional.",
-  },
-  {
-    id: "nc-navapp",
-    title: "NC NavApp",
-    context: "Real-time navigation and journey planning platform.",
-    focus: "Reduced decision friction in route planning and navigation.",
-    cover: ncNavApp,
-    images: [ncNavApp],
-    description: "Marketing site for NC NavApp covering hero, value proposition, and app store distribution.",
-    decision: "Anchored the hero around a single clear navigation promise to reduce cognitive load on first visit.",
-  },
-  {
     id: "giovanni-webinar",
     title: "Giovanni by Sujimoto Webinar",
     context: "Luxury real estate platform for premium living and investment.",
     focus: "Enhanced property discovery and investment clarity.",
-    cover: giovanniUi,
-    images: [giovanniUi],
+    cover: giovanni1,
+    images: [giovanni1, giovanni2, giovanni3],
     description: "Webinar and brand presentation design for Giovanni by Sujimoto focused on premium real estate positioning.",
     decision: "Used refined typography and warm contrast to reinforce a luxury, investor-grade tone.",
   },
@@ -131,11 +111,8 @@ const ProductWorkSection = () => {
         <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-8">
           Product Work
         </h2>
-        <p className="text-muted-foreground font-sans mb-12 max-w-xl">
-          A selection of shipped product interfaces, visual systems, and design outputs.
-        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {productWork.map((item, i) => (
             <motion.button
               key={item.id}
