@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import SectionLabel from "@/components/SectionLabel";
-import { getAllProjects, additionalWork } from "@/data/projects";
+import { getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import coverPaytal from "@/assets/cover-paytal.png";
 import coverVibed from "@/assets/cover-vibed.png";
