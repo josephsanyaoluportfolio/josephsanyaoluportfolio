@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, User, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, Clock, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
@@ -72,6 +72,7 @@ const sectionIcons: Record<string, React.ReactNode> = {
   solution: <Award size={20} className="text-accent" />,
   decisions: <Settings size={20} className="text-accent" />,
   outcome: <Trophy size={20} className="text-accent" />,
+  improve: <Sparkles size={20} className="text-accent" />,
 };
 
 const ProjectDetail = () => {
