@@ -56,6 +56,16 @@ const HeroSection = () => {
           </div>
         </motion.div>
       </div>
+
+      <motion.p
+        className="mt-10 md:mt-14 max-w-3xl text-sm md:text-base font-sans font-normal leading-relaxed text-foreground/75"
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+      >
+        40+ shipped product experiences across fintech, SaaS, and eCommerce
+      </motion.p>
     </section>
   );
 };
