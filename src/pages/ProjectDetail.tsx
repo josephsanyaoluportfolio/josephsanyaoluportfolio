@@ -123,13 +123,6 @@ const ProjectDetail = () => {
 
           <div className="flex flex-wrap items-center gap-8 mb-4">
             <div className="flex items-center gap-2">
-              <User size={16} className="text-muted-foreground" />
-              <div>
-                <span className="text-xs text-muted-foreground font-sans block">Role</span>
-                <span className="text-sm font-medium text-foreground font-sans">{project.role}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
               <Clock size={16} className="text-muted-foreground" />
               <div>
                 <span className="text-xs text-muted-foreground font-sans block">Timeline</span>
@@ -188,7 +181,7 @@ const ProjectDetail = () => {
             ))}
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.research} title="Research Insights" index={3}>
+          <CaseSection icon={sectionIcons.research} title="Key Insights" index={3}>
             <ul className="space-y-4">
               {project.researchInsights.map((insight, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
@@ -246,13 +239,7 @@ const ProjectDetail = () => {
             </ImageLightbox>
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.solution} title="Final Solution" index={5}>
-            {project.finalSolution.split("\n\n").map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-            ))}
-          </CaseSection>
-
-          <CaseSection icon={sectionIcons.decisions} title="Key Decisions" index={6}>
+          <CaseSection icon={sectionIcons.decisions} title="Key Decisions" index={5}>
             <ul className="space-y-4">
               {project.keyDecisions.map((decision, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
@@ -265,12 +252,31 @@ const ProjectDetail = () => {
             </ul>
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.outcome} title="Outcome & Reflection" index={7} last>
+          <CaseSection icon={sectionIcons.solution} title="Final Solution" index={6}>
+            {project.finalSolution.split("\n\n").map((p, i) => (
+              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+            ))}
+          </CaseSection>
+
+          <CaseSection icon={sectionIcons.outcome} title="Outcome & Impact" index={7}>
             <div className="bg-muted/60 rounded-lg p-6 border border-border">
               {project.outcomeReflection.split("\n\n").map((p, i) => (
                 <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
               ))}
             </div>
+          </CaseSection>
+
+          <CaseSection icon={sectionIcons.improve} title="What I'd Improve Next" index={8} last>
+            <ul className="space-y-4">
+              {project.improveNext.map((item, i) => (
+                <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
+                  <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
+                    <span className="w-2 h-2 rounded-full bg-accent" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </CaseSection>
         </div>
 
