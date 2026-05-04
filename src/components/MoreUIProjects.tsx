@@ -3,52 +3,53 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionLabel from "./SectionLabel";
 
-import paytalScreens from "@/assets/paytal-ui-screens.png";
-import vibedScreens from "@/assets/vibed-ui-screens.png";
-import shootyScreens from "@/assets/shooty-ui-screens.png";
-import dijosScreens from "@/assets/dijos-ui-screens.png";
-import emozioniScreens from "@/assets/emozioni-ui-screens.png";
-import paytalUx from "@/assets/paytal-ux-highlight.png";
-import vibedUx from "@/assets/vibed-ux-highlight.png";
-import shootyUx from "@/assets/shooty-ux-highlight.png";
-import dijosUx from "@/assets/dijos-ux-highlight.png";
+import giovanni1 from "@/assets/giovanni-1.jpg";
+import giovanni2 from "@/assets/giovanni-2.jpg";
+import giovanni3 from "@/assets/giovanni-3.jpg";
+import giovanni4 from "@/assets/giovanni-4.jpg";
+import giovanni5 from "@/assets/giovanni-5.jpg";
+import giovanni6 from "@/assets/giovanni-6.jpg";
+import luxe1 from "@/assets/luxe-1.jpg";
+import luxe2 from "@/assets/luxe-2.jpg";
+import ncNav1 from "@/assets/nc-nav-1.jpg";
+import streetHustle1 from "@/assets/street-hustle-1.jpg";
 
 interface MiniProject {
   id: string;
   title: string;
-  category: string;
+  description: string;
   cover: string;
   slides: string[];
 }
 
 const projects: MiniProject[] = [
   {
-    id: "fintech-explorations",
-    title: "Fintech Flow Explorations",
-    category: "Mobile UI",
-    cover: paytalUx,
-    slides: [paytalUx, paytalScreens],
+    id: "giovanni-pitch-deck",
+    title: "Giovanni Pitch Deck",
+    description: "A Sujimoto concept offering flexible renting and property ownership with ROI.",
+    cover: giovanni1,
+    slides: [giovanni1, giovanni2, giovanni3, giovanni4, giovanni5, giovanni6],
   },
   {
-    id: "social-matching",
-    title: "Social Matching Concepts",
-    category: "Mobile UI",
-    cover: vibedUx,
-    slides: [vibedUx, vibedScreens],
+    id: "luxe-transformation",
+    title: "Luxe Transformation",
+    description: "Construction, renovation, and premium in home luxury upgrades.",
+    cover: luxe1,
+    slides: [luxe1, luxe2],
   },
   {
-    id: "growth-referral",
-    title: "Growth & Referral UI",
-    category: "Web UI",
-    cover: shootyUx,
-    slides: [shootyUx, shootyScreens],
+    id: "nc-nav-app",
+    title: "NC Nav App",
+    description: "Real time navigation for North Carolina, including transport, events, and local discovery.",
+    cover: ncNav1,
+    slides: [ncNav1],
   },
   {
-    id: "ordering-experience",
-    title: "Ordering Experience Studies",
-    category: "Mobile UI",
-    cover: dijosUx,
-    slides: [dijosUx, dijosScreens, emozioniScreens],
+    id: "street-hustle",
+    title: "Street Hustle Gaming UX",
+    description: "A street life game focused on career choices and playing with friends.",
+    cover: streetHustle1,
+    slides: [streetHustle1],
   },
 ];
 
@@ -86,21 +87,16 @@ const MoreUIProjects = () => {
 
   return (
     <section className="max-w-6xl mx-auto px-6 pb-20">
-      <div className="flex items-end justify-between mb-6">
-        <div>
-          <SectionLabel>More</SectionLabel>
-          <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3">
-            More UI Explorations
-          </h2>
-          <p className="text-sm text-muted-foreground font-sans mt-2 max-w-xl">
-            Smaller UI studies and design concepts. Tap a card to slide through the screens.
-          </p>
-        </div>
-        <span className="hidden md:inline text-xs text-muted-foreground font-sans">Scroll →</span>
+      <div className="mb-6">
+        <SectionLabel>More</SectionLabel>
+        <p className="text-sm text-muted-foreground font-sans mt-3">
+          Tap a card to slide through the screen.
+        </p>
       </div>
 
+      {/* Horizontal scroll - left edge aligns with section padding, right edge bleeds */}
       <div
-        className="flex gap-5 overflow-x-auto pb-4 -mx-6 px-6 snap-x snap-mandatory"
+        className="flex gap-5 overflow-x-auto pb-4 -mr-6 pr-6 snap-x snap-mandatory"
         style={{ scrollbarWidth: "thin" }}
       >
         {projects.map((p, i) => (
@@ -122,14 +118,11 @@ const MoreUIProjects = () => {
               />
             </div>
             <div className="p-4">
-              <span className="inline-block text-[10px] uppercase tracking-wider text-muted-foreground font-sans mb-1">
-                {p.category}
-              </span>
               <h3 className="font-serif text-lg text-card-foreground group-hover:text-accent transition-colors">
                 {p.title}
               </h3>
-              <p className="text-xs text-muted-foreground font-sans mt-1">
-                {p.slides.length} screens
+              <p className="text-xs text-muted-foreground font-sans mt-1 leading-relaxed">
+                {p.description}
               </p>
             </div>
           </motion.button>
@@ -154,21 +147,25 @@ const MoreUIProjects = () => {
               <X size={20} />
             </button>
 
-            <button
-              onClick={(e) => { e.stopPropagation(); prev(); }}
-              aria-label="Previous"
-              className="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft size={22} />
-            </button>
+            {active.slides.length > 1 && (
+              <>
+                <button
+                  onClick={(e) => { e.stopPropagation(); prev(); }}
+                  aria-label="Previous"
+                  className="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                >
+                  <ChevronLeft size={22} />
+                </button>
 
-            <button
-              onClick={(e) => { e.stopPropagation(); next(); }}
-              aria-label="Next"
-              className="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-            >
-              <ChevronRight size={22} />
-            </button>
+                <button
+                  onClick={(e) => { e.stopPropagation(); next(); }}
+                  aria-label="Next"
+                  className="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                >
+                  <ChevronRight size={22} />
+                </button>
+              </>
+            )}
 
             <div
               className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
