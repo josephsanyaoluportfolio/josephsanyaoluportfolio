@@ -11,6 +11,7 @@ import coverShooty from "@/assets/cover-shooty.png";
 import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import { SectionDoodle } from "@/components/Doodles";
+import MoreUIProjects from "@/components/MoreUIProjects";
 
 const projectCovers: Record<string, string> = {
   "paytal-fintech": coverPaytal,
@@ -72,6 +73,9 @@ const Work = () => {
           ))}
         </div>
       </div>
+
+      {/* More UI explorations - horizontal scroll */}
+      <MoreUIProjects />
 
       {/* More Product Work */}
       <div className="border-t border-border">
