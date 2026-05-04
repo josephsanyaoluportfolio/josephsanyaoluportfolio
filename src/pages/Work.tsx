@@ -11,6 +11,7 @@ import coverShooty from "@/assets/cover-shooty.png";
 import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import { SectionDoodle } from "@/components/Doodles";
+import MoreUIProjects from "@/components/MoreUIProjects";
 
 const projectCovers: Record<string, string> = {
   "paytal-fintech": coverPaytal,
@@ -59,7 +60,7 @@ const Work = () => {
                     )}
                   </div>
                   <div className="p-6">
-                    <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{project.category}</Badge>
+                    <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{project.slug === "vibed-eu" ? "Socio-Tech" : project.category}</Badge>
                     <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2 group-hover:text-accent transition-colors">{project.title}</h3>
                     <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4">{project.description}</p>
                     <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-accent group-hover:gap-2 transition-all font-sans">
@@ -72,6 +73,9 @@ const Work = () => {
           ))}
         </div>
       </div>
+
+      {/* More UI explorations - horizontal scroll */}
+      <MoreUIProjects />
 
       {/* More Product Work */}
       <div className="border-t border-border">
