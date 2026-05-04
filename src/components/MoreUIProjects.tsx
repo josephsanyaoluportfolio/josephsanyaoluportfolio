@@ -163,27 +163,32 @@ const MoreUIProjects = () => {
             <button
               onClick={(e) => { e.stopPropagation(); close(); }}
               aria-label="Close"
-              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+              className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
             >
               <X size={20} />
             </button>
+
+            {/* Always visible slide counter */}
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white font-sans text-xs">
+              {slideIndex + 1} / {active.slides.length}
+            </div>
 
             {active.slides.length > 1 && (
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); prev(); }}
                   aria-label="Previous"
-                  className="absolute left-4 md:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                  className="absolute left-3 md:left-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
                 >
-                  <ChevronLeft size={22} />
+                  <ChevronLeft size={24} />
                 </button>
 
                 <button
                   onClick={(e) => { e.stopPropagation(); next(); }}
                   aria-label="Next"
-                  className="absolute right-4 md:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                  className="absolute right-3 md:right-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
                 >
-                  <ChevronRight size={22} />
+                  <ChevronRight size={24} />
                 </button>
               </>
             )}
@@ -191,21 +196,24 @@ const MoreUIProjects = () => {
             <div
               className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
             >
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={active.id + slideIndex}
+                  key={active.id + "-" + slideIndex}
                   src={active.slides[slideIndex]}
                   alt={`${active.title} - screen ${slideIndex + 1}`}
-                  initial={{ opacity: 0, x: 30 }}
+                  initial={{ opacity: 0, x: 40 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -30 }}
+                  exit={{ opacity: 0, x: -40 }}
                   transition={{ duration: 0.25 }}
-                  className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl"
+                  draggable={false}
+                  className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl select-none"
                 />
               </AnimatePresence>
               <div className="mt-3 text-center text-white/80 font-sans text-sm">
-                {active.title} — {slideIndex + 1} / {active.slides.length}
+                {active.title}
               </div>
             </div>
           </motion.div>
