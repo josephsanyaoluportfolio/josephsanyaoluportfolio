@@ -26,28 +26,32 @@ const projects: MiniProject[] = [
   {
     id: "giovanni-pitch-deck",
     title: "Giovanni Pitch Deck",
-    description: "A Sujimoto concept offering flexible renting and property ownership with ROI.",
+    description:
+      "A Sujimoto concept enabling flexible renting and property ownership with ROI focused investment pathways for modern real estate users.",
     cover: giovanni1,
     slides: [giovanni1, giovanni2, giovanni3, giovanni4, giovanni5, giovanni6],
   },
   {
     id: "luxe-transformation",
     title: "Luxe Transformation",
-    description: "Construction, renovation, and premium in home luxury upgrades.",
+    description:
+      "A platform for construction, renovation, and luxury interior upgrades, designed to simplify high end property transformation from planning to execution.",
     cover: luxe1,
     slides: [luxe1, luxe2],
   },
   {
     id: "nc-nav-app",
     title: "NC Nav App",
-    description: "Real time navigation for North Carolina, including transport, events, and local discovery.",
+    description:
+      "A real time navigation and local experience app for North Carolina, helping users move, explore events, commute, and settle efficiently.",
     cover: ncNav1,
     slides: [ncNav1],
   },
   {
     id: "street-hustle",
     title: "Street Hustle Gaming UX",
-    description: "A street life game focused on career choices and playing with friends.",
+    description:
+      "A social street life simulation game where players choose careers, build progress paths, and compete or collaborate with friends across game modes.",
     cover: streetHustle1,
     slides: [streetHustle1],
   },
@@ -57,7 +61,17 @@ const MoreUIProjects = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
 
-  const active = projects.find(p => p.id === activeId) || null;
+  const active = projects.find((p) => p.id === activeId) || null;
+
+  // Preload all slide images on mount so the lightbox shows instantly
+  useEffect(() => {
+    projects.forEach((p) => {
+      p.slides.forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    });
+  }, []);
 
   const close = useCallback(() => {
     setActiveId(null);
@@ -66,12 +80,12 @@ const MoreUIProjects = () => {
 
   const next = useCallback(() => {
     if (!active) return;
-    setSlideIndex(i => (i + 1) % active.slides.length);
+    setSlideIndex((i) => (i + 1) % active.slides.length);
   }, [active]);
 
   const prev = useCallback(() => {
     if (!active) return;
-    setSlideIndex(i => (i - 1 + active.slides.length) % active.slides.length);
+    setSlideIndex((i) => (i - 1 + active.slides.length) % active.slides.length);
   }, [active]);
 
   useEffect(() => {
@@ -82,7 +96,6 @@ const MoreUIProjects = () => {
       if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
-    // Lock background scroll while lightbox is open
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
@@ -91,7 +104,7 @@ const MoreUIProjects = () => {
     };
   }, [active, close, next, prev]);
 
-  // Touch swipe support
+  // Touch swipe support (works for single image too — wraps around)
   const touchStartX = useRef<number | null>(null);
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
@@ -107,15 +120,14 @@ const MoreUIProjects = () => {
   };
 
   return (
-    <section className="max-w-6xl mx-auto px-6 pb-20">
+    <section className="max-w-6xl mx-auto px-6 pb-12">
       <div className="mb-6">
         <SectionLabel>More</SectionLabel>
         <p className="text-sm text-muted-foreground font-sans mt-3">
-          Tap a card to slide through the screen.
+          Swipe to view other projects for quick scanning.
         </p>
       </div>
 
-      {/* Horizontal scroll - left edge aligns with section padding, right edge bleeds */}
       <div
         className="flex gap-5 overflow-x-auto pb-4 -mr-6 pr-6 snap-x snap-mandatory"
         style={{ scrollbarWidth: "thin" }}
@@ -124,7 +136,10 @@ const MoreUIProjects = () => {
           <motion.button
             key={p.id}
             type="button"
-            onClick={() => { setActiveId(p.id); setSlideIndex(0); }}
+            onClick={() => {
+              setActiveId(p.id);
+              setSlideIndex(0);
+            }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -156,42 +171,42 @@ const MoreUIProjects = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.15 }}
             className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
             onClick={close}
           >
             <button
-              onClick={(e) => { e.stopPropagation(); close(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                close();
+              }}
               aria-label="Close"
               className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
             >
               <X size={20} />
             </button>
 
-            {/* Always visible slide counter */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-white font-sans text-xs">
-              {slideIndex + 1} / {active.slides.length}
-            </div>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                prev();
+              }}
+              aria-label="Previous"
+              className="absolute left-3 md:left-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
+            >
+              <ChevronLeft size={24} />
+            </button>
 
-            {active.slides.length > 1 && (
-              <>
-                <button
-                  onClick={(e) => { e.stopPropagation(); prev(); }}
-                  aria-label="Previous"
-                  className="absolute left-3 md:left-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
-                >
-                  <ChevronLeft size={24} />
-                </button>
-
-                <button
-                  onClick={(e) => { e.stopPropagation(); next(); }}
-                  aria-label="Next"
-                  className="absolute right-3 md:right-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
-                >
-                  <ChevronRight size={24} />
-                </button>
-              </>
-            )}
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                next();
+              }}
+              aria-label="Next"
+              className="absolute right-3 md:right-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
+            >
+              <ChevronRight size={24} />
+            </button>
 
             <div
               className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
@@ -199,21 +214,16 @@ const MoreUIProjects = () => {
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
             >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={active.id + "-" + slideIndex}
-                  src={active.slides[slideIndex]}
-                  alt={`${active.title} - screen ${slideIndex + 1}`}
-                  initial={{ opacity: 0, x: 40 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -40 }}
-                  transition={{ duration: 0.25 }}
-                  draggable={false}
-                  className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl select-none"
-                />
-              </AnimatePresence>
-              <div className="mt-3 text-center text-white/80 font-sans text-sm">
-                {active.title}
+              {/* Render image directly (no AnimatePresence) for instant gallery-style display */}
+              <img
+                key={active.id + "-" + slideIndex}
+                src={active.slides[slideIndex]}
+                alt={`${active.title} - screen ${slideIndex + 1}`}
+                draggable={false}
+                className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl select-none"
+              />
+              <div className="mt-3 text-center text-white/90 font-sans text-sm">
+                {slideIndex + 1}/{active.slides.length} {active.title}
               </div>
             </div>
           </motion.div>
