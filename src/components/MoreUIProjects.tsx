@@ -13,6 +13,15 @@ import luxe1 from "@/assets/luxe-1.jpg";
 import luxe2 from "@/assets/luxe-2.jpg";
 import ncNav1 from "@/assets/nc-nav-1.jpg";
 import streetHustle1 from "@/assets/street-hustle-1.jpg";
+import glassrow1 from "@/assets/glassrow-1.jpg";
+import glassrow2 from "@/assets/glassrow-2.jpg";
+import glassrow3 from "@/assets/glassrow-3.jpg";
+import glassrow4 from "@/assets/glassrow-4.jpg";
+import glassrow5 from "@/assets/glassrow-5.jpg";
+import glassrow6 from "@/assets/glassrow-6.jpg";
+import glassrow7 from "@/assets/glassrow-7.jpg";
+import glassrow8 from "@/assets/glassrow-8.jpg";
+import detraveler1 from "@/assets/detraveler-1.jpg";
 
 interface MiniProject {
   id: string;
@@ -32,12 +41,28 @@ const projects: MiniProject[] = [
     slides: [giovanni1, giovanni2, giovanni3, giovanni4, giovanni5, giovanni6],
   },
   {
+    id: "glassrow",
+    title: "GlassRow",
+    description:
+      "A security agency delivering reliable, tech driven surveillance and strategic protection systems that ensure proactive safety and risk prevention.",
+    cover: glassrow1,
+    slides: [glassrow1, glassrow2, glassrow3, glassrow4, glassrow5, glassrow6, glassrow7, glassrow8],
+  },
+  {
     id: "luxe-transformation",
     title: "Luxe Transformation",
     description:
       "A platform for construction, renovation, and luxury interior upgrades, designed to simplify high end property transformation from planning to execution.",
     cover: luxe1,
     slides: [luxe1, luxe2],
+  },
+  {
+    id: "detraveler",
+    title: "De'Traveler",
+    description:
+      "A travel and exploration app that enables users to discover cities, unlock local deals, and earn rewards from real world dining and shopping experiences.",
+    cover: detraveler1,
+    slides: [detraveler1],
   },
   {
     id: "nc-nav-app",
