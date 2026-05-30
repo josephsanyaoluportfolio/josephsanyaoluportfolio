@@ -1,5 +1,4 @@
 import { useEffect, useState, useRef, useCallback } from "react";
-import { motion } from "framer-motion";
 import SectionLabel from "./SectionLabel";
 import GalleryLightbox from "./GalleryLightbox";
 
