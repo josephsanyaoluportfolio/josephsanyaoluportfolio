@@ -12,6 +12,7 @@ import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import { SectionDoodle } from "@/components/Doodles";
 import MoreUIProjects from "@/components/MoreUIProjects";
+import MonkeyPostCard from "@/components/MonkeyPostCard";
 
 const projectCovers: Record<string, string> = {
   "paytal-fintech": coverPaytal,
