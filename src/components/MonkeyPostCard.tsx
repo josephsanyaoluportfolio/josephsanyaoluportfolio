@@ -50,7 +50,7 @@ const MonkeyPostCard = () => {
             <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2 group-hover:text-accent transition-colors">
               Monkey Post PWA
             </h3>
-            <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4 line-clamp-3 md:line-clamp-4">
+            <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4 line-clamp-4 md:line-clamp-3">
               A free community web app that randomly assigns 5 a-side football players without
               bias, manages match timing with vibration alerts, tracks goals and winning teams,
               and saves daily leaderboard progress while clearly determining who plays next.
