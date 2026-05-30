@@ -75,7 +75,10 @@ const Work = () => {
         </div>
       </div>
 
-      {/* More UI explorations - horizontal scroll */}
+      {/* Monkey Post PWA - gallery card (not a case study) */}
+      <MonkeyPostCard />
+
+      {/* More UI explorations - horizontal auto-scroll */}
       <MoreUIProjects />
 
       {/* More Product Work */}
