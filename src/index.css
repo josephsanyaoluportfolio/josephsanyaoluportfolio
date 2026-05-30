@@ -97,6 +97,13 @@
   .font-sans {
     font-family: 'Inter', sans-serif;
   }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Tablet padding adjustment to align content under navbar */
