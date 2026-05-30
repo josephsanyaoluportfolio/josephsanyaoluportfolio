@@ -1,7 +1,6 @@
-import { useEffect, useState, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import SectionLabel from "./SectionLabel";
+import GalleryLightbox from "./GalleryLightbox";
 
 import giovanni1 from "@/assets/giovanni-1.jpg";
 import giovanni2 from "@/assets/giovanni-2.jpg";
@@ -82,13 +81,20 @@ const projects: MiniProject[] = [
   },
 ];
 
+// Duplicate the list so the marquee can loop seamlessly.
+const loopProjects = [...projects, ...projects];
+
 const MoreUIProjects = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [slideIndex, setSlideIndex] = useState(0);
-
   const active = projects.find((p) => p.id === activeId) || null;
 
-  // Preload all slide images on mount so the lightbox shows instantly
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+  const inViewRef = useRef(false);
+  const pausedRef = useRef(false);
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Preload all slide images so the lightbox shows instantly
   useEffect(() => {
     projects.forEach((p) => {
       p.slides.forEach((src) => {
@@ -98,83 +104,97 @@ const MoreUIProjects = () => {
     });
   }, []);
 
-  const close = useCallback(() => {
-    setActiveId(null);
-    setSlideIndex(0);
+  // Continuous right-to-left auto scroll using the native scroll position.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const SPEED = 0.6; // px per frame
+
+    const tick = () => {
+      const node = scrollerRef.current;
+      if (node && inViewRef.current && !pausedRef.current && !activeId) {
+        node.scrollLeft += SPEED;
+        const half = node.scrollWidth / 2;
+        if (node.scrollLeft >= half) node.scrollLeft -= half;
+      }
+      rafRef.current = requestAnimationFrame(tick);
+    };
+    rafRef.current = requestAnimationFrame(tick);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      io.disconnect();
+    };
+  }, [activeId]);
+
+  // Keep the manual scroll position inside the loop bounds.
+  const handleScroll = useCallback(() => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    const half = node.scrollWidth / 2;
+    if (node.scrollLeft >= half) node.scrollLeft -= half;
+    else if (node.scrollLeft <= 0) node.scrollLeft += half;
   }, []);
 
-  const next = useCallback(() => {
-    if (!active) return;
-    setSlideIndex((i) => (i + 1) % active.slides.length);
-  }, [active]);
+  const pauseNow = useCallback(() => {
+    pausedRef.current = true;
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+  }, []);
 
-  const prev = useCallback(() => {
-    if (!active) return;
-    setSlideIndex((i) => (i - 1 + active.slides.length) % active.slides.length);
-  }, [active]);
-
-  useEffect(() => {
-    if (!active) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") prev();
-    };
-    window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [active, close, next, prev]);
-
-  // Touch swipe support (works for single image too — wraps around)
-  const touchStartX = useRef<number | null>(null);
-  const onTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const onTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(dx) > 40) {
-      if (dx < 0) next();
-      else prev();
-    }
-    touchStartX.current = null;
-  };
+  const resumeSoon = useCallback((delay = 2200) => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current);
+    resumeTimer.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, delay);
+  }, []);
 
   return (
-    <section className="max-w-6xl mx-auto px-6 pb-12">
+    <section className="max-w-6xl mx-auto px-6 pt-4 pb-12">
       <div className="mb-6">
         <SectionLabel>More</SectionLabel>
         <p className="text-sm text-muted-foreground font-sans mt-3">
-          Swipe to view other projects for quick scanning.
+          Click cards to see projects or swipe for quick scanning.
         </p>
       </div>
 
       <div
-        className="flex gap-5 overflow-x-auto pb-4 -mr-6 pr-6 snap-x snap-mandatory"
-        style={{ scrollbarWidth: "thin" }}
+        ref={scrollerRef}
+        onScroll={handleScroll}
+        onMouseEnter={pauseNow}
+        onMouseLeave={() => {
+          pausedRef.current = false;
+          if (resumeTimer.current) clearTimeout(resumeTimer.current);
+        }}
+        onTouchStart={pauseNow}
+        onTouchEnd={() => resumeSoon()}
+        onWheel={() => {
+          pauseNow();
+          resumeSoon();
+        }}
+        className="flex gap-5 overflow-x-auto pb-4 -mr-6 pr-6 no-scrollbar"
+        style={{ scrollbarWidth: "none" }}
       >
-        {projects.map((p, i) => (
-          <motion.button
-            key={p.id}
+        {loopProjects.map((p, i) => (
+          <button
+            key={p.id + "-" + i}
             type="button"
-            onClick={() => {
-              setActiveId(p.id);
-              setSlideIndex(0);
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className="group shrink-0 snap-start w-[260px] md:w-[300px] text-left rounded-lg border border-border bg-card overflow-hidden hover:shadow-lg hover:border-accent/30 transition-all"
+            onClick={() => setActiveId(p.id)}
+            className="group shrink-0 w-[260px] md:w-[300px] text-left rounded-lg border border-border bg-card overflow-hidden hover:shadow-lg hover:border-accent/30 transition-all"
           >
             <div className="aspect-[4/3] bg-muted overflow-hidden">
               <img
                 src={p.cover}
                 alt={p.title}
+                draggable={false}
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
               />
             </div>
@@ -186,74 +206,16 @@ const MoreUIProjects = () => {
                 {p.description}
               </p>
             </div>
-          </motion.button>
+          </button>
         ))}
       </div>
 
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
-            onClick={close}
-          >
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                close();
-              }}
-              aria-label="Close"
-              className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
-            >
-              <X size={20} />
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              aria-label="Previous"
-              className="absolute left-3 md:left-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
-            >
-              <ChevronLeft size={24} />
-            </button>
-
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              aria-label="Next"
-              className="absolute right-3 md:right-8 z-10 w-12 h-12 rounded-full bg-white/20 hover:bg-white/35 text-white flex items-center justify-center transition-colors backdrop-blur-sm shadow-lg"
-            >
-              <ChevronRight size={24} />
-            </button>
-
-            <div
-              className="relative max-w-5xl w-full max-h-[85vh] flex flex-col items-center"
-              onClick={(e) => e.stopPropagation()}
-              onTouchStart={onTouchStart}
-              onTouchEnd={onTouchEnd}
-            >
-              {/* Render image directly (no AnimatePresence) for instant gallery-style display */}
-              <img
-                key={active.id + "-" + slideIndex}
-                src={active.slides[slideIndex]}
-                alt={`${active.title} - screen ${slideIndex + 1}`}
-                draggable={false}
-                className="max-h-[78vh] w-auto max-w-full object-contain rounded-md shadow-2xl select-none"
-              />
-              <div className="mt-3 text-center text-white/90 font-sans text-sm">
-                {slideIndex + 1}/{active.slides.length} {active.title}
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <GalleryLightbox
+        open={!!active}
+        slides={active?.slides ?? []}
+        title={active?.title ?? ""}
+        onClose={() => setActiveId(null)}
+      />
     </section>
   );
 };

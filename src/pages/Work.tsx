@@ -12,6 +12,7 @@ import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import { SectionDoodle } from "@/components/Doodles";
 import MoreUIProjects from "@/components/MoreUIProjects";
+import MonkeyPostCard from "@/components/MonkeyPostCard";
 
 const projectCovers: Record<string, string> = {
   "paytal-fintech": coverPaytal,
@@ -26,7 +27,7 @@ const Work = () => {
 
   return (
     <main>
-      <div className="max-w-6xl mx-auto px-6 py-14">
+      <div className="max-w-6xl mx-auto px-6 pt-14 pb-2">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -41,7 +42,7 @@ const Work = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-2">
           {allProjects.map((project, i) => (
             <motion.div
               key={project.slug}
@@ -74,7 +75,10 @@ const Work = () => {
         </div>
       </div>
 
-      {/* More UI explorations - horizontal scroll */}
+      {/* Monkey Post PWA - gallery card (not a case study) */}
+      <MonkeyPostCard />
+
+      {/* More UI explorations - horizontal auto-scroll */}
       <MoreUIProjects />
 
       {/* More Product Work */}
