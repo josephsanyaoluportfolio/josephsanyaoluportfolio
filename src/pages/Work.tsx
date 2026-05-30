@@ -42,7 +42,7 @@ const Work = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-2">
           {allProjects.map((project, i) => (
             <motion.div
               key={project.slug}
