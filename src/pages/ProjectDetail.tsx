@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, Clock, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, Clock, Sparkles, PlayCircle, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
+import VideoLightbox from "@/components/VideoLightbox";
+import { prototypeBySlug } from "@/data/prototypeVideos";
 import coverPaytal from "@/assets/cover-paytal.png";
 import paytalDesignSystem from "@/assets/paytal-design-system.png";
 import paytalUxHighlight from "@/assets/paytal-ux-highlight.png";
@@ -81,6 +83,7 @@ const ProjectDetail = () => {
   const allProjects = getAllProjects();
   const [lightboxOpen, setLightboxOpen] = useState<string | null>(null);
   const [heroLightbox, setHeroLightbox] = useState(false);
+  const [protoOpen, setProtoOpen] = useState(false);
 
   if (!project) {
     return (
@@ -101,6 +104,8 @@ const ProjectDetail = () => {
   const explorationLabels = project.explorationLabels || ["UX Highlight", "Design System", "Some UI Screens"];
   const selectedExplorationImage = lightboxOpen ? explorationImages[project.slug]?.[lightboxOpen] : undefined;
   const isUiScreens = lightboxOpen === "Some UI Screens";
+  const prototype = prototypeBySlug[project.slug];
+
 
   return (
     <main>
@@ -194,7 +199,45 @@ const ProjectDetail = () => {
             </ul>
           </CaseSection>
 
+          {prototype && (
+            <CaseSection icon={<PlayCircle size={20} className="text-accent" />} title="Prototype" index={4}>
+              <p className="text-muted-foreground font-sans leading-relaxed text-base mb-5">
+                A short walkthrough of the working prototype. Tap to open the full mobile experience.
+              </p>
+              <button
+                type="button"
+                onClick={() => setProtoOpen(true)}
+                className="group relative block w-full max-w-3xl mx-auto rounded-xl border border-border bg-black overflow-hidden hover:border-accent/30 transition-colors"
+              >
+                <video
+                  src={prototype.preview}
+                  poster={prototype.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="w-full h-auto max-h-[60vh] object-contain mx-auto"
+                />
+                <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span className="w-16 h-16 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
+                    <Play size={28} className="ml-1" />
+                  </span>
+                </span>
+                <span className="absolute top-3 left-3 rounded-full bg-black/55 text-white px-3 py-1 text-[11px] font-sans backdrop-blur-sm">
+                  Video prototype
+                </span>
+              </button>
+              <VideoLightbox
+                open={protoOpen}
+                items={[{ full: prototype.full, poster: prototype.poster }]}
+                onClose={() => setProtoOpen(false)}
+              />
+            </CaseSection>
+          )}
+
           <CaseSection icon={sectionIcons.exploration} title="Design Exploration" index={4}>
+
             {project.designExploration.split("\n\n").map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4">{p}</p>
             ))}
