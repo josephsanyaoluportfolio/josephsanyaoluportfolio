@@ -22,8 +22,7 @@ const MonkeyPostCard = () => {
           type="button"
           onClick={() => setOpen(true)}
           initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="group block h-full text-left rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 md:col-span-2"
         >
