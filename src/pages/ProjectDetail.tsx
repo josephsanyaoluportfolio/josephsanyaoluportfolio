@@ -7,6 +7,7 @@ import { getProjectBySlug, getAllProjects } from "@/data/projects";
 import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
+import AutoPlayVideo from "@/components/AutoPlayVideo";
 import { prototypeBySlug } from "@/data/prototypeVideos";
 import coverPaytal from "@/assets/cover-paytal.png";
 import paytalDesignSystem from "@/assets/paytal-design-system.png";
