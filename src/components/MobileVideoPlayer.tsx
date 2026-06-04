@@ -31,14 +31,11 @@ const MobileVideoPlayer = ({ src, poster, active, onSwipe }: MobileVideoPlayerPr
     const v = videoRef.current;
     if (!v) return;
     if (active) {
-      v.muted = false;
+      v.muted = true;
+      v.defaultMuted = true;
       const p = v.play();
       if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          // Browsers block unmuted autoplay; retry muted so it still plays.
-          v.muted = true;
-          v.play().catch(() => {});
-        });
+        p.catch(() => v.play().catch(() => {}));
       }
     } else {
       v.pause();
@@ -61,7 +58,9 @@ const MobileVideoPlayer = ({ src, poster, active, onSwipe }: MobileVideoPlayerPr
   const toggle = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (v.paused) v.play();
+    v.muted = true;
+    v.defaultMuted = true;
+    if (v.paused) v.play().catch(() => {});
     else v.pause();
   }, []);
 
@@ -117,6 +116,7 @@ const MobileVideoPlayer = ({ src, poster, active, onSwipe }: MobileVideoPlayerPr
         ref={videoRef}
         src={src}
         poster={poster}
+        muted
         playsInline
         preload="auto"
         onClick={onClickVideo}

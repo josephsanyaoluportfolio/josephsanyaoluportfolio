@@ -30,10 +30,16 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
     };
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevTouchAction = document.body.style.touchAction;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.touchAction = prevTouchAction;
     };
   }, [open, onClose]);
 
@@ -54,7 +60,7 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center"
+          className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center overscroll-contain touch-none"
           onTouchStart={(e) => {
             touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
           }}
