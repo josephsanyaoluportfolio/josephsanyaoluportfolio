@@ -48,7 +48,7 @@ const MonkeyPostCard = () => {
           </div>
           <div className="p-6">
             <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
-              AI Engineering
+              Progressive Web App
             </Badge>
             <h3 className="font-serif text-xl font-semibold text-card-foreground mb-3 group-hover:text-accent transition-colors">
               Monkey Post PWA
