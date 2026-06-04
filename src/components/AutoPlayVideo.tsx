@@ -19,7 +19,10 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
     if (!v) return;
 
     v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
     const tryPlay = () => {
+      v.muted = true;
       const p = v.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     };
@@ -47,10 +50,15 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
       src={src}
       poster={poster}
       muted
+      defaultMuted
       loop
       playsInline
       autoPlay
       preload="auto"
+      controls={false}
+      disableRemotePlayback
+      onCanPlay={tryPlay}
+      onLoadedData={tryPlay}
       className={className}
     />
   );
