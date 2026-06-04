@@ -19,7 +19,7 @@ const HeroSection = () => {
            <h1 className="font-serif text-[2rem] sm:text-5xl md:text-7xl font-semibold text-foreground leading-[1.1] tracking-tight whitespace-nowrap md:whitespace-normal">
             Joseph Sanyaolu
           </h1>
-          <p className="mt-5 md:mt-6 text-base md:text-lg text-muted-foreground max-w-md lg:max-w-xl mx-auto md:mx-0 font-sans leading-relaxed">
+          <p className="mt-5 md:mt-6 text-sm md:text-lg text-muted-foreground max-w-md lg:max-w-xl mx-auto md:mx-0 font-sans leading-relaxed">
             Product Designer creating thoughtful digital experiences that solve real user problems and deliver measurable business value 💼
           </p>
           <div className="mt-4 flex items-center gap-1.5 md:gap-2 text-xs md:text-sm font-medium text-accent font-sans whitespace-nowrap">
