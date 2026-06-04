@@ -209,14 +209,9 @@ const ProjectDetail = () => {
                 onClick={() => setProtoOpen(true)}
                 className="group relative block w-full max-w-3xl mx-auto rounded-xl border border-border bg-black overflow-hidden hover:border-accent/30 transition-colors"
               >
-                <video
+                <AutoPlayVideo
                   src={prototype.preview}
                   poster={prototype.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
                   className="w-full h-auto max-h-[60vh] object-contain mx-auto"
                 />
                 <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
