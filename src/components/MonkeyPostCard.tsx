@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import VideoLightbox from "./VideoLightbox";
+import AutoPlayVideo from "./AutoPlayVideo";
 import { monkeyPostVideos } from "@/data/prototypeVideos";
 
 const paragraphs = [
