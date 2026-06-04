@@ -14,6 +14,16 @@ interface AutoPlayVideoProps {
 const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
   const ref = useRef<HTMLVideoElement>(null);
 
+  const playPreview = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  };
+
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -21,16 +31,11 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
     v.muted = true;
     v.defaultMuted = true;
     v.playsInline = true;
-    const tryPlay = () => {
-      v.muted = true;
-      const p = v.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    };
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) tryPlay();
+          if (entry.isIntersecting) playPreview();
           else v.pause();
         });
       },
@@ -39,7 +44,7 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
 
     io.observe(v);
     // Attempt an immediate play in case it's already on screen.
-    tryPlay();
+    playPreview();
 
     return () => io.disconnect();
   }, [src]);
@@ -50,15 +55,14 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
       src={src}
       poster={poster}
       muted
-      defaultMuted
       loop
       playsInline
       autoPlay
       preload="auto"
       controls={false}
       disableRemotePlayback
-      onCanPlay={tryPlay}
-      onLoadedData={tryPlay}
+      onCanPlay={playPreview}
+      onLoadedData={playPreview}
       className={className}
     />
   );
