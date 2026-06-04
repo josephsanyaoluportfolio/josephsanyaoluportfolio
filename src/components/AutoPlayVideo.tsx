@@ -51,8 +51,6 @@ const AutoPlayVideo = ({ src, poster, className }: AutoPlayVideoProps) => {
       playsInline
       autoPlay
       preload="auto"
-      // @ts-expect-error - non-standard iOS attribute
-      webkit-playsinline="true"
       className={className}
     />
   );
