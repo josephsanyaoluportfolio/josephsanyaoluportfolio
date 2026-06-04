@@ -27,10 +27,10 @@ const AboutPreviewSection = () => {
         <SectionLabel>About Me</SectionLabel>
 
         <p className="font-sans text-lg font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
-          Not just a regular product designer, I understand the business side of products 🎯
+          Not a regular designer, I think beyond design, understanding the business side of products, identifying gaps, uncovering opportunities, and crafting thoughtful digital experiences that drive meaningful outcomes for both users and businesses.
         </p>
         <p className="font-sans text-lg font-semibold text-foreground mb-4 leading-relaxed max-w-3xl">
-          Identifying gaps, what's missing, and improving experiences with a consistent focus on intent and outcomes ✨ with a strong track record of meaningful product impact 👏
+          Backed by a proven track record of meaningful product impact.
         </p>
 
         <p className="font-sans text-base italic text-muted-foreground mb-8 leading-relaxed max-w-3xl">

@@ -26,11 +26,21 @@ const MobileVideoPlayer = ({ src, poster, active, onSwipe }: MobileVideoPlayerPr
   const suppressClick = useRef(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
-  // Pause + reset when this slide is no longer active
+  // Auto-play when this slide becomes active; pause + reset when it leaves.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (!active) {
+    if (active) {
+      v.muted = false;
+      const p = v.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          // Browsers block unmuted autoplay; retry muted so it still plays.
+          v.muted = true;
+          v.play().catch(() => {});
+        });
+      }
+    } else {
       v.pause();
       v.currentTime = 0;
     }

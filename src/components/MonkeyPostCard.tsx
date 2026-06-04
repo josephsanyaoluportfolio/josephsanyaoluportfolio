@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import VideoLightbox from "./VideoLightbox";
+import AutoPlayVideo from "./AutoPlayVideo";
 import { monkeyPostVideos } from "@/data/prototypeVideos";
 
 const paragraphs = [
@@ -27,14 +28,9 @@ const MonkeyPostCard = () => {
           className="group block h-full text-left rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 md:col-span-2"
         >
           <div className="relative aspect-[16/9] md:aspect-[2/1] bg-black flex items-center justify-center overflow-hidden">
-            <video
+            <AutoPlayVideo
               src={banner.preview}
               poster={banner.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
               className="w-full h-full object-cover"
             />
             <span className="absolute inset-0 flex items-center justify-center">
@@ -48,7 +44,7 @@ const MonkeyPostCard = () => {
           </div>
           <div className="p-6">
             <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
-              AI Engineering
+              Progressive Web App
             </Badge>
             <h3 className="font-serif text-xl font-semibold text-card-foreground mb-3 group-hover:text-accent transition-colors">
               Monkey Post PWA
