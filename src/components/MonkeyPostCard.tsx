@@ -27,14 +27,9 @@ const MonkeyPostCard = () => {
           className="group block h-full text-left rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 md:col-span-2"
         >
           <div className="relative aspect-[16/9] md:aspect-[2/1] bg-black flex items-center justify-center overflow-hidden">
-            <video
+            <AutoPlayVideo
               src={banner.preview}
               poster={banner.poster}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
               className="w-full h-full object-cover"
             />
             <span className="absolute inset-0 flex items-center justify-center">
