@@ -47,7 +47,7 @@ export const projects: Project[] = [
       "Used swipe-based interaction to speed up discovery",
       "Integrated chat and calls to validate compatibility early"
     ],
-    outcomeReflection: "Reduced uncertainty in roommate selection.\n\nImproved confidence before financial commitment.\n\nSimplified compatibility evaluation.",
+    outcomeReflection: "Formulated targeted UX optimization roadmaps and interactive user flows, driving 647+ organic new user acquisitions within a concentrated 16-month launch lifecycle.\n\nReduced uncertainty in roommate selection.\n\nImproved confidence before financial commitment.\n\nSimplified compatibility evaluation.",
     improveNext: [
       "Introduce compatibility scoring",
       "Add identity verification",
@@ -81,7 +81,7 @@ export const projects: Project[] = [
       "Used progressive disclosure",
       "Structured dashboard around user goals"
     ],
-    outcomeReflection: "Improved financial clarity.\n\nReduced friction in budget tracking.\n\nEncouraged consistent usage.",
+    outcomeReflection: "Boosted corporate digital revenue by 32% by driving the comprehensive UX/UI overhaul of the Product, central internal web systems, corporate assets, and core mobile applications.\n\nImproved financial clarity.\n\nReduced friction in budget tracking.\n\nEncouraged consistent usage.",
     improveNext: [
       "Add personalized insights",
       "Improve habit tracking",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
       "Highlighted rewards upfront",
       "Structured flow for completion"
     ],
-    outcomeReflection: "Increased participation likelihood.\n\nReduced confusion.\n\nImproved engagement.",
+    outcomeReflection: "Architected a high-incentive, viral referral experience that dramatically heightened user participation and social sharing behavior, yielding a 62% increase in referral conversions.\n\nIncreased participation likelihood.\n\nReduced confusion.\n\nImproved engagement.",
     improveNext: [
       "Add gamification",
       "Introduce milestones",
@@ -147,7 +147,7 @@ export const projects: Project[] = [
       "Simplified navigation",
       "Focused on clarity"
     ],
-    outcomeReflection: "Reduced decision anxiety.\n\nImproved clarity.\n\nIncreased confidence.",
+    outcomeReflection: "Spearheaded and scaled a complex multi-sided educational ecosystem across Italy, driving digital engagement for a diverse network of 1.6k+ users (active teachers, parents, and students).\n\nReduced decision anxiety.\n\nImproved clarity.\n\nIncreased confidence.",
     improveNext: [
       "Add reviews and ratings",
       "Improve personalization",
@@ -180,7 +180,7 @@ export const projects: Project[] = [
       "Reduced unnecessary interactions",
       "Designed for quick scanning"
     ],
-    outcomeReflection: "Reduced decision time.\n\nImproved ordering efficiency.\n\nSmoother user experience.",
+    outcomeReflection: "Created immersive digital asset transitions, and micro-interactions that unlocked 311+ additional high-value customer engagements and qualified business leads (riders).\n\nReduced decision time.\n\nImproved ordering efficiency.\n\nSmoother user experience.",
     improveNext: [
       "Add personalization",
       "Introduce recommendations",
