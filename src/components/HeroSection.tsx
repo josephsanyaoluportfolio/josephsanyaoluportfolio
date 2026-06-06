@@ -37,7 +37,7 @@ const HeroSection = () => {
               </Link>
             </Button>
             <Button variant="outline" size="lg" className="gap-2" asChild>
-              <a href="https://drive.google.com/uc?export=download&id=1aRs-faIbWrlV0C4NLuMamtTLPrzZFLhw" download="Joseph_Sanyaolu_Resume">
+              <a href="https://drive.google.com/file/d/1u1tYB5bIEmaPaUkxmmzUDokEKfzzdZs1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
                 <Download size={16} />
                 Download Resume
               </a>
