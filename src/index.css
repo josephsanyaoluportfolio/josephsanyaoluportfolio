@@ -106,6 +106,52 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Gradient section divider — dissolves one section into the next
+     instead of a harsh line. Replaces `border-t border-border`. */
+  .section-divider {
+    position: relative;
+  }
+  .section-divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 72rem);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border)) 25%,
+      hsl(var(--border)) 75%,
+      transparent
+    );
+  }
+  .section-divider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--accent) / 0.05),
+      transparent
+    );
+  }
+
+  /* Elevated hover for cards: subtle lift + electric-blue glow */
+  .hover-glow {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .hover-glow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 34px -8px hsl(var(--accent) / 0.28);
+  }
 }
 
 /* Tablet padding adjustment to align content under navbar */
