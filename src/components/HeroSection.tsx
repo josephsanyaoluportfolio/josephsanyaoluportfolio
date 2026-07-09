@@ -49,8 +49,18 @@ const HeroSection = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
         >
-          <div className="w-[14rem] h-[14rem] lg:w-[17.5rem] lg:h-[17.5rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-            <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
+          <div className="relative">
+            <div
+              className="absolute -inset-3 rounded-full blur-2xl opacity-70"
+              style={{ background: "linear-gradient(135deg, hsl(214 55% 24%), hsl(209 61% 50%))" }}
+              aria-hidden="true"
+            />
+            <div
+              className="relative w-[14rem] h-[14rem] lg:w-[17.5rem] lg:h-[17.5rem] rounded-full flex items-center justify-center overflow-hidden border-2 border-accent/30"
+              style={{ background: "linear-gradient(135deg, hsl(214 55% 24%), hsl(209 61% 50%))" }}
+            >
+              <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
+            </div>
           </div>
         </motion.div>
       </div>
