@@ -112,7 +112,7 @@ const Work = () => {
       </div>
 
       {/* Explorations Section */}
-      <div className="relative bg-[hsl(207,60%,97%)]">
+      <div className="relative bg-card section-divider">>
         <SectionDoodle position="left" />
         <div className="max-w-6xl mx-auto px-6 py-20">
           <motion.div
