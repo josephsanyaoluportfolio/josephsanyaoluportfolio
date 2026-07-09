@@ -22,7 +22,7 @@ const FeaturedWorkSection = () => {
   const featured = getFeaturedProjects();
 
   return (
-    <section className="max-w-6xl mx-auto px-6 py-14 border-t border-border">
+    <section className="max-w-6xl mx-auto px-6 py-14 section-divider">
       <SectionLabel>Featured Work</SectionLabel>
       <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mt-3 mb-12">
         Selected Projects

@@ -69,7 +69,7 @@ const Contact = () => {
           </motion.div>
         </section>
 
-        <section className="bg-card border-t border-border">
+        <section className="bg-card section-divider">
           <div className="max-w-4xl mx-auto px-6 py-16">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {contactCards.map((card, i) => {

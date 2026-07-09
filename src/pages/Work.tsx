@@ -82,7 +82,7 @@ const Work = () => {
       <MoreUIProjects />
 
       {/* More Product Work */}
-      <div className="border-t border-border">
+      <div className="section-divider">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <SectionLabel>Additional Work</SectionLabel>
           <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-8">More Product Work</h2>

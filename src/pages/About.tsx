@@ -99,7 +99,7 @@ const About = () => {
         </section>
 
         {/* My Story — left aligned */}
-        <section className="border-t border-border">
+        <section className="section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
@@ -114,7 +114,7 @@ const About = () => {
         </section>
 
         {/* Skills */}
-        <section className="bg-card border-t border-border">
+        <section className="bg-card section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>Skills</SectionLabel>
@@ -174,7 +174,7 @@ const About = () => {
         </section>
 
         {/* Design Philosophy */}
-        <section className="bg-card border-t border-border">
+        <section className="bg-card section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <div className="flex items-center gap-3 mb-8">
@@ -222,7 +222,7 @@ const About = () => {
         </section>
 
         {/* Let's Work Together */}
-        <section className="relative bg-card border-t border-border">
+        <section className="relative bg-card section-divider">
           <ConnectDoodle />
           <div className="max-w-4xl mx-auto px-6 py-14 text-center">
             <motion.div {...fadeUp}>

@@ -17,7 +17,7 @@ const skills = [
 
 const AboutPreviewSection = () => {
   return (
-    <section className="max-w-6xl mx-auto px-6 py-14 border-t border-border">
+    <section className="max-w-6xl mx-auto px-6 py-14 section-divider">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
