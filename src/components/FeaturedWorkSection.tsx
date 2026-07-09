@@ -22,7 +22,7 @@ const FeaturedWorkSection = () => {
   const featured = getFeaturedProjects();
 
   return (
-    <section className="max-w-6xl mx-auto px-6 py-14 section-divider">
+    <section className="max-w-6xl mx-auto px-6 py-14 border-t border-border">
       <SectionLabel>Featured Work</SectionLabel>
       <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mt-3 mb-12">
         Selected Projects
@@ -38,7 +38,7 @@ const FeaturedWorkSection = () => {
             transition={{ duration: 0.4, delay: i * 0.1 }}
           >
             <Link to={`/work/${project.slug}`} className="group block h-full">
-              <div className="rounded-lg border border-border bg-card overflow-hidden hover-glow hover:border-accent/40 h-full">
+              <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
                 <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
                   {projectCovers[project.slug] ? (
                     <img
