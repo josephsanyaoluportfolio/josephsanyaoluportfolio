@@ -22,12 +22,10 @@ const HeroSection = () => {
           <p className="mt-5 md:mt-6 text-sm md:text-lg text-muted-foreground max-w-md lg:max-w-xl mx-auto md:mx-0 font-sans leading-relaxed">
             Product Designer creating thoughtful digital experiences that solve real user problems and deliver measurable business value 💼
           </p>
-          <div className="mt-4 flex items-center gap-1.5 md:gap-2 text-xs md:text-sm font-medium text-accent font-sans whitespace-nowrap">
-            <span>UI/UX Design</span>
-            <span className="text-muted-foreground">•</span>
-            <span>Product Strategy</span>
-            <span className="text-muted-foreground">•</span>
-            <span>User Research</span>
+          <div className="mt-4 flex items-center gap-1.5 md:gap-2 text-xs md:text-sm font-medium font-sans whitespace-nowrap">
+            <span className="rounded-full bg-accent/10 text-accent px-2.5 py-1 md:px-3">UI/UX Design</span>
+            <span className="rounded-full bg-accent/10 text-accent px-2.5 py-1 md:px-3">Product Strategy</span>
+            <span className="rounded-full bg-accent/10 text-accent px-2.5 py-1 md:px-3">User Research</span>
           </div>
           <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-start">
             <Button asChild size="lg" className="gap-2">
