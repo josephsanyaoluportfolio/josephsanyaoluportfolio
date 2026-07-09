@@ -38,7 +38,7 @@ const FeaturedWorkSection = () => {
             transition={{ duration: 0.4, delay: i * 0.1 }}
           >
             <Link to={`/work/${project.slug}`} className="group block h-full">
-              <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
+              <div className="rounded-lg border border-border bg-card overflow-hidden hover-glow hover:border-accent/40 h-full">
                 <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
                   {projectCovers[project.slug] ? (
                     <img
