@@ -101,9 +101,9 @@ const Contact = () => {
 
         <section className="max-w-4xl mx-auto px-6 py-16 text-center">
           <motion.div {...fadeUp}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-green-200 bg-green-50 mb-6">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              <span className="text-sm font-sans text-green-700">Currently available for new projects</span>
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-sm font-sans text-emerald-300">Currently available for new projects</span>
             </div>
             <p className="text-muted-foreground font-sans italic max-w-md mx-auto">
               I typically respond within 24-48 hours. Looking forward to hearing from you!
