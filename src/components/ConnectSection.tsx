@@ -6,7 +6,7 @@ import { ConnectDoodle } from "./Doodles";
 
 const ConnectSection = () => {
   return (
-    <section className="relative bg-card border-t border-border">
+    <section className="relative bg-card section-divider">
       <ConnectDoodle />
       <div className="max-w-6xl mx-auto px-6 py-16 text-center">
         <motion.div

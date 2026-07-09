@@ -45,34 +45,36 @@
   }
 
   .dark {
-    --background: 220 20% 6%;
-    --foreground: 45 20% 95%;
+    /* Midnight Navy palette */
+    --background: 224 49% 8%;        /* #0A0F1D deep midnight canvas */
+    --foreground: 0 0% 100%;         /* #FFFFFF crisp white headers */
 
-    --card: 220 20% 10%;
-    --card-foreground: 45 20% 95%;
+    --card: 225 38% 13%;             /* #131A2E surface / card */
+    --card-foreground: 0 0% 100%;
 
-    --popover: 220 20% 10%;
-    --popover-foreground: 45 20% 95%;
+    --popover: 225 38% 13%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 45 20% 95%;
-    --primary-foreground: 220 20% 6%;
+    --primary: 0 0% 100%;            /* inverted white primary button */
+    --primary-foreground: 224 49% 8%;
 
-    --secondary: 220 15% 15%;
-    --secondary-foreground: 45 20% 95%;
+    --secondary: 222 30% 18%;        /* subtle pill / tag tint */
+    --secondary-foreground: 214 25% 85%;
 
-    --muted: 220 15% 15%;
-    --muted-foreground: 220 10% 60%;
+    --muted: 221 26% 15%;
+    --muted-foreground: 214 20% 69%; /* #A0AEC0 soft cool gray body */
 
-    --accent: 220 80% 55%;
+    --accent: 209 61% 50%;           /* #3182CE electric blue */
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 42%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 18%;
-    --input: 220 15% 18%;
-    --ring: 220 80% 55%;
+    --border: 216 25% 22%;           /* subtle cool-toned border */
+    --input: 216 25% 22%;
+    --ring: 209 61% 50%;
   }
+
 }
 
 @layer base {
@@ -103,6 +105,52 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+
+  /* Gradient section divider — dissolves one section into the next
+     instead of a harsh line. Replaces `border-t border-border`. */
+  .section-divider {
+    position: relative;
+  }
+  .section-divider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 72rem);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border)) 25%,
+      hsl(var(--border)) 75%,
+      transparent
+    );
+  }
+  .section-divider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--accent) / 0.05),
+      transparent
+    );
+  }
+
+  /* Elevated hover for cards: subtle lift + electric-blue glow */
+  .hover-glow {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .hover-glow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 34px -8px hsl(var(--accent) / 0.28);
   }
 }
 

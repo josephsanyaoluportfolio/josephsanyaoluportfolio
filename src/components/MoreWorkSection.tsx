@@ -9,7 +9,7 @@ const MoreWorkSection = () => {
   const homeWork = additionalWork.slice(0, 2);
 
   return (
-    <section className="bg-card border-t border-border">
+    <section className="bg-card section-divider">
       <div className="max-w-6xl mx-auto px-6 py-20">
         <SectionLabel>Additional Work</SectionLabel>
         <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mt-3 mb-12">
@@ -24,7 +24,7 @@ const MoreWorkSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
+              className="rounded-lg border border-border bg-background p-6 hover-glow hover:border-accent/40"
             >
               <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
                 {work.category}

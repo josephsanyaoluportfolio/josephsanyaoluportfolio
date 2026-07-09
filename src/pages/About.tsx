@@ -74,8 +74,18 @@ const About = () => {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
-              <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
+              <div className="relative">
+                <div
+                  className="absolute -inset-3 rounded-full blur-2xl opacity-70"
+                  style={{ background: "linear-gradient(135deg, hsl(214 55% 24%), hsl(209 61% 50%))" }}
+                  aria-hidden="true"
+                />
+                <div
+                  className="relative w-[14rem] h-[14rem] rounded-full flex items-center justify-center overflow-hidden border-2 border-accent/30"
+                  style={{ background: "linear-gradient(135deg, hsl(214 55% 24%), hsl(209 61% 50%))" }}
+                >
+                  <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
+                </div>
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
@@ -89,7 +99,7 @@ const About = () => {
         </section>
 
         {/* My Story — left aligned */}
-        <section className="border-t border-border">
+        <section className="section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
@@ -104,7 +114,7 @@ const About = () => {
         </section>
 
         {/* Skills */}
-        <section className="bg-card border-t border-border">
+        <section className="bg-card section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>Skills</SectionLabel>
@@ -164,7 +174,7 @@ const About = () => {
         </section>
 
         {/* Design Philosophy */}
-        <section className="bg-card border-t border-border">
+        <section className="bg-card section-divider">
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <div className="flex items-center gap-3 mb-8">
@@ -212,7 +222,7 @@ const About = () => {
         </section>
 
         {/* Let's Work Together */}
-        <section className="relative bg-card border-t border-border">
+        <section className="relative bg-card section-divider">
           <ConnectDoodle />
           <div className="max-w-4xl mx-auto px-6 py-14 text-center">
             <motion.div {...fadeUp}>
