@@ -84,7 +84,7 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
-                    className="group block p-6 rounded-2xl border border-border bg-background hover:border-accent/30 hover:shadow-md transition-all duration-300"
+                    className="group block p-6 rounded-2xl border border-border bg-background hover-glow hover:border-accent/40"
                   >
                     <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center mb-4">
                       <Icon className="w-5 h-5 text-accent" />

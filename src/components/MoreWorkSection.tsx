@@ -24,7 +24,7 @@ const MoreWorkSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
+              className="rounded-lg border border-border bg-background p-6 hover-glow hover:border-accent/40"
             >
               <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
                 {work.category}

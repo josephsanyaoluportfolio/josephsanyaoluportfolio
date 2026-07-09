@@ -52,7 +52,7 @@ const Work = () => {
               transition={{ duration: 0.4, delay: i * 0.08 }}
             >
               <Link to={`/work/${project.slug}`} className="group block h-full">
-                <div className="rounded-lg border border-border bg-card overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-accent/30 h-full">
+                <div className="rounded-lg border border-border bg-card overflow-hidden hover-glow hover:border-accent/40 h-full">
                   <div className="aspect-[4/3] bg-muted flex items-center justify-center overflow-hidden">
                     {projectCovers[project.slug] ? (
                       <img src={projectCovers[project.slug]} alt={project.title} className="w-full h-full object-cover animate-banner-pan group-hover:[animation-play-state:paused]" />
@@ -94,7 +94,7 @@ const Work = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
+                className="rounded-lg border border-border bg-card p-6 hover-glow hover:border-accent/40"
               >
                 <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{work.category}</Badge>
                 <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">{work.title}</h3>
