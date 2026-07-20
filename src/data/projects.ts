@@ -19,7 +19,12 @@ export interface Project {
   outcomeReflection: string;
   improveNext: string[];
   explorationLabels?: string[];
+  explorationCaptions?: Record<string, string>;
   viewFullIdeaUrl?: string;
+  viewFullIdeaLabel?: string;
+  successMetrics?: string[];
+  outcomeHighlight?: { before: string; accent: string; after: string };
+  outcomeMetrics?: string[];
 }
 
 export const projects: Project[] = [
