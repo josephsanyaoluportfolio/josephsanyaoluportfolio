@@ -314,9 +314,29 @@ const ProjectDetail = () => {
 
           <CaseSection icon={sectionIcons.outcome} title="Outcome & Impact" index={7}>
             <div className="bg-muted/60 rounded-lg p-6 border border-border">
-              {project.outcomeReflection.split("\n\n").map((p, i) => (
-                <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-              ))}
+              {project.outcomeHighlight ? (
+                <p className="text-foreground font-sans leading-relaxed text-base mb-4">
+                  {project.outcomeHighlight.before}
+                  <span className="text-accent font-semibold">{project.outcomeHighlight.accent}</span>
+                  {project.outcomeHighlight.after}
+                </p>
+              ) : (
+                project.outcomeReflection.split("\n\n").map((p, i) => (
+                  <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+                ))
+              )}
+              {project.outcomeMetrics && (
+                <ul className="space-y-3 mt-2">
+                  {project.outcomeMetrics.map((item, i) => (
+                    <li key={i} className="flex gap-3 text-foreground font-sans leading-relaxed">
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
+                        <span className="w-2 h-2 rounded-full bg-accent" />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </CaseSection>
 
