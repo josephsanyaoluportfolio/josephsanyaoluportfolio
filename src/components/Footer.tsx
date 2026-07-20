@@ -7,7 +7,7 @@ const Footer = () => {
           <a href="https://www.behance.net/Josephsanyaolu_" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-accent transition-colors font-sans">Behance</a>
           <a href="mailto:josephsanyaolu22@gmail.com" className="text-sm text-muted-foreground hover:text-accent transition-colors font-sans">Contact</a>
         </div>
-        <p className="text-xs text-muted-foreground font-sans">© {new Date().getFullYear()} Joseph Sanyaolu. Designed and built with care.</p>
+        
       </div>
     </footer>
   );
