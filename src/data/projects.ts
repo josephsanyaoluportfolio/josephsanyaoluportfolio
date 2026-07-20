@@ -99,34 +99,62 @@ export const projects: Project[] = [
     slug: "shooty-referral",
     title: "Shooty Referral System",
     category: "Growth & Engagement",
-    description: "A referral system designed to drive growth through simple and engaging reward-based sharing.",
+    description: "Designing a referral growth engine that transforms existing users into active advocates through transparent rewards, frictionless sharing, and measurable engagement.",
     featured: true,
     role: "Product Designer",
     timeline: "2 months",
-    tags: ["Web App (Responsive)", "Gamification", "Growth", "Referral"],
-    overview: "Shooty is a referral-based platform that allows users to invite others and earn rewards through a simple sharing system.\n\nThe project focused on improving how users understand and participate in the referral process.\n\nIt highlights rewards, testimonials, and key information to encourage engagement and trust.",
-    problemGoal: "Users often ignore referral systems due to complexity or unclear rewards.\n\nThe goal was to design a system that is easy, motivating, and effective.",
-    roleDetail: "Product Designer responsible for designing the referral experience and overall website structure.\n\nWorked collaboratively to create a clear user flow, improve content structure, and design both light and dark mode interfaces for better usability.",
+    tags: ["Web App (Responsive)", "Growth", "Referral", "Gamification"],
+    overview: "Shooty is a referral growth platform designed to help businesses acquire new users through trusted peer recommendations rather than relying solely on paid marketing.\n\nThe referral experience rewards existing users for inviting others while making participation simple, transparent, and motivating.\n\nMy work focused on reducing friction across the referral journey, increasing reward visibility, strengthening user trust, and designing a scalable experience that encourages continuous sharing and sustainable user acquisition.",
+    problemGoal: "Problem\n\nMany referral systems fail because users do not clearly understand how rewards work, what actions are required, or how close they are to earning incentives. This creates unnecessary friction, low participation, and missed opportunities for organic growth.\n\nFrom a business perspective, the platform also needed a more sustainable acquisition strategy that could reduce dependence on paid marketing while increasing user engagement.\n\nGoal\n\nDesign a referral ecosystem that makes rewards immediately understandable, simplifies sharing, increases referral completion, and encourages repeat participation through a transparent and motivating user experience.",
+    roleDetail: "Led the end to end product design process from defining referral journeys and user flows to designing high fidelity interfaces, interaction patterns, and reusable design components.\n\nCollaborated with stakeholders to align business growth objectives with user needs while creating a responsive referral experience focused on usability, trust, and scalability.",
     researchInsights: [
-      "Clear rewards increase participation",
-      "Simplicity drives engagement",
-      "Progress visibility motivates completion"
+      "Users participate more when rewards are immediate and transparent.",
+      "Reducing friction significantly increases referral completion.",
+      "Visible progress motivates users to continue inviting others.",
+      "Social proof builds confidence and encourages sharing.",
+      "Clear feedback strengthens trust throughout the referral journey."
     ],
-    designExploration: "I explored multiple ways to present the referral process clearly and encourage action.\n\nThe focus was on simplifying how the system is understood, making rewards visible and attractive, and guiding users through each step without confusion.\n\nDifferent layout structures were tested to improve clarity and engagement.",
-    finalSolution: "A streamlined referral experience that encourages users to share and earn rewards effortlessly.",
+    successMetrics: [
+      "Increase referral conversion rate",
+      "Improve referral completion",
+      "Increase user acquisition through referrals",
+      "Reduce abandonment during the referral journey",
+      "Increase repeat participation",
+      "Improve reward redemption"
+    ],
+    designExploration: "I explored multiple referral flows, reward structures, and information hierarchies to identify the simplest path from invitation to reward redemption.\n\nSeveral interaction patterns and content layouts were tested to improve discoverability, reduce cognitive load, and reinforce user motivation throughout the referral experience.\n\nThe final design prioritizes reward visibility, effortless sharing, and continuous engagement while maintaining a clean, responsive interface.",
+    finalSolution: "Designed a scalable referral platform that enables users to easily invite friends, monitor referral progress, and receive transparent rewards.\n\nThe experience combines clear incentives, simplified workflows, and trust building elements to support sustainable user acquisition while creating an engaging referral experience users want to repeat.",
     keyDecisions: [
-      "Reduced friction in sharing actions",
-      "Highlighted rewards upfront",
-      "Structured flow for completion"
+      "Prioritized reward visibility before referral actions.",
+      "Simplified sharing into the fewest possible user steps.",
+      "Introduced progress tracking to reinforce motivation.",
+      "Used testimonials and social proof to increase trust.",
+      "Designed a responsive experience across devices."
     ],
-    outcomeReflection: "Architected a high-incentive, viral referral experience that dramatically heightened user participation and social sharing behavior, yielding a 62% increase in referral conversions.\n\nIncreased participation likelihood.\n\nReduced confusion.\n\nImproved engagement.",
+    outcomeReflection: "Architected a high incentive referral experience that aligned user motivation with business growth objectives, resulting in a 62% increase in referral conversions and stronger organic user acquisition.",
+    outcomeHighlight: {
+      before: "Architected a high incentive referral experience that aligned user motivation with business growth objectives, resulting in a ",
+      accent: "62% increase in referral conversions",
+      after: " and stronger organic user acquisition."
+    },
+    outcomeMetrics: [
+      "Increased referral conversions by 62%.",
+      "Reduced friction throughout the referral journey.",
+      "Improved reward visibility and user understanding.",
+      "Increased engagement through transparent progress tracking.",
+      "Created a scalable acquisition mechanism that supports long term organic growth."
+    ],
     improveNext: [
-      "Add gamification",
-      "Introduce milestones",
-      "Improve feedback system"
+      "Introduce milestone based rewards to encourage continued referrals.",
+      "Personalize incentives based on user referral performance.",
+      "Add analytics dashboards so users can track referral success.",
+      "Experiment with A/B testing different reward structures.",
+      "Introduce achievement badges and streak based engagement mechanics."
     ],
     explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
+    explorationCaptions: { "UX Highlight": "Referral Growth Flow" },
     viewFullIdeaUrl: "https://www.behance.net/gallery/201300989/Shooty-Referral-%28Mobile-View%29",
+    viewFullIdeaLabel: "Explore Interactive Prototype",
   },
   {
     slug: "emozioni-edu",
