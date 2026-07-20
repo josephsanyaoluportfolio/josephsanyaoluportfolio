@@ -268,7 +268,7 @@ const ProjectDetail = () => {
                       <span className="text-sm text-muted-foreground font-sans">{label}</span>
                     )}
                     <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
-                      {label}
+                      {project.explorationCaptions?.[label] || label}
                     </span>
                   </div>
                 );
@@ -281,7 +281,7 @@ const ProjectDetail = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
               >
-                View full idea <ArrowRight size={14} />
+                {project.viewFullIdeaLabel || "View full idea"} <ArrowRight size={14} />
               </a>
             )}
             <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
