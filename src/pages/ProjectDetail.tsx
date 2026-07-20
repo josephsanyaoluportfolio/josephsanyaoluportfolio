@@ -181,6 +181,21 @@ const ProjectDetail = () => {
             ))}
           </CaseSection>
 
+          {project.successMetrics && (
+            <CaseSection icon={<Target size={20} className="text-accent" />} title="Success Metrics" index={1}>
+              <ul className="space-y-4">
+                {project.successMetrics.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
+                      <span className="w-2 h-2 rounded-full bg-accent" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CaseSection>
+          )}
+
           <CaseSection icon={sectionIcons.role} title="My Role" index={2}>
             {project.roleDetail.split("\n\n").map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
