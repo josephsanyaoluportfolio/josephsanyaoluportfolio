@@ -181,6 +181,21 @@ const ProjectDetail = () => {
             ))}
           </CaseSection>
 
+          {project.successMetrics && (
+            <CaseSection icon={<Target size={20} className="text-accent" />} title="Success Metrics" index={1}>
+              <ul className="space-y-4">
+                {project.successMetrics.map((item, i) => (
+                  <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
+                      <span className="w-2 h-2 rounded-full bg-accent" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </CaseSection>
+          )}
+
           <CaseSection icon={sectionIcons.role} title="My Role" index={2}>
             {project.roleDetail.split("\n\n").map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
@@ -253,7 +268,7 @@ const ProjectDetail = () => {
                       <span className="text-sm text-muted-foreground font-sans">{label}</span>
                     )}
                     <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
-                      {label}
+                      {project.explorationCaptions?.[label] || label}
                     </span>
                   </div>
                 );
@@ -266,7 +281,7 @@ const ProjectDetail = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
               >
-                View full idea <ArrowRight size={14} />
+                {project.viewFullIdeaLabel || "View full idea"} <ArrowRight size={14} />
               </a>
             )}
             <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
@@ -299,9 +314,29 @@ const ProjectDetail = () => {
 
           <CaseSection icon={sectionIcons.outcome} title="Outcome & Impact" index={7}>
             <div className="bg-muted/60 rounded-lg p-6 border border-border">
-              {project.outcomeReflection.split("\n\n").map((p, i) => (
-                <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-              ))}
+              {project.outcomeHighlight ? (
+                <p className="text-foreground font-sans leading-relaxed text-base mb-4">
+                  {project.outcomeHighlight.before}
+                  <span className="text-accent font-semibold">{project.outcomeHighlight.accent}</span>
+                  {project.outcomeHighlight.after}
+                </p>
+              ) : (
+                project.outcomeReflection.split("\n\n").map((p, i) => (
+                  <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+                ))
+              )}
+              {project.outcomeMetrics && (
+                <ul className="space-y-3 mt-2">
+                  {project.outcomeMetrics.map((item, i) => (
+                    <li key={i} className="flex gap-3 text-foreground font-sans leading-relaxed">
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
+                        <span className="w-2 h-2 rounded-full bg-accent" />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </CaseSection>
 
