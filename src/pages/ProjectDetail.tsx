@@ -408,7 +408,6 @@ const ProjectDetail = () => {
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
-        </div>
       </div>
       </div>
     </main>
