@@ -140,10 +140,13 @@ const ProjectDetail = () => {
   const selectedExplorationImage = lightboxOpen ? explorationImages[project.slug]?.[lightboxOpen] : undefined;
   const isUiScreens = lightboxOpen === "Some UI Screens";
   const prototype = prototypeBySlug[project.slug];
+  const atmosphere = caseAtmosphere[project.slug];
 
 
   return (
-    <main>
+    <main className="relative overflow-hidden" style={atmosphere ? { background: atmosphere.gradient } : undefined}>
+      {atmosphere && <AmbientBackground glows={buildCaseGlows(atmosphere.accent)} />}
+      <div className="relative z-10">
       {/* Header section */}
       <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-20">
         <motion.div
