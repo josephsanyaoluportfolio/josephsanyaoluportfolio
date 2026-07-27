@@ -8,7 +8,41 @@ import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
 import AutoPlayVideo from "@/components/AutoPlayVideo";
+import AmbientBackground, { Glow } from "@/components/AmbientBackground";
 import { prototypeBySlug } from "@/data/prototypeVideos";
+
+// C. Per-project atmospheric treatment. Background only, no layout changes.
+const caseAtmosphere: Record<string, { gradient: string; accent: string }> = {
+  "paytal-fintech": {
+    gradient: "linear-gradient(180deg, #FCFBFE 0%, #F8F4FE 30%, #F3EEFD 70%, #FCFBFE 100%)",
+    accent: "#6E56CF",
+  },
+  "vibed-eu": {
+    gradient: "linear-gradient(180deg, #FDFCFA 0%, #FBF8F2 35%, #F5EFE6 70%, #FDFCFA 100%)",
+    accent: "#E28A42",
+  },
+  "shooty-referral": {
+    gradient: "linear-gradient(180deg, #FCFDFF 0%, #F6F9FD 35%, #EDF4FB 70%, #FCFDFF 100%)",
+    accent: "#2563EB",
+  },
+  "dijos-ordering": {
+    gradient: "linear-gradient(180deg, #FCFDFC 0%, #F7FBF7 35%, #EEF8F0 70%, #FCFDFC 100%)",
+    accent: "#2F8F57",
+  },
+  "emozioni-edu": {
+    gradient: "linear-gradient(180deg, #FCFEFD 0%, #F6FCFA 35%, #ECF8F3 70%, #FCFEFD 100%)",
+    accent: "#1AAE9F",
+  },
+};
+
+const buildCaseGlows = (accent: string): Glow[] => [
+  // Ambient Glow 1 - upper region (Hero → Research)
+  { color: accent, opacity: 0.03, size: "1200px", blur: "260px", position: { top: "8%", right: "-280px" } },
+  // Ambient Glow 2 - middle (Design / UI - strongest tint)
+  { color: accent, opacity: 0.04, size: "1300px", blur: "280px", position: { top: "42%", left: "-320px" } },
+  // Ambient Glow 3 - lower (Outcome → neutral tail)
+  { color: accent, opacity: 0.025, size: "1100px", blur: "260px", position: { bottom: "10%", right: "-260px" } },
+];
 import coverPaytal from "@/assets/cover-paytal.png";
 import paytalDesignSystem from "@/assets/paytal-design-system.png";
 import paytalUxHighlight from "@/assets/paytal-ux-highlight.png";
