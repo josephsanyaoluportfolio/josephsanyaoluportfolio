@@ -191,36 +191,45 @@ export const projects: Project[] = [
   },
   {
     slug: "dijos-ordering",
-    title: "Dijos Menu & Ordering App",
-    category: "E-commerce",
-    description: "A digital menu designed to help users browse and order food quickly.",
+    title: "Dijos Marketplace Platform",
+    category: "Marketplace • Commerce • Services • Logistics • Payments",
+    description: "A multi-service marketplace that connects people with restaurants, local businesses, skilled professionals, and verified delivery partners through one unified platform.",
     featured: false,
     role: "Product Designer",
     timeline: "6 months",
     tags: ["Mobile and Website", "Marketplace", "E-commerce", "Payment"],
-    overview: "Dijos is a food ordering and delivery platform that connects users with local restaurants and allows riders to complete delivery tasks within the same ecosystem.\n\nThe project focused on designing a simple system that supports ordering, delivery tracking, and rider onboarding in one unified experience.\n\nIt combines customer ordering and delivery management into a single platform.",
-    problemGoal: "Users struggle with cluttered menus and slow decision-making.\n\nThe goal was to improve speed and clarity in browsing and ordering, with time to also quickly suggests healthier options and ideas to go for.",
-    roleDetail: "Product Designer (Subtle & Collaborative idea) responsible for designing the overall product experience from research to final UI.\n\nWorked to structure both user and rider flows, focusing on simplicity, clarity, and smooth interaction across the platform.",
+    overview: "Dijos is a multi-service marketplace designed to simplify how people discover, book, and pay for everyday services. Instead of relying on separate apps for food ordering, local shopping, professional services, and deliveries, users can access everything from one connected platform.\n\nThe ecosystem brings together customers, businesses, service professionals, and verified delivery partners, making it easier to complete everyday tasks while creating new opportunities for merchants and service providers to reach more customers.",
+    problemGoal: "People often switch between different apps to order food, hire professionals, request deliveries, or communicate with businesses. This fragmented experience creates unnecessary friction, slows decision making, and reduces trust throughout the customer journey.\n\nThe goal was to design a unified marketplace where users could easily discover services, place orders, book trusted professionals, communicate with providers, and track deliveries through one simple, intuitive experience.",
+    roleDetail: "Product Designer\n\nI led the product experience from research through interface design, working across multiple user journeys within the marketplace ecosystem.\n\nMy responsibilities included:\n\nUser research and product strategy\n\nInformation architecture\n\nCustomer experience design\n\nMarketplace discovery and navigation\n\nService booking flows\n\nRestaurant ordering experience\n\nRider onboarding and verification\n\nIn-app messaging and calling\n\nDesign system\n\nInteractive prototyping",
     researchInsights: [
-      "Users want fast decisions",
-      "Too many options create friction",
-      "Clear hierarchy improves speed"
+      "People preferred completing everyday tasks from one trusted platform rather than managing multiple apps.",
+      "Clear categories and search reduced the effort required to discover businesses and services.",
+      "Trust signals became increasingly important when booking professionals or delivery partners.",
+      "Direct communication between customers and providers improved confidence throughout the experience.",
+      "A simplified interface helped users make faster decisions without feeling overwhelmed."
     ],
-    designExploration: "I explored ways to simplify menu navigation and reduce decision time.\n\nThe focus was on structuring categories clearly, highlighting key items, and improving visual hierarchy for quick scanning.\n\nDifferent layouts were tested to optimize speed and usability.",
-    finalSolution: "A clean menu experience that enables faster browsing and ordering.",
+    designExploration: "The design process focused on creating one consistent experience across several different services without making the platform feel complex.\n\nMultiple navigation patterns, category structures, booking flows, and ordering experiences were explored to ensure users could easily move between food ordering, local businesses, professional services, and delivery requests while maintaining a familiar experience throughout the product.",
+    finalSolution: "Dijos evolved into a unified commerce and services platform where users can discover businesses, order food, hire professionals, request deliveries, communicate with providers, and complete secure payments without leaving the ecosystem.\n\nThe experience was designed to reduce friction while supporting multiple user types within one scalable marketplace.",
     keyDecisions: [
-      "Prioritized speed over complexity",
-      "Reduced unnecessary interactions",
-      "Designed for quick scanning"
+      "Unified multiple everyday services into one connected platform.",
+      "Simplified navigation through clear information architecture.",
+      "Designed separate but connected experiences for customers, businesses, professionals, and delivery partners.",
+      "Reduced unnecessary steps across ordering and booking journeys.",
+      "Introduced communication tools to improve transparency and trust.",
+      "Built reusable components to support future platform growth."
     ],
-    outcomeReflection: "Created immersive digital asset transitions, and micro-interactions that unlocked 311+ additional high-value customer engagements and qualified business leads (riders).\n\nReduced decision time.\n\nImproved ordering efficiency.\n\nSmoother user experience.",
+    outcomeReflection: "The project demonstrated how multiple services could coexist within one consistent product experience without increasing complexity for users.\n\nThe marketplace structure improved service discovery, simplified customer journeys, and created clear onboarding pathways for verified delivery partners and service providers.\n\nThe product also introduced smoother interactions and richer micro interactions that contributed to 311+ additional customer engagements and qualified rider applications, supporting both customer acquisition and marketplace growth.",
     improveNext: [
-      "Add personalization",
-      "Introduce recommendations",
-      "Improve repeat ordering"
+      "Personalize recommendations based on user behavior and location.",
+      "Introduce smarter search with filters across businesses and services.",
+      "Add real time order, booking, and delivery updates.",
+      "Expand trust through ratings, reviews, and provider verification.",
+      "Introduce loyalty rewards and repeat purchase experiences.",
+      "Build AI assisted service recommendations to help users discover the most relevant businesses and professionals."
     ],
     explorationLabels: ["UX Highlight", "Design System", "Some UI Screens"],
     viewFullIdeaUrl: "https://www.figma.com/design/UJyRsplaFH83WEvMbrkEZB/Dijos-E-commerce-Mobile-app?node-id=3-7&t=r4k35yRaK1QuLwvi-1",
+    viewFullIdeaLabel: "View Full Design Story →",
   }
 ];
 
