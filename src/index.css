@@ -28,6 +28,8 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
+    --hero-card: 239 80% 70%;
+
     --border: 220 10% 88%;
     --input: 220 10% 88%;
     --ring: 220 80% 55%;
@@ -68,6 +70,8 @@
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
+
+    --hero-card: 239 55% 62%;
 
     --border: 220 15% 18%;
     --input: 220 15% 18%;
