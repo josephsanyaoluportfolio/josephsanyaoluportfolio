@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  AnimatePresence,
   motion,
   useInView,
   useMotionValue,
@@ -20,7 +21,8 @@ import mintStar from "@/assets/shape-star-mint.png";
 import greenSphere from "@/assets/shape-sphere-green.png";
 import yellowCube from "@/assets/shape-cube-yellow.png";
 
-const SURNAME = "SANYAOLU";
+const WORDS = ["EMPHATIC", "INTUITIVE", "VIBRANT", "COLLABORATIVE", "RESILIENT", "VISIONARY"];
+const WORD_CYCLE_MS = 13000;
 
 interface ShapeConfig {
   src: string;
@@ -96,15 +98,34 @@ const HeroSection = () => {
   const typeRef = useRef<HTMLDivElement>(null);
   const typeInView = useInView(typeRef, { amount: 0.2, once: false });
 
+  // Rotating descriptor behind the portrait — one word every ~13s
+  const [wordIndex, setWordIndex] = useState(0);
+  const [wordHeld, setWordHeld] = useState(false);
+
+  useEffect(() => {
+    if (wordHeld) return;
+    const id = window.setInterval(
+      () => setWordIndex((i) => (i + 1) % WORDS.length),
+      WORD_CYCLE_MS
+    );
+    return () => window.clearInterval(id);
+  }, [wordHeld]);
+
+  // Desktop-only hold: hovering shows the current word in full; leaving resumes the cycle
+  const setWordHold = (held: boolean) => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    setWordHeld(held);
+  };
+
   // Cursor parallax (desktop / fine pointers only)
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 60, damping: 18, mass: 0.6 });
   const smoothY = useSpring(pointerY, { stiffness: 60, damping: 18, mass: 0.6 });
 
-  // Portrait card tilt follows the cursor
-  const cardRotateX = useSpring(useTransform(smoothY, (v) => v * -7), { stiffness: 120, damping: 16 });
-  const cardRotateY = useSpring(useTransform(smoothX, (v) => v * 9), { stiffness: 120, damping: 16 });
+  // Portrait card tilt follows the cursor, resting with the right side slightly back
+  const cardRotateX = useSpring(useTransform(smoothY, (v) => v * -7 + 2), { stiffness: 120, damping: 16 });
+  const cardRotateY = useSpring(useTransform(smoothX, (v) => v * 9 - 6), { stiffness: 120, damping: 16 });
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -146,7 +167,12 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          Hi, I&rsquo;m <span className="italic font-bold">Joseph</span>!
+          Hi, I&rsquo;m{" "}
+          <span className="font-bold">
+            <span className="not-italic">J</span>
+            <span className="italic">oseph</span>
+          </span>
+          !
         </motion.h1>
         <motion.p
           className="mt-2 text-sm md:text-lg text-muted-foreground font-sans"
@@ -157,36 +183,54 @@ const HeroSection = () => {
           Product Design
         </motion.p>
 
-        {/* Portrait + giant surname display type */}
-        <div className="relative mt-6 flex w-full items-center justify-center md:mt-8">
+        {/* Portrait + rotating descriptor type */}
+        <div
+          className="relative mt-6 flex w-full items-center justify-center md:mt-8"
+          onMouseEnter={() => setWordHold(true)}
+          onMouseLeave={() => setWordHold(false)}
+        >
           <div
             ref={typeRef}
             aria-hidden="true"
             className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
           >
             <motion.div
-              className="pointer-events-none flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
-              style={{ fontSize: "clamp(5rem, 19vw, 17rem)" }}
+              className="pointer-events-none"
               animate={typeInView ? { y: [0, -7, 0] } : { y: 0 }}
               transition={typeInView ? { duration: 7, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
             >
-              {SURNAME.split("").map((letter, i) => (
-                <motion.span
-                  key={i}
-                  className="pointer-events-auto inline-block"
-                  custom={i}
-                  variants={letterVariants}
-                  initial="hidden"
-                  animate={typeInView ? "visible" : "hidden"}
-                  whileHover={{ y: "-12%", transition: { type: "spring", stiffness: 350, damping: 12 } }}
+              <AnimatePresence mode="sync">
+                <motion.div
+                  key={wordIndex}
+                  className="flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
+                  style={{
+                    fontSize: "clamp(5rem, 19.5vw, 18rem)",
+                    WebkitTextStroke: "0.02em currentColor",
+                  }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 1.8, ease: "easeInOut" }}
                 >
-                  {letter}
-                </motion.span>
-              ))}
+                  {WORDS[wordIndex].split("").map((letter, i) => (
+                    <motion.span
+                      key={i}
+                      className="pointer-events-auto inline-block"
+                      custom={i}
+                      variants={letterVariants}
+                      initial="hidden"
+                      animate={typeInView ? "visible" : "hidden"}
+                      whileHover={{ y: "-12%", transition: { type: "spring", stiffness: 350, damping: 12 } }}
+                    >
+                      {letter}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </motion.div>
           </div>
 
-          {/* Portrait card — subtle cursor tilt */}
+          {/* Portrait card — asymmetric corners, slight resting tilt, follows the cursor on desktop */}
           <motion.div
             className="relative z-10"
             initial={{ opacity: 0, scale: 0.9 }}
@@ -195,15 +239,21 @@ const HeroSection = () => {
             style={{ perspective: 900 }}
           >
             <motion.div
-              className="w-52 rounded-[2rem] bg-hero-card p-2 shadow-xl sm:w-64 md:w-80 lg:w-[22rem]"
-              style={{ rotateX: cardRotateX, rotateY: cardRotateY, transformStyle: "preserve-3d" }}
+              className="w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
+              style={{
+                rotate: 2,
+                rotateX: cardRotateX,
+                rotateY: cardRotateY,
+                transformStyle: "preserve-3d",
+                borderRadius: "2.75rem 2.75rem 0.9rem 2.75rem",
+              }}
               whileHover={{ scale: 1.02 }}
               transition={{ type: "spring", stiffness: 200, damping: 18 }}
             >
               <img
                 src={josephPortrait}
                 alt="Joseph Sanyaolu"
-                className="aspect-square w-full rounded-[1.6rem] object-cover object-[center_30%]"
+                className="aspect-square w-full object-cover object-[center_30%]"
               />
             </motion.div>
           </motion.div>
