@@ -263,13 +263,14 @@ const HeroSection = () => {
                   key={wordIndex}
                   className="flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
                   style={{
-                    fontSize: "clamp(5rem, 19.5vw, 18rem)",
+                    // Each word scales to fill the viewport edge-to-edge, like the SANYAOLU type did
+                    fontSize: `clamp(4.5rem, ${Math.min(19.5, Math.round(175 / WORDS[wordIndex].length))}vw, 18rem)`,
                     WebkitTextStroke: "0.02em currentColor",
                   }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.8, ease: "easeInOut" }}
+                  initial={{ opacity: 0, filter: "blur(10px)", scale: 0.985 }}
+                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                  exit={{ opacity: 0, filter: "blur(12px)", scale: 1.01 }}
+                  transition={{ duration: 2.4, ease: [0.4, 0, 0.2, 1] }}
                 >
                   {WORDS[wordIndex].split("").map((letter, i) => (
                     <motion.span
