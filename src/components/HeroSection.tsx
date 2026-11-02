@@ -299,7 +299,7 @@ const HeroSection = () => {
             style={{ perspective: 900 }}
           >
             <motion.div
-              className="w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
+              className="portrait-edge w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
               style={{
                 rotate: 2,
                 rotateX: cardRotateX,
