@@ -120,6 +120,43 @@ const HeroSection = () => {
     setWordHeld(held);
   };
 
+  // Typewriter for the rotating orange phrases (types → holds → deletes → next phrase)
+  const [typePhrase, setTypePhrase] = useState(TYPE_PHRASES[0]);
+  useEffect(() => {
+    let phraseIndex = 0;
+    let chars = TYPE_PHRASES[0].length;
+    let mode: "hold" | "deleting" | "typing" = "hold";
+    let timer: number;
+    const tick = () => {
+      const phrase = TYPE_PHRASES[phraseIndex];
+      if (mode === "hold") {
+        timer = window.setTimeout(() => { mode = "deleting"; tick(); }, 2200);
+      } else if (mode === "deleting") {
+        chars -= 1;
+        setTypePhrase(phrase.slice(0, Math.max(chars, 0)));
+        if (chars <= 0) {
+          phraseIndex = (phraseIndex + 1) % TYPE_PHRASES.length;
+          mode = "typing";
+          timer = window.setTimeout(tick, 350);
+        } else {
+          timer = window.setTimeout(tick, 22);
+        }
+      } else {
+        const next = TYPE_PHRASES[phraseIndex];
+        chars += 1;
+        setTypePhrase(next.slice(0, chars));
+        if (chars >= next.length) {
+          mode = "hold";
+          timer = window.setTimeout(tick, 2200);
+        } else {
+          timer = window.setTimeout(tick, 45);
+        }
+      }
+    };
+    timer = window.setTimeout(tick, 2200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Cursor parallax (desktop / fine pointers only)
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
