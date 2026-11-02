@@ -12,7 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import josephPortrait from "@/assets/joseph-portrait.png";
+import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { HeroDoodles } from "./Doodles";
 import pyramid from "@/assets/shape-pyramid.png";
 import purpleSphere from "@/assets/shape-sphere-purple.png";
