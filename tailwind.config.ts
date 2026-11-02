@@ -39,6 +39,14 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        warm: {
+          DEFAULT: "hsl(var(--accent-warm))",
+          soft: "hsl(var(--accent-warm-soft))",
+        },
+        highlight: {
+          DEFAULT: "hsl(var(--highlight))",
+          ink: "hsl(var(--highlight-ink))",
+        },
         hero: {
           card: "hsl(var(--hero-card))",
         },

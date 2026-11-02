@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Briefcase, Wrench, ArrowRight, Download, Quote } from "lucide-react";
-import josephPortrait from "@/assets/joseph-portrait.png";
+import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { SectionDoodle, ConnectDoodle } from "@/components/Doodles";
 
 const experience = [

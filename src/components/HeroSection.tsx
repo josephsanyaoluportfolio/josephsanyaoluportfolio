@@ -12,8 +12,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import josephPortrait from "@/assets/joseph-portrait.png";
+import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { HeroDoodles } from "./Doodles";
+
+const TYPE_STATIC = "A product designer with an engineering mindset, turning complex ideas into";
+const TYPE_PHRASES = ["Clear product direction.", "Working prototypes.", "Products that ship.", "Intuitive interfaces."];
 import pyramid from "@/assets/shape-pyramid.png";
 import purpleSphere from "@/assets/shape-sphere-purple.png";
 import blueCylinder from "@/assets/shape-cylinder-blue.png";
@@ -117,6 +120,43 @@ const HeroSection = () => {
     setWordHeld(held);
   };
 
+  // Typewriter for the rotating orange phrases (types → holds → deletes → next phrase)
+  const [typePhrase, setTypePhrase] = useState(TYPE_PHRASES[0]);
+  useEffect(() => {
+    let phraseIndex = 0;
+    let chars = TYPE_PHRASES[0].length;
+    let mode: "hold" | "deleting" | "typing" = "hold";
+    let timer: number;
+    const tick = () => {
+      const phrase = TYPE_PHRASES[phraseIndex];
+      if (mode === "hold") {
+        timer = window.setTimeout(() => { mode = "deleting"; tick(); }, 2200);
+      } else if (mode === "deleting") {
+        chars -= 1;
+        setTypePhrase(phrase.slice(0, Math.max(chars, 0)));
+        if (chars <= 0) {
+          phraseIndex = (phraseIndex + 1) % TYPE_PHRASES.length;
+          mode = "typing";
+          timer = window.setTimeout(tick, 350);
+        } else {
+          timer = window.setTimeout(tick, 22);
+        }
+      } else {
+        const next = TYPE_PHRASES[phraseIndex];
+        chars += 1;
+        setTypePhrase(next.slice(0, chars));
+        if (chars >= next.length) {
+          mode = "hold";
+          timer = window.setTimeout(tick, 2200);
+        } else {
+          timer = window.setTimeout(tick, 45);
+        }
+      }
+    };
+    timer = window.setTimeout(tick, 2200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Cursor parallax (desktop / fine pointers only)
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -183,6 +223,25 @@ const HeroSection = () => {
           Product Design
         </motion.p>
 
+        {/* Typewriter headline — deliberate, readable, orange rotating phrases */}
+        <motion.p
+          className="mt-5 max-w-xl text-sm sm:text-base md:text-lg text-foreground/80 font-sans leading-relaxed"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
+        >
+          {TYPE_STATIC}{" "}
+          <span className="text-warm font-medium whitespace-nowrap">
+            {typePhrase}
+            <motion.span
+              aria-hidden="true"
+              className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.12em] bg-warm"
+              animate={{ opacity: [1, 1, 0, 0] }}
+              transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
+            />
+          </span>
+        </motion.p>
+
         {/* Portrait + rotating descriptor type */}
         <div
           className="relative mt-6 flex w-full items-center justify-center md:mt-8"
@@ -204,13 +263,14 @@ const HeroSection = () => {
                   key={wordIndex}
                   className="flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
                   style={{
-                    fontSize: "clamp(5rem, 19.5vw, 18rem)",
+                    // Each word scales to fill the viewport edge-to-edge, like the SANYAOLU type did
+                    fontSize: `clamp(4.5rem, ${Math.min(19.5, Math.round(175 / WORDS[wordIndex].length))}vw, 18rem)`,
                     WebkitTextStroke: "0.02em currentColor",
                   }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.8, ease: "easeInOut" }}
+                  initial={{ opacity: 0, filter: "blur(10px)", scale: 0.985 }}
+                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                  exit={{ opacity: 0, filter: "blur(12px)", scale: 1.01 }}
+                  transition={{ duration: 2.4, ease: [0.4, 0, 0.2, 1] }}
                 >
                   {WORDS[wordIndex].split("").map((letter, i) => (
                     <motion.span
@@ -239,7 +299,7 @@ const HeroSection = () => {
             style={{ perspective: 900 }}
           >
             <motion.div
-              className="w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
+              className="portrait-edge w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
               style={{
                 rotate: 2,
                 rotateX: cardRotateX,
