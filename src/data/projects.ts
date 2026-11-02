@@ -250,11 +250,11 @@ export const additionalWork: AdditionalWork[] = [
     liveUrl: "https://www.motobills.com/"
   },
   {
-    slug: "parkt",
-    title: "ParkT App",
-    category: "PropTech & Transportation",
-    description: "A smart parking solution that helps drivers find, reserve, and pay for parking spots in urban areas.",
-    liveUrl: "https://parkt.app/"
+    slug: "closer-fitness",
+    title: "Closer.Fitness",
+    category: "Fitness & Wellness",
+    description: "A fitness website designed to help people explore fitness offerings and take the next step toward their fitness goals.",
+    liveUrl: "https://closer.fitness/"
   },
   {
     slug: "ywb-halal",

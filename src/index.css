@@ -25,6 +25,12 @@
     --accent: 220 80% 55%;
     --accent-foreground: 0 0% 100%;
 
+    /* Expressive editorial accents (new redesign system) */
+    --accent-warm: 22 95% 52%;
+    --accent-warm-soft: 28 100% 62%;
+    --highlight: 252 85% 92%;
+    --highlight-ink: 252 40% 28%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
