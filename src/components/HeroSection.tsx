@@ -14,6 +14,9 @@ import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { HeroDoodles } from "./Doodles";
+
+const TYPE_STATIC = "A product designer with an engineering mindset, turning complex ideas into";
+const TYPE_PHRASES = ["Clear product direction.", "Working prototypes.", "Products that ship.", "Intuitive interfaces."];
 import pyramid from "@/assets/shape-pyramid.png";
 import purpleSphere from "@/assets/shape-sphere-purple.png";
 import blueCylinder from "@/assets/shape-cylinder-blue.png";
@@ -181,6 +184,25 @@ const HeroSection = () => {
           transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
         >
           Product Design
+        </motion.p>
+
+        {/* Typewriter headline — deliberate, readable, orange rotating phrases */}
+        <motion.p
+          className="mt-5 max-w-xl text-sm sm:text-base md:text-lg text-foreground/80 font-sans leading-relaxed"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
+        >
+          {TYPE_STATIC}{" "}
+          <span className="text-warm font-medium whitespace-nowrap">
+            {typePhrase}
+            <motion.span
+              aria-hidden="true"
+              className="ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.12em] bg-warm"
+              animate={{ opacity: [1, 1, 0, 0] }}
+              transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
+            />
+          </span>
         </motion.p>
 
         {/* Portrait + rotating descriptor type */}
