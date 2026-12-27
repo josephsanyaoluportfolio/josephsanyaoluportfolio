@@ -69,25 +69,25 @@ const Navbar = () => {
       )}
       <nav
         className={cn(
-          "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-[calc(100%-4rem)] max-w-6xl transition-all duration-300",
+          "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-auto md:min-w-[24rem] md:max-w-2xl transition-all duration-300",
           visible ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"
         )}
       >
         <div className="bg-background/70 backdrop-blur-xl border border-border rounded-2xl shadow-lg">
-        <div className="px-6 py-3 flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-2.5 flex items-center justify-between">
           <Link to="/" onClick={handleLogoClick} className="flex items-center hover:opacity-80 transition-opacity">
-            <img src={logo} alt="Joseph Sanyaolu" className="h-12 w-auto" />
+            <img src={logo} alt="Joseph Sanyaolu" className="h-9 sm:h-10 w-auto" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "text-sm font-medium transition-colors relative pb-1 hover:text-[hsl(220,80%,55%)]",
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-foreground",
                   isActive(link.to)
-                    ? "text-foreground after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[hsl(220,80%,55%)] after:rounded-full"
+                    ? "bg-muted/80 text-foreground"
                     : "text-muted-foreground"
                 )}
               >
@@ -97,7 +97,7 @@ const Navbar = () => {
           </div>
 
           <button
-            className="md:hidden text-foreground hover:text-[hsl(220,80%,55%)] transition-colors"
+            className="md:hidden rounded-md p-2 text-foreground transition-colors hover:bg-muted/70"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
@@ -113,10 +113,10 @@ const Navbar = () => {
                 to={link.to}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "block text-sm font-medium transition-colors hover:text-[hsl(220,80%,55%)]",
+                  "block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-foreground",
                   isActive(link.to)
-                    ? "text-foreground border-l-2 border-[hsl(220,80%,55%)] pl-3"
-                    : "text-muted-foreground pl-3"
+                    ? "bg-muted/80 text-foreground"
+                    : "text-muted-foreground"
                 )}
               >
                 {link.label}

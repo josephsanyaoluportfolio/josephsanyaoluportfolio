@@ -61,10 +61,10 @@ const Contact = () => {
               Let's Create Something Together
             </h1>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl">
-              These are selected highlights from my work. Some projects aren't publicly available, but I'm happy to walk you through additional work and context on request.
+              These are <span className="text-highlight">selected highlights</span> from my work. Some projects aren't publicly available, but I'm happy to walk you through additional work and context on request.
             </p>
             <p className="text-lg text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-              If you're exploring a relevant opportunity or see a potential fit, kindly feel free to reach out. I'll get back to you shortly.
+              If you're exploring a relevant opportunity or see a potential fit, kindly feel free to <span className="thin-underline">reach out</span>. I'll get back to you shortly.
             </p>
           </motion.div>
         </section>
@@ -106,7 +106,7 @@ const Contact = () => {
               <span className="text-sm font-sans text-green-700">Currently available for new projects</span>
             </div>
             <p className="text-muted-foreground font-sans italic max-w-md mx-auto">
-              I typically respond within 24-48 hours. Looking forward to hearing from you!
+              I typically respond within <span className="font-semibold not-italic text-accent-warm">24 to 48 hours</span>. Looking forward to hearing from you!
             </p>
           </motion.div>
         </section>

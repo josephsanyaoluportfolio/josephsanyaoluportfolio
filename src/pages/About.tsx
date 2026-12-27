@@ -3,9 +3,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Briefcase, Wrench, ArrowRight, Download, Quote } from "lucide-react";
+import { Briefcase, ArrowRight, Download, Quote, Wrench } from "lucide-react";
 import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { SectionDoodle, ConnectDoodle } from "@/components/Doodles";
+import ToolIcon from "@/components/ToolIcon";
 
 const experience = [
   {
@@ -38,18 +39,31 @@ const designPhilosophy = [
   "Good design is good business",
 ];
 
-const tools = [
-  "Figma", "Framer", "Adobe XD", "Photoshop", "Illustrator",
-  "Miro", "FigJam", "Notion", "Jira", "Maze", "Hotjar", "Lottie",
-  "Claude", "VSCode", "ClickUp", "Microsoft Softwares", "Adobe Creative Cloud",
-  "Fusion", "Wix", "3D & Mockups", "Javascript", "Cursor", "ChatGPT",
-  "HTML", "Vercel", "Expo", "Supabase", "GitHub", "CSS", "WordPress",
+// Tools grouped by how they sit in the workflow, presented as an interactive field
+const toolGroups = [
+  {
+    label: "Design & Creative",
+    items: ["Figma", "Photoshop", "Illustrator", "Adobe XD", "Adobe Creative Cloud", "Microsoft Softwares", "3D & Mockups"],
+  },
+  {
+    label: "Prototyping & Build",
+    items: ["Framer", "Lottie", "Wix", "WordPress", "Fusion", "n8n", "OpenAI API", "Vapi", "ElevenLabs", "REST APIs", "Webhooks"],
+  },
+  {
+    label: "Research & Collaboration",
+    items: ["Miro", "FigJam", "Notion", "Maze", "Hotjar", "Microsoft Clarity", "GA4", "Google Sheets", "Jira", "ClickUp"],
+  },
+  {
+    label: "AI & Engineering",
+    items: ["Claude", "ChatGPT", "Cursor", "VSCode", "GitHub", "Supabase", "Vercel", "Expo", "Javascript", "HTML", "CSS", "Prompt Engineer"],
+  },
 ];
 
 const skills = [
   "Strategic Business Analyst", "Creative Thinking",
   "Product Strategy", "User Research", "Interaction Design",
   "Design Systems", "Prototyping", "Usability Testing",
+  "QA Testing", "A/B Testing", "AI Automation", "Intelligent Workflow",
   "Visual Design", "Information Architecture",
   "Logo & Graphic Designer", "Prompt Engineer",
 ];
@@ -60,6 +74,11 @@ const fadeUp = {
   viewport: { once: true },
   transition: { duration: 0.45, ease: "easeOut" as const },
 };
+
+/** Small superscript reference marker, editorial style */
+const Sup = ({ n }: { n: number }) => (
+  <sup className="ml-0.5 font-serif text-[0.6em] font-semibold text-warm">{n}</sup>
+);
 
 const About = () => {
   return (
@@ -79,12 +98,23 @@ const About = () => {
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
-            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              Joseph, is a Civil Engineer by study, UX Focused Product Designer, and AI Prompt Engineer, building simple yet thoughtful digital products grounded in real user needs.
+            <p className="text-lg md:text-xl text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
+              Joseph, is a <span className="text-highlight">Civil Engineer</span> by study, <span className="text-highlight">UX Focused Product Designer</span>, and <span className="thin-underline">AI Prompt Engineer</span>, building simple yet thoughtful digital products grounded in real user needs.<Sup n={1} />
             </p>
-            <p className="text-lg text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences 🎯✨
+            <p className="text-lg md:text-xl text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
+              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences 🎯✨<Sup n={2} />
             </p>
+            {/* Footnotes, editorial style */}
+            <div className="mt-8 w-full max-w-2xl space-y-1.5 text-left">
+              <p className="flex items-center gap-2 text-xs text-muted-foreground font-sans">
+                <span className="font-serif text-warm font-semibold">1</span>
+                Measured product outcomes across fintech, growth and EdTech work
+              </p>
+              <p className="flex items-center gap-2 text-xs text-muted-foreground font-sans">
+                <span className="font-serif text-warm font-semibold">2</span>
+                32% annual revenue lift, 62% referral conversion increase, 1.6k+ global user reach
+              </p>
+            </div>
           </motion.div>
         </section>
 
@@ -93,10 +123,10 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
-              <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
-                With a strong foundation in Graphics and Logo design, I transitioned into product design to create thoughtful, user centered digital experiences. I focus on understanding user behavior, simplifying complexity, and delivering solutions that align user needs with business goals.
+              <p className="text-muted-foreground font-sans text-base leading-loose max-w-2xl mt-4">
+                With a strong foundation in <span className="text-highlight">Graphics and Logo design</span>, I transitioned into product design to create thoughtful, user centered digital experiences. I focus on understanding user behavior, simplifying complexity, and delivering solutions that <span className="thin-underline">align user needs with business goals</span>.
               </p>
-              <p className="text-muted-foreground font-sans leading-relaxed max-w-2xl mt-4">
+              <p className="text-muted-foreground font-sans text-base leading-loose max-w-2xl mt-4">
                 Since then, I've worked across fintech, edtech, SaaS, and e-commerce products, spanning multiple business models, where I've helped teams translate ideas into scalable, user centered experiences with measurable impact. My work focuses on improving product outcomes through thoughtful design decisions, strong collaboration, and a focus on measurable outcomes.
               </p>
             </motion.div>
@@ -168,8 +198,8 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <div className="flex items-center gap-3 mb-8">
-                <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
-                  <Quote size={18} className="text-accent" />
+                <div className="w-10 h-10 rounded-full bg-warm/10 flex items-center justify-center">
+                  <Quote size={18} className="text-warm" />
                 </div>
                 <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">
                   Design Philosophy
@@ -184,28 +214,53 @@ const About = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: i * 0.08 }}
-                  className="p-6 rounded-2xl border border-border bg-background"
+                  className="p-6 rounded-2xl border border-border bg-background transition-colors hover:border-accent/40"
                 >
-                  <p className="font-serif text-base font-medium text-foreground">{item}</p>
+                  <p className="font-serif text-lg font-medium text-foreground">
+                    <span className="mr-2 font-serif text-sm text-warm/70">{String(i + 1).padStart(2, "0")}</span>
+                    {item}
+                  </p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Tools */}
+        {/* Tools — grouped, interactive field instead of a flat badge grid */}
         <section className="max-w-4xl mx-auto px-6 py-12">
           <motion.div {...fadeUp}>
             <SectionLabel>Tools</SectionLabel>
-            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-6">
+            <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground mt-3 mb-8">
               <Wrench size={20} className="inline mr-2 text-muted-foreground" />
               Tools I Use
             </h2>
-            <div className="flex flex-wrap gap-2">
-              {tools.map(tool => (
-                 <Badge key={tool} variant="outline" className="font-sans text-xs px-3 py-1.5 rounded-full">
-                  {tool}
-                </Badge>
+            <div className="space-y-6">
+              {toolGroups.map((group, gi) => (
+                <motion.div
+                  key={group.label}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: gi * 0.06 }}
+                  className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 border-b border-border/70 pb-5 last:border-b-0"
+                >
+                  <span className="sm:w-44 flex-shrink-0 pt-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground font-sans">
+                    {group.label}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((tool) => (
+                      <motion.span
+                        key={tool}
+                        whileHover={{ y: -3, scale: 1.04 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                        className="inline-flex cursor-default items-center rounded-full border border-border bg-background px-3 py-1.5 font-sans text-xs text-foreground/85 transition-colors hover:border-accent/50 hover:text-foreground hover:shadow-sm"
+                      >
+                        <ToolIcon name={tool} />
+                        {tool}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -227,7 +282,7 @@ const About = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href="https://drive.google.com/file/d/1u1tYB5bIEmaPaUkxmmzUDokEKfzzdZs1/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <a href="https://drive.google.com/file/d/1MhZtRX4DBzkftmCYSNp_iHGfB3G9urQx/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                     <Download size={16} />
                     Download Resume
                   </a>

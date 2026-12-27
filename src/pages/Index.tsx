@@ -1,4 +1,5 @@
 import HeroSection from "@/components/HeroSection";
+import ProofPoints from "@/components/ProofPoints";
 import FeaturedWorkSection from "@/components/FeaturedWorkSection";
 import MoreWorkSection from "@/components/MoreWorkSection";
 import AboutPreviewSection from "@/components/AboutPreviewSection";
@@ -23,6 +24,7 @@ const Index = () => {
       />
       <div className="relative z-10">
         <HeroSection />
+        <ProofPoints />
         <FeaturedWorkSection />
         <MoreWorkSection />
         <AboutPreviewSection />

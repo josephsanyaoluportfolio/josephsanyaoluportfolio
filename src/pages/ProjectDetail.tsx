@@ -8,8 +8,14 @@ import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
 import AutoPlayVideo from "@/components/AutoPlayVideo";
+import CaseStudyNav from "@/components/CaseStudyNav";
 import AmbientBackground, { Glow } from "@/components/AmbientBackground";
 import { prototypeBySlug } from "@/data/prototypeVideos";
+
+const paragraphsForView = (content: string, limit: number) =>
+  content.split("\n\n").filter((paragraph) => paragraph.trim()).slice(0, limit);
+
+const itemsForView = (items: string[], limit: number) => items.slice(0, limit);
 
 // C. Per-project atmospheric treatment. Background only, no layout changes.
 const caseAtmosphere: Record<string, { gradient: string; accent: string }> = {
@@ -116,6 +122,7 @@ const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug || "");
   const allProjects = getAllProjects();
+  const [detailMode, setDetailMode] = useState<"detailed" | "tldr">("detailed");
   const [lightboxOpen, setLightboxOpen] = useState<string | null>(null);
   const [heroLightbox, setHeroLightbox] = useState(false);
   const [protoOpen, setProtoOpen] = useState(false);
@@ -141,11 +148,25 @@ const ProjectDetail = () => {
   const isUiScreens = lightboxOpen === "Some UI Screens";
   const prototype = prototypeBySlug[project.slug];
   const atmosphere = caseAtmosphere[project.slug];
+  const navSections = [
+    { id: "case-overview", label: "Overview" },
+    { id: "case-problem", label: "Problem & Goal" },
+    ...(project.successMetrics ? [{ id: "case-metrics", label: "Success Metrics" }] : []),
+    { id: "case-role", label: "My Role" },
+    { id: "case-insights", label: "Key Insights" },
+    ...(prototype ? [{ id: "case-prototype", label: "Prototype" }] : []),
+    { id: "case-exploration", label: "Design Exploration" },
+    { id: "case-decisions", label: "Key Decisions" },
+    { id: "case-solution", label: "Final Solution" },
+    { id: "case-outcome", label: "Outcome & Impact" },
+    { id: "case-improve", label: "What I'd Improve Next" },
+  ];
 
 
   return (
     <main className="relative overflow-hidden" style={atmosphere ? { background: atmosphere.gradient } : undefined}>
       {atmosphere && <AmbientBackground glows={buildCaseGlows(atmosphere.accent)} />}
+      <CaseStudyNav sections={navSections} />
       <div className="relative z-10">
       {/* Header section */}
       <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-20">
@@ -179,6 +200,34 @@ const ProjectDetail = () => {
               <span key={tag} className="text-sm text-muted-foreground font-sans">{tag}</span>
             ))}
           </div>
+
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground font-sans">
+              Case study view
+            </span>
+            <div role="group" aria-label="Case study detail level" className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1">
+              <Button
+                type="button"
+                size="sm"
+                variant={detailMode === "detailed" ? "default" : "ghost"}
+                aria-pressed={detailMode === "detailed"}
+                onClick={() => setDetailMode("detailed")}
+                className="h-8 px-4"
+              >
+                Detailed
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={detailMode === "tldr" ? "default" : "ghost"}
+                aria-pressed={detailMode === "tldr"}
+                onClick={() => setDetailMode("tldr")}
+                className="h-8 px-4"
+              >
+                TL;DR
+              </Button>
+            </div>
+          </div>
         </motion.div>
       </div>
 
@@ -206,22 +255,22 @@ const ProjectDetail = () => {
       {/* Content Sections */}
       <div className="max-w-4xl mx-auto px-6">
         <div className="space-y-0">
-          <CaseSection icon={sectionIcons.overview} title="Overview" index={0}>
-            {project.overview.split("\n\n").map((p, i) => (
+          <CaseSection id="case-overview" icon={sectionIcons.overview} title="Overview" index={navSections.findIndex((section) => section.id === "case-overview")}>
+            {paragraphsForView(project.overview, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
             ))}
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.problem} title="Problem & Goal" index={1}>
-            {project.problemGoal.split("\n\n").map((p, i) => (
+          <CaseSection id="case-problem" icon={sectionIcons.problem} title="Problem & Goal" index={navSections.findIndex((section) => section.id === "case-problem")}>
+            {paragraphsForView(project.problemGoal, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
             ))}
           </CaseSection>
 
           {project.successMetrics && (
-            <CaseSection icon={<Target size={20} className="text-accent" />} title="Success Metrics" index={1}>
+            <CaseSection id="case-metrics" icon={<Target size={20} className="text-accent" />} title="Success Metrics" index={navSections.findIndex((section) => section.id === "case-metrics")}>
               <ul className="space-y-4">
-                {project.successMetrics.map((item, i) => (
+                {itemsForView(project.successMetrics, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 3).map((item, i) => (
                   <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
                     <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
                       <span className="w-2 h-2 rounded-full bg-accent" />
@@ -233,15 +282,15 @@ const ProjectDetail = () => {
             </CaseSection>
           )}
 
-          <CaseSection icon={sectionIcons.role} title="My Role" index={2}>
-            {project.roleDetail.split("\n\n").map((p, i) => (
+          <CaseSection id="case-role" icon={sectionIcons.role} title="My Role" index={navSections.findIndex((section) => section.id === "case-role")}>
+            {paragraphsForView(project.roleDetail, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
             ))}
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.research} title="Key Insights" index={3}>
+          <CaseSection id="case-insights" icon={sectionIcons.research} title="Key Insights" index={navSections.findIndex((section) => section.id === "case-insights")}>
             <ul className="space-y-4">
-              {project.researchInsights.map((insight, i) => (
+              {(detailMode === "detailed" ? project.researchInsights : itemsForView(project.researchInsights, 3)).map((insight, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
                   <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
                     <span className="w-2 h-2 rounded-full bg-accent" />
@@ -253,7 +302,7 @@ const ProjectDetail = () => {
           </CaseSection>
 
           {prototype && (
-            <CaseSection icon={<PlayCircle size={20} className="text-accent" />} title="Prototype" index={4}>
+            <CaseSection id="case-prototype" icon={<PlayCircle size={20} className="text-accent" />} title="Prototype" index={navSections.findIndex((section) => section.id === "case-prototype")}>
               <p className="text-muted-foreground font-sans leading-relaxed text-base mb-5">
                 A short walkthrough of the working prototype. Tap to open the full mobile experience.
               </p>
@@ -284,9 +333,9 @@ const ProjectDetail = () => {
             </CaseSection>
           )}
 
-          <CaseSection icon={sectionIcons.exploration} title="Design Exploration" index={4}>
+          <CaseSection id="case-exploration" icon={sectionIcons.exploration} title="Design Exploration" index={navSections.findIndex((section) => section.id === "case-exploration")}>
 
-            {project.designExploration.split("\n\n").map((p, i) => (
+            {paragraphsForView(project.designExploration, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4">{p}</p>
             ))}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
@@ -330,9 +379,9 @@ const ProjectDetail = () => {
             </ImageLightbox>
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.decisions} title="Key Decisions" index={5}>
+          <CaseSection id="case-decisions" icon={sectionIcons.decisions} title="Key Decisions" index={navSections.findIndex((section) => section.id === "case-decisions")}>
             <ul className="space-y-4">
-              {project.keyDecisions.map((decision, i) => (
+              {(detailMode === "detailed" ? project.keyDecisions : itemsForView(project.keyDecisions, 3)).map((decision, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
                   <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
                     <span className="w-2 h-2 rounded-full bg-accent" />
@@ -343,13 +392,13 @@ const ProjectDetail = () => {
             </ul>
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.solution} title="Final Solution" index={6}>
-            {project.finalSolution.split("\n\n").map((p, i) => (
+          <CaseSection id="case-solution" icon={sectionIcons.solution} title="Final Solution" index={navSections.findIndex((section) => section.id === "case-solution")}>
+            {paragraphsForView(project.finalSolution, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
               <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
             ))}
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.outcome} title="Outcome & Impact" index={7}>
+          <CaseSection id="case-outcome" icon={sectionIcons.outcome} title="Outcome & Impact" index={navSections.findIndex((section) => section.id === "case-outcome")}>
             <div className="bg-muted/60 rounded-lg p-6 border border-border">
               {project.outcomeHighlight ? (
                 <p className="text-foreground font-sans leading-relaxed text-base mb-4">
@@ -358,7 +407,7 @@ const ProjectDetail = () => {
                   {project.outcomeHighlight.after}
                 </p>
               ) : (
-                project.outcomeReflection.split("\n\n").map((p, i) => (
+                paragraphsForView(project.outcomeReflection, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
                   <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
                 ))
               )}
@@ -377,9 +426,9 @@ const ProjectDetail = () => {
             </div>
           </CaseSection>
 
-          <CaseSection icon={sectionIcons.improve} title="What I'd Improve Next" index={8} last>
+          <CaseSection id="case-improve" icon={sectionIcons.improve} title="What I'd Improve Next" index={navSections.findIndex((section) => section.id === "case-improve")} last>
             <ul className="space-y-4">
-              {project.improveNext.map((item, i) => (
+              {(detailMode === "detailed" ? project.improveNext : itemsForView(project.improveNext, 3)).map((item, i) => (
                 <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
                   <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
                     <span className="w-2 h-2 rounded-full bg-accent" />
@@ -414,15 +463,17 @@ const ProjectDetail = () => {
   );
 };
 
-const CaseSection = ({ icon, title, children, last, index }: { icon: React.ReactNode; title: string; children: React.ReactNode; last?: boolean; index: number }) => (
+const CaseSection = ({ id, icon, title, children, last, index }: { id: string; icon: React.ReactNode; title: string; children: React.ReactNode; last?: boolean; index: number }) => (
   <motion.section
-    className={last ? "" : "pb-0"}
+    id={id}
+    className={last ? "scroll-mt-24" : "scroll-mt-24 pb-0"}
     initial={{ opacity: 0, y: 15 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: 0.05 }}
   >
     <div className="flex items-center gap-3 mb-5">
+      <span className="w-6 flex-shrink-0 font-mono text-xs font-semibold text-warm">{String(index + 1).padStart(2, "0")}</span>
       <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
         {icon}
       </div>

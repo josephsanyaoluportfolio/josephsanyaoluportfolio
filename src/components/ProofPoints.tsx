@@ -79,8 +79,8 @@ const ProofPoints = () => {
         </p>
         <p className="mt-5 max-w-3xl font-serif text-2xl font-semibold leading-snug text-foreground md:text-4xl">
           I design products that{" "}
-          <span className="wavy-underline font-bold">ship</span>,{" "}
-          <span className="wavy-underline font-bold">scale</span>, and{" "}
+          <span className="thin-underline font-bold">ship</span>,{" "}
+          <span className="thin-underline font-bold">scale</span>, and{" "}
           <span className="text-highlight">earn user trust</span> — measured by
           the outcomes they create.
         </p>

@@ -245,8 +245,6 @@ const HeroSection = () => {
         {/* Portrait + rotating descriptor type */}
         <div
           className="relative mt-6 flex w-full items-center justify-center md:mt-8"
-          onMouseEnter={() => setWordHold(true)}
-          onMouseLeave={() => setWordHold(false)}
         >
           <div
             ref={typeRef}
@@ -264,13 +262,13 @@ const HeroSection = () => {
                   className="flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
                   style={{
                     // Each word scales to fill the viewport edge-to-edge, like the SANYAOLU type did
-                    fontSize: `clamp(4.5rem, ${Math.min(19.5, Math.round(175 / WORDS[wordIndex].length))}vw, 18rem)`,
+                    fontSize: `clamp(2rem, ${Math.min(19.5, 132 / WORDS[wordIndex].length)}vw, 18rem)`,
                     WebkitTextStroke: "0.02em currentColor",
                   }}
-                  initial={{ opacity: 0, filter: "blur(10px)", scale: 0.985 }}
+                  initial={{ opacity: 0, filter: "blur(6px)", scale: 0.992 }}
                   animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                  exit={{ opacity: 0, filter: "blur(12px)", scale: 1.01 }}
-                  transition={{ duration: 2.4, ease: [0.4, 0, 0.2, 1] }}
+                  exit={{ opacity: 0, filter: "blur(8px)", scale: 1.006 }}
+                  transition={{ duration: 3, ease: [0.4, 0, 0.2, 1] }}
                 >
                   {WORDS[wordIndex].split("").map((letter, i) => (
                     <motion.span
@@ -299,7 +297,9 @@ const HeroSection = () => {
             style={{ perspective: 900 }}
           >
             <motion.div
-              className="portrait-edge w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
+              className="portrait-edge relative w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
+              onMouseEnter={() => setWordHold(true)}
+              onMouseLeave={() => setWordHold(false)}
               style={{
                 rotate: 2,
                 rotateX: cardRotateX,
@@ -315,19 +315,26 @@ const HeroSection = () => {
                 alt="Joseph Sanyaolu"
                 className="aspect-square w-full object-cover object-[center_30%]"
               />
+              <motion.div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
+                style={{ borderRadius: "2.75rem 2.75rem 0.9rem 2.75rem" }}
+                animate={{ opacity: wordHeld ? 0.9 : 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
+              >
+                <span
+                  className="whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-transparent"
+                  style={{
+                    fontSize: `clamp(2rem, ${Math.min(19.5, 132 / WORDS[wordIndex].length)}vw, 18rem)`,
+                    WebkitTextStroke: "1px hsl(var(--background) / 0.82)",
+                  }}
+                >
+                  {WORDS[wordIndex]}
+                </span>
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
-
-        <motion.p
-          className="mt-8 max-w-2xl text-sm md:text-base font-sans font-normal leading-relaxed text-foreground/75 md:mt-10"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-        >
-          40+ shipped product experiences across fintech, SaaS, and eCommerce
-        </motion.p>
 
         <motion.div
           className="mt-6 flex flex-col items-center gap-4 sm:flex-row md:mt-8"
@@ -340,7 +347,7 @@ const HeroSection = () => {
           </Button>
           <Button variant="outline" size="lg" className="gap-2 rounded-full" asChild>
             <a
-              href="https://drive.google.com/file/d/1u1tYB5bIEmaPaUkxmmzUDokEKfzzdZs1/view?usp=drivesdk"
+              href="https://drive.google.com/file/d/1MhZtRX4DBzkftmCYSNp_iHGfB3G9urQx/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
             >
