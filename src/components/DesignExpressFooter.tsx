@@ -3,7 +3,7 @@ import { Moon, Sun } from "lucide-react";
 import { LagosScene } from "@/lib/lagosScene";
 
 // One full day: long daylight, a soft dusk, then night
-const DAY = 70, DUSK = 8, NIGHT = 40, DAWN = 8;
+const DAY = 150, DUSK = 10, NIGHT = 70, DAWN = 10;
 const CYCLE = DAY + DUSK + NIGHT + DAWN;
 const nightAt = (t: number) => {
   const p = t % CYCLE;
