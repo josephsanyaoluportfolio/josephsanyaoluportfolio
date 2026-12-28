@@ -52,7 +52,7 @@ export const projects: Project[] = [
       "Used swipe-based interaction to speed up discovery",
       "Integrated chat and calls to validate compatibility early"
     ],
-    outcomeReflection: "Formulated targeted UX optimization roadmaps and interactive user flows, driving 647+ organic new user acquisitions within a concentrated 16-month launch lifecycle.\n\nReduced uncertainty in roommate selection.\n\nImproved confidence before financial commitment.\n\nSimplified compatibility evaluation.",
+    outcomeReflection: "Formulated targeted UX optimization roadmaps and interactive user flows. Vibed EU gained 347+ new users within four months and saw a 62% increase in referrals.\n\nReduced uncertainty in roommate selection.\n\nImproved confidence before financial commitment.\n\nSimplified compatibility evaluation.",
     improveNext: [
       "Introduce compatibility scoring",
       "Add identity verification",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
       "Used progressive disclosure",
       "Structured dashboard around user goals"
     ],
-    outcomeReflection: "Boosted corporate digital revenue by 32% by driving the comprehensive UX/UI overhaul of the Product, central internal web systems, corporate assets, and core mobile applications.\n\nImproved financial clarity.\n\nReduced friction in budget tracking.\n\nEncouraged consistent usage.",
+    outcomeReflection: "Improved financial clarity.\n\nReduced friction in budget tracking.\n\nEncouraged consistent usage.",
     improveNext: [
       "Add personalized insights",
       "Improve habit tracking",
@@ -131,14 +131,8 @@ export const projects: Project[] = [
       "Used testimonials and social proof to increase trust.",
       "Designed a responsive experience across devices."
     ],
-    outcomeReflection: "Architected a high incentive referral experience that aligned user motivation with business growth objectives, resulting in a 62% increase in referral conversions and stronger organic user acquisition.",
-    outcomeHighlight: {
-      before: "Architected a high incentive referral experience that aligned user motivation with business growth objectives, resulting in a ",
-      accent: "62% increase in referral conversions",
-      after: " and stronger organic user acquisition."
-    },
+    outcomeReflection: "Architected a high incentive referral experience that aligned user motivation with business growth objectives and support stronger organic user acquisition.",
     outcomeMetrics: [
-      "Increased referral conversions by 62%.",
       "Reduced friction throughout the referral journey.",
       "Improved reward visibility and user understanding.",
       "Increased engagement through transparent progress tracking.",

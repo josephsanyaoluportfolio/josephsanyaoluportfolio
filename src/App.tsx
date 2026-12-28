@@ -11,6 +11,8 @@ import Work from "./pages/Work";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import GraphicDesign from "./pages/GraphicDesign";
+import ScrollProgress from "@/components/ScrollProgress";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +24,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <ScrollProgress />
         <div className="min-h-screen flex flex-col overflow-x-clip">
           <Navbar />
           <div className="flex-1 pt-20">
@@ -31,6 +34,7 @@ const App = () => (
               <Route path="/work/:slug" element={<ProjectDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/graphic-design" element={<GraphicDesign />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </div>

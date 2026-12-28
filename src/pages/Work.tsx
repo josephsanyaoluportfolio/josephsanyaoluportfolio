@@ -13,6 +13,7 @@ import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
 import { SectionDoodle } from "@/components/Doodles";
 import MoreUIProjects from "@/components/MoreUIProjects";
+import { workMetrics } from "@/data/metrics";
 import MonkeyPostCard from "@/components/MonkeyPostCard";
 import AmbientBackground from "@/components/AmbientBackground";
 
@@ -260,7 +261,16 @@ const Work = () => {
                 <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{work.category}</Badge>
                 <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">{work.title}</h3>
                 <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-3">{work.description}</p>
-                <p className="text-xs text-muted-foreground font-sans mb-4">Available for download on iOS & Android</p>
+                {workMetrics[work.slug] && (
+                  <dl className="mb-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
+                    {workMetrics[work.slug].map((m) => (
+                      <div key={m.label}>
+                        <dt className="font-serif text-xl font-semibold text-foreground">{m.value}</dt>
+                        <dd className="font-sans text-xs leading-snug text-muted-foreground">{m.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
                 {work.liveUrl && (
                   <a href={work.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-accent hover:gap-2 transition-all font-sans">
                     View Live <ExternalLink size={14} />

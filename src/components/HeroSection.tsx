@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  AnimatePresence,
   motion,
-  useInView,
   useMotionValue,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Download } from "lucide-react";
+import ResumeButton from "./ResumeButton";
 import { cn } from "@/lib/utils";
 import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { HeroDoodles } from "./Doodles";
@@ -23,9 +21,6 @@ import blueCylinder from "@/assets/shape-cylinder-blue.png";
 import mintStar from "@/assets/shape-star-mint.png";
 import greenSphere from "@/assets/shape-sphere-green.png";
 import yellowCube from "@/assets/shape-cube-yellow.png";
-
-const WORDS = ["EMPHATIC", "INTUITIVE", "VIBRANT", "COLLABORATIVE", "RESILIENT", "VISIONARY"];
-const WORD_CYCLE_MS = 13000;
 
 interface ShapeConfig {
   src: string;
@@ -87,39 +82,8 @@ const FloatShape = ({ src, className, depth, floatDuration, floatDistance, baseR
   );
 };
 
-const letterVariants = {
-  hidden: { opacity: 0, y: "70%" },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: "0%",
-    transition: { delay: i * 0.055, duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
-
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const typeRef = useRef<HTMLDivElement>(null);
-  const typeInView = useInView(typeRef, { amount: 0.2, once: false });
-
-  // Rotating descriptor behind the portrait — one word every ~13s
-  const [wordIndex, setWordIndex] = useState(0);
-  const [wordHeld, setWordHeld] = useState(false);
-
-  useEffect(() => {
-    if (wordHeld) return;
-    const id = window.setInterval(
-      () => setWordIndex((i) => (i + 1) % WORDS.length),
-      WORD_CYCLE_MS
-    );
-    return () => window.clearInterval(id);
-  }, [wordHeld]);
-
-  // Desktop-only hold: hovering shows the current word in full; leaving resumes the cycle
-  const setWordHold = (held: boolean) => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    setWordHeld(held);
-  };
-
   // Typewriter for the rotating orange phrases (types → holds → deletes → next phrase)
   const [typePhrase, setTypePhrase] = useState(TYPE_PHRASES[0]);
   useEffect(() => {
@@ -220,7 +184,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
         >
-          Product Design
+          Senior Product / UX Designer · 7+ years · Engineering mindset
         </motion.p>
 
         {/* Typewriter headline — deliberate, readable, orange rotating phrases */}
@@ -246,48 +210,6 @@ const HeroSection = () => {
         <div
           className="relative mt-6 flex w-full items-center justify-center md:mt-8"
         >
-          <div
-            ref={typeRef}
-            aria-hidden="true"
-            className="absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2"
-          >
-            <motion.div
-              className="pointer-events-none"
-              animate={typeInView ? { y: [0, -7, 0] } : { y: 0 }}
-              transition={typeInView ? { duration: 7, repeat: Infinity, ease: "easeInOut" } : { duration: 0.3 }}
-            >
-              <AnimatePresence mode="sync">
-                <motion.div
-                  key={wordIndex}
-                  className="flex whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-foreground select-none"
-                  style={{
-                    // Each word scales to fill the viewport edge-to-edge, like the SANYAOLU type did
-                    fontSize: `clamp(2rem, ${Math.min(19.5, 132 / WORDS[wordIndex].length)}vw, 18rem)`,
-                    WebkitTextStroke: "0.02em currentColor",
-                  }}
-                  initial={{ opacity: 0, filter: "blur(6px)", scale: 0.992 }}
-                  animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-                  exit={{ opacity: 0, filter: "blur(8px)", scale: 1.006 }}
-                  transition={{ duration: 3, ease: [0.4, 0, 0.2, 1] }}
-                >
-                  {WORDS[wordIndex].split("").map((letter, i) => (
-                    <motion.span
-                      key={i}
-                      className="pointer-events-auto inline-block"
-                      custom={i}
-                      variants={letterVariants}
-                      initial="hidden"
-                      animate={typeInView ? "visible" : "hidden"}
-                      whileHover={{ y: "-12%", transition: { type: "spring", stiffness: 350, damping: 12 } }}
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
-          </div>
-
           {/* Portrait card — asymmetric corners, slight resting tilt, follows the cursor on desktop */}
           <motion.div
             className="relative z-10"
@@ -298,8 +220,6 @@ const HeroSection = () => {
           >
             <motion.div
               className="portrait-edge relative w-52 overflow-hidden sm:w-64 md:w-80 lg:w-[22rem]"
-              onMouseEnter={() => setWordHold(true)}
-              onMouseLeave={() => setWordHold(false)}
               style={{
                 rotate: 2,
                 rotateX: cardRotateX,
@@ -315,23 +235,6 @@ const HeroSection = () => {
                 alt="Joseph Sanyaolu"
                 className="aspect-square w-full object-cover object-[center_30%]"
               />
-              <motion.div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden"
-                style={{ borderRadius: "2.75rem 2.75rem 0.9rem 2.75rem" }}
-                animate={{ opacity: wordHeld ? 0.9 : 0 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-              >
-                <span
-                  className="whitespace-nowrap font-sans font-black uppercase leading-none tracking-tighter text-transparent"
-                  style={{
-                    fontSize: `clamp(2rem, ${Math.min(19.5, 132 / WORDS[wordIndex].length)}vw, 18rem)`,
-                    WebkitTextStroke: "1px hsl(var(--background) / 0.82)",
-                  }}
-                >
-                  {WORDS[wordIndex]}
-                </span>
-              </motion.div>
             </motion.div>
           </motion.div>
         </div>
@@ -345,16 +248,7 @@ const HeroSection = () => {
           <Button asChild size="lg" className="gap-2 rounded-full px-8">
             <Link to="/contact">Let&rsquo;s Work Together!</Link>
           </Button>
-          <Button variant="outline" size="lg" className="gap-2 rounded-full" asChild>
-            <a
-              href="https://drive.google.com/file/d/1MhZtRX4DBzkftmCYSNp_iHGfB3G9urQx/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Download size={16} />
-              Download Resume
-            </a>
-          </Button>
+          <ResumeButton className="gap-2 rounded-full" />
         </motion.div>
       </div>
     </section>

@@ -65,7 +65,7 @@ export const Tiles = ({ items }: { items: string[] }) => (
 );
 
 /** Ruled rows that nudge on hover, for ordered choices. */
-export const Rows = ({ items, marker }: { items: string[]; marker?: "number" | "ring" }) => (
+export const Rows = ({ items, marker, notes }: { items: string[]; marker?: "number" | "ring"; notes?: string[] }) => (
   <ul className="border-t border-border">
     {items.map((item, i) => (
       <li key={item} className="group/row flex items-start gap-4 border-b border-border py-4 transition-all duration-300 hover:pl-2">
@@ -76,7 +76,10 @@ export const Rows = ({ items, marker }: { items: string[]; marker?: "number" | "
             {String(i + 1).padStart(2, "0")}
           </span>
         )}
-        <span className="font-sans text-[15px] leading-relaxed text-foreground">{item}</span>
+        <span className="font-sans text-[15px] leading-relaxed text-foreground">
+          {item}
+          {notes?.[i] && <span className="mt-1 block text-sm text-muted-foreground">{notes[i]}</span>}
+        </span>
       </li>
     ))}
   </ul>

@@ -3,9 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Briefcase, ArrowRight, Download, Quote, Wrench } from "lucide-react";
+import { Briefcase, ArrowRight, Quote, Wrench } from "lucide-react";
 import josephPortrait from "@/assets/joseph-portrait.jpg";
 import { SectionDoodle, ConnectDoodle } from "@/components/Doodles";
+import ResumeButton from "@/components/ResumeButton";
+import WorkingWithMe from "@/components/WorkingWithMe";
+import VoicesOfTrust from "@/components/VoicesOfTrust";
+import { aboutMetrics } from "@/data/metrics";
 import ToolIcon from "@/components/ToolIcon";
 
 const experience = [
@@ -68,17 +72,21 @@ const skills = [
   "Logo & Graphic Designer", "Prompt Engineer",
 ];
 
+const journey = [
+  "My journey into the digital world started with Graphic Design, where I developed an interest in creativity, visual communication and turning ideas into meaningful experiences. Over time, that interest grew beyond visuals and led me into Product Design in 2020, where I discovered a deeper passion for understanding people, solving problems and building digital products that make everyday experiences better.",
+  "I started my Product Design journey through self-learning, internships and hands-on projects, continuously developing my skills while gaining practical experience. As I worked with different teams, agencies, startups, entrepreneurs and businesses, I began to understand that great products go beyond good interfaces. They require research, product thinking, structured workflows, testing and a clear understanding of both user and business needs.",
+  "Along the way, I expanded into QA Testing, learning to validate product experiences, identify issues and contribute to building and shipping reliable products. My curiosity about emerging technology then introduced me to AI Prompt Engineering and Vibe Coding, where I began exploring how AI could accelerate product development, prototyping and problem-solving. This eventually grew into AI Automation, allowing me to explore intelligent workflows, process optimisation and ways to help businesses reduce repetitive tasks and work more efficiently.",
+  "Today, I bring these skills together to design digital experiences, build and improve products, test solutions and create smarter workflows. My work has contributed to products across different industries, reaching thousands of users and sellers, improving engagement and referral conversion, and supporting business growth, including a 32% increase in annual revenue, 62% improvement in referral conversion and 38% growth in user engagement across projects.",
+  "I've continued investing in my growth through practical experience and professional certifications from organisations including IBM, Microsoft, Google, Cisco and HP LIFE.",
+  "I believe in staying curious, learning continuously and looking beyond the obvious. For me, it's not just about designing something that looks good; it's about understanding the problem, exploring better possibilities and delivering solutions that create real value.",
+];
+
 const fadeUp = {
   initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.45, ease: "easeOut" as const },
 };
-
-/** Small superscript reference marker, editorial style */
-const Sup = ({ n }: { n: number }) => (
-  <sup className="ml-0.5 font-serif text-[0.6em] font-semibold text-warm">{n}</sup>
-);
 
 const About = () => {
   return (
@@ -98,22 +106,32 @@ const About = () => {
               </div>
             </motion.div>
             <SectionLabel>About Me</SectionLabel>
-            <p className="text-lg md:text-xl text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              Joseph, is a <span className="text-highlight">Civil Engineer</span> by study, <span className="text-highlight">UX Focused Product Designer</span>, and <span className="thin-underline">AI Prompt Engineer</span>, building simple yet thoughtful digital products grounded in real user needs.<Sup n={1} />
+            <p className="mt-4 max-w-2xl font-sans text-lg font-semibold leading-relaxed text-foreground">
+              Joseph is a <span className="text-highlight">Civil Engineer</span> by study and a multidisciplinary digital professional specializing in <span className="thin-underline">Product Design, AI Automation &amp; Prompt Engineering, and Quality Assurance</span>. He combines user-centered design, problem-solving, and AI-assisted development to turn complex business needs into intuitive digital products and efficient automated workflows.
             </p>
-            <p className="text-lg md:text-xl text-foreground font-sans leading-relaxed max-w-2xl font-semibold mt-4">
-              He combines structured engineering thinking with design and AI to turn complex problems into practical, user centered solutions that improve everyday experiences 🎯✨<Sup n={2} />
+            <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-foreground/80">
+              His approach goes beyond aesthetics. He focuses on understanding user needs, improving business processes, designing seamless interactions, automating repetitive tasks, and testing product quality to ensure solutions are practical, reliable, and built to deliver real value. 🎯✨
             </p>
-            {/* Footnotes, editorial style */}
-            <div className="mt-8 w-full max-w-2xl space-y-1.5 text-left">
-              <p className="flex items-center gap-2 text-xs text-muted-foreground font-sans">
-                <span className="font-serif text-warm font-semibold">1</span>
-                Measured product outcomes across fintech, growth and EdTech work
-              </p>
-              <p className="flex items-center gap-2 text-xs text-muted-foreground font-sans">
-                <span className="font-serif text-warm font-semibold">2</span>
-                32% annual revenue lift, 62% referral conversion increase, 1.6k+ global user reach
-              </p>
+            <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-muted-foreground">
+              I also have a background in Graphic Design, where I explore visual communication, branding, and creative direction.{" "}
+              <Link to="/graphic-design" className="group inline-flex items-center gap-1 py-1 text-lg font-semibold text-foreground underline decoration-warm decoration-2 underline-offset-4 transition-colors hover:text-warm">
+                Explore my Graphic Design work <ArrowRight size={17} className="transition-transform group-hover:translate-x-1.5" />
+              </Link>
+            </p>
+
+            {/* Results, each tied to its product */}
+            <div className="mt-10 grid w-full gap-x-6 gap-y-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+              {aboutMetrics.map((group) => (
+                <div key={group.project} className="border-l-2 border-warm/60 pl-4">
+                  <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{group.project}</p>
+                  {group.items.map((m) => (
+                    <p key={m.label} className="mt-1.5 font-sans text-xs leading-snug text-muted-foreground">
+                      <span className="mr-1.5 font-serif text-base font-semibold text-foreground">{m.value}</span>
+                      {m.label}
+                    </p>
+                  ))}
+                </div>
+              ))}
             </div>
           </motion.div>
         </section>
@@ -123,12 +141,10 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
-              <p className="text-muted-foreground font-sans text-base leading-loose max-w-2xl mt-4">
-                With a strong foundation in <span className="text-highlight">Graphics and Logo design</span>, I transitioned into product design to create thoughtful, user centered digital experiences. I focus on understanding user behavior, simplifying complexity, and delivering solutions that <span className="thin-underline">align user needs with business goals</span>.
-              </p>
-              <p className="text-muted-foreground font-sans text-base leading-loose max-w-2xl mt-4">
-                Since then, I've worked across fintech, edtech, SaaS, and e-commerce products, spanning multiple business models, where I've helped teams translate ideas into scalable, user centered experiences with measurable impact. My work focuses on improving product outcomes through thoughtful design decisions, strong collaboration, and a focus on measurable outcomes.
-              </p>
+              <h2 className="mb-4 mt-3 font-serif text-2xl font-semibold text-foreground md:text-3xl">My Journey</h2>
+              {journey.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="mt-4 max-w-2xl font-sans text-base leading-loose text-muted-foreground">{paragraph}</p>
+              ))}
             </motion.div>
           </div>
         </section>
@@ -266,6 +282,9 @@ const About = () => {
           </motion.div>
         </section>
 
+        <WorkingWithMe />
+        <VoicesOfTrust />
+
         {/* Let's Work Together */}
         <section className="relative bg-card border-t border-border">
           <ConnectDoodle />
@@ -281,12 +300,7 @@ const About = () => {
                 I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="outline" size="lg" className="gap-2" asChild>
-                  <a href="https://drive.google.com/file/d/1MhZtRX4DBzkftmCYSNp_iHGfB3G9urQx/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-                    <Download size={16} />
-                    Download Resume
-                  </a>
-                </Button>
+                <ResumeButton className="gap-2" />
                 <Button asChild size="lg" className="gap-2">
                   <Link to="/contact">
                     Get in Touch

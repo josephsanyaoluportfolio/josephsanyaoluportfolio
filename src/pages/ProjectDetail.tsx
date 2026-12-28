@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
 import AutoPlayVideo from "@/components/AutoPlayVideo";
+import { caseDetails } from "@/data/caseDetails";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import { Section, Paragraphs, Tiles, Rows, Rise } from "@/components/CaseSections";
 import AmbientBackground, { Glow } from "@/components/AmbientBackground";
@@ -149,6 +150,7 @@ const ProjectDetail = () => {
     { id: "case-improve", label: "What I'd Improve Next" },
   ];
   const full = detailMode === "detailed";
+  const detail = caseDetails[project.slug];
   const num = (id: string) => navSections.findIndex((section) => section.id === id) + 1;
   const paragraphs = (text: string) => paragraphsForView(text, full ? Number.MAX_SAFE_INTEGER : 1);
   const list = (items: string[]) => (full ? items : items.slice(0, 3));
@@ -255,11 +257,28 @@ const ProjectDetail = () => {
       <div className="mx-auto max-w-6xl px-6 lg:grid lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:gap-14">
         <CaseStudyNav sections={navSections} />
         <div className="min-w-0 divide-y divide-border">
+          {detail && (
+            <Rise className="py-10">
+              <div className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg md:p-8">
+                <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-warm">TL;DR</p>
+                <dl className="divide-y divide-border">
+                  {([["Product", detail.tldr.product], ["Project", detail.tldr.project], ["My role", detail.tldr.role], ["Problem", detail.tldr.problem], ["Outcome", detail.tldr.outcome]] as const).map(([term, text]) => (
+                    <div key={term} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                      <dt className="font-sans text-xs font-semibold text-muted-foreground">{term}</dt>
+                      <dd className="font-sans text-[15px] leading-relaxed text-foreground">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </Rise>
+          )}
+
           <Section id="case-overview" icon={BookOpen} title="Overview" index={num("case-overview")}>
             <Paragraphs lead items={paragraphs(project.overview)} />
           </Section>
 
           <Section id="case-problem" icon={Target} title="Problem & Goal" index={num("case-problem")}>
+            {full && detail && <div className="mb-6"><Paragraphs items={detail.context} /></div>}
             <div className="grid gap-3 md:grid-cols-2">
               <div className="rounded-2xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg">
                 <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">The problem</h3>
@@ -315,7 +334,7 @@ const ProjectDetail = () => {
           )}
 
           <Section id="case-exploration" icon={Compass} title="Design Exploration" index={num("case-exploration")}>
-            <Paragraphs items={paragraphs(project.designExploration)} />
+            <Paragraphs items={full && detail ? [detail.discovery, ...paragraphs(project.designExploration)] : paragraphs(project.designExploration)} />
             <div className="mt-6 grid grid-cols-2 gap-3">
               {explorationLabels.map((label, i) => {
                 const previewImage = explorationImages[project.slug]?.[label];
@@ -351,7 +370,7 @@ const ProjectDetail = () => {
           </Section>
 
           <Section id="case-decisions" icon={GitBranch} title="Key Decisions" index={num("case-decisions")}>
-            <Rows items={list(project.keyDecisions)} />
+            <Rows items={list(project.keyDecisions)} notes={full ? detail?.decisionNotes : undefined} />
           </Section>
 
           <Section id="case-solution" icon={PackageCheck} title="Final Solution" index={num("case-solution")}>
@@ -375,6 +394,16 @@ const ProjectDetail = () => {
                   <p key={i} className={`mb-3 font-sans leading-relaxed last:mb-0 ${i === 0 ? "text-lg" : "text-base opacity-75"}`}>{p}</p>
                 ))
               )}
+              {detail?.metrics && (
+                <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-primary-foreground/15 pt-5">
+                  {detail.metrics.map((m) => (
+                    <div key={m.label}>
+                      <dt className="font-serif text-3xl font-semibold">{m.value}</dt>
+                      <dd className="max-w-[14rem] font-sans text-xs leading-snug opacity-75">{m.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               {full && project.outcomeMetrics && (
                 <ul className="mt-5 space-y-2 border-t border-primary-foreground/15 pt-5">
                   {project.outcomeMetrics.map((item) => (
@@ -390,6 +419,12 @@ const ProjectDetail = () => {
 
           <Section id="case-improve" icon={RefreshCw} title="What I'd Improve Next" index={num("case-improve")}>
             <Rows items={list(project.improveNext)} marker="ring" />
+            {detail && (
+              <div className="mt-8 border-l-2 border-foreground pl-5">
+                <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">What I learned</h3>
+                <p className="mt-2 font-serif text-lg leading-relaxed text-foreground">{detail.reflection}</p>
+              </div>
+            )}
           </Section>
         </div>
       </div>

@@ -4,6 +4,8 @@ import FeaturedWorkSection from "@/components/FeaturedWorkSection";
 import MoreWorkSection from "@/components/MoreWorkSection";
 import AboutPreviewSection from "@/components/AboutPreviewSection";
 import ConnectSection from "@/components/ConnectSection";
+import WorkingWithMe from "@/components/WorkingWithMe";
+import VoicesOfTrust from "@/components/VoicesOfTrust";
 import AmbientBackground from "@/components/AmbientBackground";
 
 const Index = () => {
@@ -28,6 +30,8 @@ const Index = () => {
         <FeaturedWorkSection />
         <MoreWorkSection />
         <AboutPreviewSection />
+        <WorkingWithMe />
+        <VoicesOfTrust />
         <ConnectSection />
       </div>
     </main>

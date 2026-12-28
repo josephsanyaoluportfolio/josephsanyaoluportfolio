@@ -38,26 +38,26 @@ const proofNumbers = [
     annotation: "fintech, SaaS & eCommerce",
   },
   {
-    value: 6,
+    value: 7,
     suffix: "+",
     decimals: 0,
-    label: "Years of design craft",
+    label: "Years designing",
     annotation: "from graphics to product design",
   },
   {
     value: 1.6,
     suffix: "k+",
     decimals: 1,
-    label: "Global user reach",
-    annotation: "teachers, parents & students",
+    label: "Users reached in Italy",
+    annotation: "Emozioni in Movimento",
   },
 ];
 
 const proofChips = [
-  { value: "32%", note: "annual revenue lift on optimized landing pages" },
-  { value: "62%", note: "increase in referral conversions" },
-  { value: "647+", note: "organic new user acquisitions" },
-  { value: "311+", note: "additional customer engagements" },
+  { value: "32%", note: "annual revenue increase with landing-page optimisation · SUJIMOTO" },
+  { value: "62%", note: "increase in referrals · Vibed EU" },
+  { value: "38%", note: "increase in engagement · Yelen" },
+  { value: "9,000+", note: "registered sellers on the platform · Yelen" },
 ];
 
 /** Hand-drawn style annotation: small rotated serif note with a curly arrow. */
@@ -108,7 +108,7 @@ const ProofPoints = () => {
       <Reveal delay={0.1}>
         <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 md:mt-14">
           {proofChips.map((chip) => (
-            <li key={chip.value} className="flex items-baseline gap-2 text-sm font-sans text-muted-foreground">
+            <li key={chip.note} className="flex items-baseline gap-2 text-sm font-sans text-muted-foreground">
               <span className="font-serif text-lg font-semibold text-warm">{chip.value}</span>
               {chip.note}
             </li>
