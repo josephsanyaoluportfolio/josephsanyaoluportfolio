@@ -250,13 +250,18 @@ const Work = () => {
           <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-8">More Product Work</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {additionalWork.map((work, i) => (
-              <motion.div
+              <motion.a
+              href={work.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Visit the live ${work.title} website`}
+              whileHover={{ y: -4 }}
                 key={work.slug}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: i * 0.08 }}
-                className="rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
+                className="group block rounded-lg border border-border bg-card p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
               >
                 <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">{work.category}</Badge>
                 <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">{work.title}</h3>
@@ -271,12 +276,10 @@ const Work = () => {
                     ))}
                   </dl>
                 )}
-                {work.liveUrl && (
-                  <a href={work.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-accent hover:gap-2 transition-all font-sans">
-                    View Live <ExternalLink size={14} />
-                  </a>
-                )}
-              </motion.div>
+                <span className="inline-flex items-center gap-1 font-sans text-sm font-medium text-foreground transition-all group-hover:gap-2 group-hover:text-accent">
+                  Visit live site <ExternalLink size={14} />
+                </span>
+              </motion.a>
             ))}
           </div>
         </div>

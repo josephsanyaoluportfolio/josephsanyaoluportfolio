@@ -184,7 +184,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
         >
-          Senior Product / UX Designer · 7+ years · Engineering mindset
+          Senior Product / UX Designer · Product Design since 2020 · Engineering mindset
         </motion.p>
 
         {/* Typewriter headline — deliberate, readable, orange rotating phrases */}

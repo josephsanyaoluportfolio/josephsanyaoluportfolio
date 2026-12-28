@@ -27,7 +27,7 @@ const AboutPreviewSection = () => {
         <SectionLabel>About Me</SectionLabel>
 
         <p className="font-sans text-lg md:text-xl font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
-          With 7+ years of design behind me and an engineering mindset, I think{" "}
+          Designing products since 2020, with a graphic design background from 2013 and an engineering mindset, I think{" "}
           <span className="text-highlight">beyond design</span>, understanding the business side of products, identifying gaps, uncovering opportunities, and crafting{" "}
           <span className="thin-underline">thoughtful digital experiences</span> that drive meaningful outcomes for both users and businesses.
         </p>

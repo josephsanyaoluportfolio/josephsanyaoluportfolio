@@ -38,11 +38,12 @@ const proofNumbers = [
     annotation: "fintech, SaaS & eCommerce",
   },
   {
-    value: 7,
-    suffix: "+",
+    value: 2020,
+    suffix: "",
     decimals: 0,
-    label: "Years designing",
-    annotation: "from graphics to product design",
+    static: true,
+    label: "Designing products since",
+    annotation: "graphic design since 2013",
   },
   {
     value: 1.6,
@@ -97,7 +98,7 @@ const ProofPoints = () => {
             className="flex flex-col border-l-2 border-warm/60 pl-5"
           >
             <span className="font-serif text-5xl font-bold text-foreground md:text-6xl">
-              <CountUp value={item.value} suffix={item.suffix} decimals={item.decimals} />
+              {"static" in item ? item.value : <CountUp value={item.value} suffix={item.suffix} decimals={item.decimals} />}
             </span>
             <span className="mt-2 text-sm font-medium text-foreground font-sans">{item.label}</span>
             <Annotation>{item.annotation}</Annotation>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import AnimatedName from "@/components/AnimatedName";
 import LagosClock from "@/components/LagosClock";
 import ResumeButton from "@/components/ResumeButton";
 
@@ -25,21 +25,7 @@ const Footer = () => (
       </div>
     </div>
     <p className="mx-auto mt-10 max-w-6xl px-6 font-sans text-xs text-muted-foreground">Joseph Sanyaolu · Senior Product / UX Designer</p>
-    <div aria-hidden="true" className="mt-4 flex select-none justify-center overflow-hidden leading-none">
-      {"Joseph".split("").map((letter, i) => (
-        <motion.span
-          key={i}
-          initial={{ y: "65%", opacity: 0 }}
-          whileInView={{ y: "0%", opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: "-6%", color: "hsl(var(--accent-warm))" }}
-          className="inline-block pb-[0.18em] font-serif text-[30vw] font-bold leading-[0.85] tracking-tighter text-foreground"
-        >
-          {letter}
-        </motion.span>
-      ))}
-    </div>
+    <AnimatedName />
   </footer>
 );
 
