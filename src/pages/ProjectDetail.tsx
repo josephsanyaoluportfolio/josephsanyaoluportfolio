@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Lightbulb, Target, Zap, Search, Compass, Award, Settings, Trophy, Clock, Sparkles, PlayCircle, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Play, BookOpen, Target, Gauge, UserRound, Lightbulb, Smartphone, Compass, GitBranch, PackageCheck, TrendingUp, RefreshCw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, getAllProjects } from "@/data/projects";
@@ -9,13 +9,12 @@ import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
 import AutoPlayVideo from "@/components/AutoPlayVideo";
 import CaseStudyNav from "@/components/CaseStudyNav";
+import { Section, Paragraphs, Tiles, Rows, Rise } from "@/components/CaseSections";
 import AmbientBackground, { Glow } from "@/components/AmbientBackground";
 import { prototypeBySlug } from "@/data/prototypeVideos";
 
 const paragraphsForView = (content: string, limit: number) =>
   content.split("\n\n").filter((paragraph) => paragraph.trim()).slice(0, limit);
-
-const itemsForView = (items: string[], limit: number) => items.slice(0, limit);
 
 // C. Per-project atmospheric treatment. Background only, no layout changes.
 const caseAtmosphere: Record<string, { gradient: string; accent: string }> = {
@@ -106,18 +105,6 @@ const explorationImages: Record<string, Record<string, string>> = {
   },
 };
 
-const sectionIcons: Record<string, React.ReactNode> = {
-  overview: <Lightbulb size={20} className="text-accent" />,
-  problem: <Target size={20} className="text-accent" />,
-  role: <Zap size={20} className="text-accent" />,
-  research: <Search size={20} className="text-accent" />,
-  exploration: <Compass size={20} className="text-accent" />,
-  solution: <Award size={20} className="text-accent" />,
-  decisions: <Settings size={20} className="text-accent" />,
-  outcome: <Trophy size={20} className="text-accent" />,
-  improve: <Sparkles size={20} className="text-accent" />,
-};
-
 const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug || "");
@@ -161,12 +148,24 @@ const ProjectDetail = () => {
     { id: "case-outcome", label: "Outcome & Impact" },
     { id: "case-improve", label: "What I'd Improve Next" },
   ];
+  const full = detailMode === "detailed";
+  const num = (id: string) => navSections.findIndex((section) => section.id === id) + 1;
+  const paragraphs = (text: string) => paragraphsForView(text, full ? Number.MAX_SAFE_INTEGER : 1);
+  const list = (items: string[]) => (full ? items : items.slice(0, 3));
+  // Split "Problem & Goal" copy into its two halves
+  const parts = project.problemGoal.split("\n\n").filter((p) => !["Problem", "Goal"].includes(p.trim()));
+  const goalAt = Math.max(1, parts.findIndex((p) => /^(The goal|Design a)/.test(p)));
+  const problem = parts.slice(0, goalAt);
+  const goal = parts.slice(goalAt);
+  // Short lines without a full stop are responsibilities: show them as chips
+  const roleLines = project.roleDetail.split("\n\n").filter((p) => p.trim() && p !== project.role);
+  const roleChips = roleLines.filter((p) => p.length < 60 && !/[.:]$/.test(p));
+  const roleText = roleLines.filter((p) => !roleChips.includes(p)).slice(0, full ? undefined : 1);
 
 
   return (
-    <main className="relative overflow-hidden" style={atmosphere ? { background: atmosphere.gradient } : undefined}>
+    <main className="relative overflow-clip" style={atmosphere ? { background: atmosphere.gradient } : undefined}>
       {atmosphere && <AmbientBackground glows={buildCaseGlows(atmosphere.accent)} />}
-      <CaseStudyNav sections={navSections} />
       <div className="relative z-10">
       {/* Header section */}
       <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-20">
@@ -252,194 +251,150 @@ const ProjectDetail = () => {
         </div>
       </ImageLightbox>
 
-      {/* Content Sections */}
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="space-y-0">
-          <CaseSection id="case-overview" icon={sectionIcons.overview} title="Overview" index={navSections.findIndex((section) => section.id === "case-overview")}>
-            {paragraphsForView(project.overview, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-            ))}
-          </CaseSection>
+      {/* Content Sections: the list is scoped to this block, so it ends with the last section */}
+      <div className="mx-auto max-w-6xl px-6 lg:grid lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:gap-14">
+        <CaseStudyNav sections={navSections} />
+        <div className="min-w-0 divide-y divide-border">
+          <Section id="case-overview" icon={BookOpen} title="Overview" index={num("case-overview")}>
+            <Paragraphs lead items={paragraphs(project.overview)} />
+          </Section>
 
-          <CaseSection id="case-problem" icon={sectionIcons.problem} title="Problem & Goal" index={navSections.findIndex((section) => section.id === "case-problem")}>
-            {paragraphsForView(project.problemGoal, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-            ))}
-          </CaseSection>
+          <Section id="case-problem" icon={Target} title="Problem & Goal" index={num("case-problem")}>
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="rounded-2xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg">
+                <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">The problem</h3>
+                <Paragraphs items={full ? problem : problem.slice(0, 1)} />
+              </div>
+              <div className="rounded-2xl border border-foreground/15 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
+                <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-warm">The goal</h3>
+                <Paragraphs items={goal} />
+              </div>
+            </div>
+          </Section>
 
           {project.successMetrics && (
-            <CaseSection id="case-metrics" icon={<Target size={20} className="text-accent" />} title="Success Metrics" index={navSections.findIndex((section) => section.id === "case-metrics")}>
-              <ul className="space-y-4">
-                {itemsForView(project.successMetrics, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 3).map((item, i) => (
-                  <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
-                    <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
-                      <span className="w-2 h-2 rounded-full bg-accent" />
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </CaseSection>
+            <Section id="case-metrics" icon={Gauge} title="Success Metrics" index={num("case-metrics")}>
+              <Rows items={list(project.successMetrics)} marker="ring" />
+            </Section>
           )}
 
-          <CaseSection id="case-role" icon={sectionIcons.role} title="My Role" index={navSections.findIndex((section) => section.id === "case-role")}>
-            {paragraphsForView(project.roleDetail, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-            ))}
-          </CaseSection>
+          <Section id="case-role" icon={UserRound} title="My Role" index={num("case-role")}>
+            <Paragraphs items={roleText} />
+            {full && roleChips.length > 0 && (
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {roleChips.map((chip) => (
+                  <li key={chip} className="rounded-full border border-border bg-card px-3 py-1.5 font-sans text-xs text-foreground transition-transform hover:-translate-y-0.5">{chip}</li>
+                ))}
+              </ul>
+            )}
+          </Section>
 
-          <CaseSection id="case-insights" icon={sectionIcons.research} title="Key Insights" index={navSections.findIndex((section) => section.id === "case-insights")}>
-            <ul className="space-y-4">
-              {(detailMode === "detailed" ? project.researchInsights : itemsForView(project.researchInsights, 3)).map((insight, i) => (
-                <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-accent" />
-                  </span>
-                  {insight}
-                </li>
-              ))}
-            </ul>
-          </CaseSection>
+          <Section id="case-insights" icon={Lightbulb} title="Key Insights" index={num("case-insights")}>
+            <Tiles items={list(project.researchInsights)} />
+          </Section>
 
           {prototype && (
-            <CaseSection id="case-prototype" icon={<PlayCircle size={20} className="text-accent" />} title="Prototype" index={navSections.findIndex((section) => section.id === "case-prototype")}>
-              <p className="text-muted-foreground font-sans leading-relaxed text-base mb-5">
+            <Section id="case-prototype" icon={Smartphone} title="Prototype" index={num("case-prototype")}>
+              <p className="mb-5 font-sans text-base leading-relaxed text-muted-foreground">
                 A short walkthrough of the working prototype. Tap to open the full mobile experience.
               </p>
               <button
                 type="button"
                 onClick={() => setProtoOpen(true)}
-                className="group relative block w-full max-w-3xl mx-auto rounded-xl border border-border bg-black overflow-hidden hover:border-accent/30 transition-colors"
+                className="group relative block w-full overflow-hidden rounded-2xl border border-border bg-black shadow-sm transition-shadow duration-300 hover:shadow-xl"
               >
-                <AutoPlayVideo
-                  src={prototype.preview}
-                  poster={prototype.poster}
-                  className="w-full h-auto max-h-[60vh] object-contain mx-auto"
-                />
-                <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <span className="w-16 h-16 rounded-full bg-black/45 text-white flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
+                <AutoPlayVideo src={prototype.preview} poster={prototype.poster} className="mx-auto h-auto max-h-[60vh] w-full object-contain" />
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-transform group-hover:scale-110">
                     <Play size={28} className="ml-1" />
                   </span>
                 </span>
-                <span className="absolute top-3 left-3 rounded-full bg-black/55 text-white px-3 py-1 text-[11px] font-sans backdrop-blur-sm">
-                  Video prototype
-                </span>
               </button>
-              <VideoLightbox
-                open={protoOpen}
-                items={[{ full: prototype.full, poster: prototype.poster }]}
-                onClose={() => setProtoOpen(false)}
-              />
-            </CaseSection>
+              <VideoLightbox open={protoOpen} items={[{ full: prototype.full, poster: prototype.poster }]} onClose={() => setProtoOpen(false)} />
+            </Section>
           )}
 
-          <CaseSection id="case-exploration" icon={sectionIcons.exploration} title="Design Exploration" index={navSections.findIndex((section) => section.id === "case-exploration")}>
-
-            {paragraphsForView(project.designExploration, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4">{p}</p>
-            ))}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-              {explorationLabels.map((label) => {
+          <Section id="case-exploration" icon={Compass} title="Design Exploration" index={num("case-exploration")}>
+            <Paragraphs items={paragraphs(project.designExploration)} />
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {explorationLabels.map((label, i) => {
                 const previewImage = explorationImages[project.slug]?.[label];
-
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={label}
-                    className="group relative aspect-[4/3] bg-muted rounded-lg border border-border flex items-center justify-center hover:border-accent/30 transition-colors cursor-pointer overflow-hidden"
                     onClick={() => setLightboxOpen(label)}
+                    className={`group relative overflow-hidden rounded-2xl border border-border bg-muted transition-shadow duration-300 hover:shadow-xl ${i === 0 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}`}
                   >
-                    {previewImage ? (
-                      <img src={previewImage} alt={`${project.title} ${label}`} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" style={{ imageRendering: 'auto' }} loading="eager" />
-                    ) : (
-                      <span className="text-sm text-muted-foreground font-sans">{label}</span>
+                    {previewImage && (
+                      <img src={previewImage} alt={`${project.title} ${label}`} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                     )}
-                    <span className="absolute left-3 bottom-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium text-foreground font-sans">
+                    <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 font-sans text-xs font-medium text-foreground">
                       {project.explorationCaptions?.[label] || label}
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
             {project.viewFullIdeaUrl && (
-              <a
-                href={project.viewFullIdeaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-foreground hover:text-accent transition-colors font-sans"
-              >
-                {project.viewFullIdeaLabel || "View full idea"} <ArrowRight size={14} />
+              <a href={project.viewFullIdeaUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 font-sans text-sm font-medium text-foreground transition-all hover:gap-3">
+                {(project.viewFullIdeaLabel || "View full idea").replace(" →", "")} <ArrowRight size={14} />
               </a>
             )}
             <ImageLightbox isOpen={!!lightboxOpen} onClose={() => setLightboxOpen(null)} label={lightboxOpen || ""}>
               {selectedExplorationImage ? (
-                <div className="bg-muted flex items-center justify-center overflow-hidden">
-                  <img src={selectedExplorationImage} alt={`${project.title} ${lightboxOpen}`} className="w-full h-auto max-h-[85vh] object-contain" style={{ imageRendering: 'auto' }} loading="eager" />
+                <div className="flex items-center justify-center overflow-hidden bg-muted">
+                  <img src={selectedExplorationImage} alt={`${project.title} ${lightboxOpen}`} className="h-auto max-h-[85vh] w-full object-contain" />
                 </div>
               ) : undefined}
             </ImageLightbox>
-          </CaseSection>
+          </Section>
 
-          <CaseSection id="case-decisions" icon={sectionIcons.decisions} title="Key Decisions" index={navSections.findIndex((section) => section.id === "case-decisions")}>
-            <ul className="space-y-4">
-              {(detailMode === "detailed" ? project.keyDecisions : itemsForView(project.keyDecisions, 3)).map((decision, i) => (
-                <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-accent" />
-                  </span>
-                  {decision}
-                </li>
+          <Section id="case-decisions" icon={GitBranch} title="Key Decisions" index={num("case-decisions")}>
+            <Rows items={list(project.keyDecisions)} />
+          </Section>
+
+          <Section id="case-solution" icon={PackageCheck} title="Final Solution" index={num("case-solution")}>
+            <div className="border-l-2 border-foreground pl-5 md:pl-7">
+              {paragraphs(project.finalSolution).map((p, i) => (
+                <p key={i} className="mb-4 font-serif text-xl leading-relaxed text-foreground last:mb-0 md:text-2xl">{p}</p>
               ))}
-            </ul>
-          </CaseSection>
+            </div>
+          </Section>
 
-          <CaseSection id="case-solution" icon={sectionIcons.solution} title="Final Solution" index={navSections.findIndex((section) => section.id === "case-solution")}>
-            {paragraphsForView(project.finalSolution, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-              <p key={i} className="text-muted-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
-            ))}
-          </CaseSection>
-
-          <CaseSection id="case-outcome" icon={sectionIcons.outcome} title="Outcome & Impact" index={navSections.findIndex((section) => section.id === "case-outcome")}>
-            <div className="bg-muted/60 rounded-lg p-6 border border-border">
+          <Section id="case-outcome" icon={TrendingUp} title="Outcome & Impact" index={num("case-outcome")}>
+            <div className="rounded-3xl bg-primary p-6 text-primary-foreground shadow-xl md:p-8">
               {project.outcomeHighlight ? (
-                <p className="text-foreground font-sans leading-relaxed text-base mb-4">
+                <p className="font-sans text-lg leading-relaxed">
                   {project.outcomeHighlight.before}
-                  <span className="text-accent font-semibold">{project.outcomeHighlight.accent}</span>
+                  <span className="font-semibold text-warm-soft">{project.outcomeHighlight.accent}</span>
                   {project.outcomeHighlight.after}
                 </p>
               ) : (
-                paragraphsForView(project.outcomeReflection, detailMode === "detailed" ? Number.MAX_SAFE_INTEGER : 1).map((p, i) => (
-                  <p key={i} className="text-foreground font-sans leading-relaxed text-base mb-4 last:mb-0">{p}</p>
+                paragraphs(project.outcomeReflection).map((p, i) => (
+                  <p key={i} className={`mb-3 font-sans leading-relaxed last:mb-0 ${i === 0 ? "text-lg" : "text-base opacity-75"}`}>{p}</p>
                 ))
               )}
-              {project.outcomeMetrics && (
-                <ul className="space-y-3 mt-2">
-                  {project.outcomeMetrics.map((item, i) => (
-                    <li key={i} className="flex gap-3 text-foreground font-sans leading-relaxed">
-                      <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
-                        <span className="w-2 h-2 rounded-full bg-accent" />
-                      </span>
+              {full && project.outcomeMetrics && (
+                <ul className="mt-5 space-y-2 border-t border-primary-foreground/15 pt-5">
+                  {project.outcomeMetrics.map((item) => (
+                    <li key={item} className="flex gap-3 font-sans text-[15px] leading-relaxed opacity-85">
+                      <span className="mt-2.5 h-px w-4 flex-shrink-0 bg-primary-foreground/60" />
                       {item}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-          </CaseSection>
+          </Section>
 
-          <CaseSection id="case-improve" icon={sectionIcons.improve} title="What I'd Improve Next" index={navSections.findIndex((section) => section.id === "case-improve")} last>
-            <ul className="space-y-4">
-              {(detailMode === "detailed" ? project.improveNext : itemsForView(project.improveNext, 3)).map((item, i) => (
-                <li key={i} className="flex gap-3 text-muted-foreground font-sans leading-relaxed">
-                  <span className="flex-shrink-0 w-5 h-5 rounded-full border-2 border-accent flex items-center justify-center mt-0.5">
-                    <span className="w-2 h-2 rounded-full bg-accent" />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </CaseSection>
+          <Section id="case-improve" icon={RefreshCw} title="What I'd Improve Next" index={num("case-improve")}>
+            <Rows items={list(project.improveNext)} marker="ring" />
+          </Section>
         </div>
+      </div>
 
+      <div className="mx-auto max-w-4xl px-6">
         {/* Navigation between projects */}
         <div className="mt-16 pt-10 border-t border-border flex flex-col sm:flex-row justify-between gap-6 pb-20">
           <Link to={`/work/${prevProject.slug}`} className="group flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors">
@@ -462,28 +417,5 @@ const ProjectDetail = () => {
     </main>
   );
 };
-
-const CaseSection = ({ id, icon, title, children, last, index }: { id: string; icon: React.ReactNode; title: string; children: React.ReactNode; last?: boolean; index: number }) => (
-  <motion.section
-    id={id}
-    className={last ? "scroll-mt-24" : "scroll-mt-24 pb-0"}
-    initial={{ opacity: 0, y: 15 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.4, delay: 0.05 }}
-  >
-    <div className="flex items-center gap-3 mb-5">
-      <span className="w-6 flex-shrink-0 font-mono text-xs font-semibold text-warm">{String(index + 1).padStart(2, "0")}</span>
-      <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center flex-shrink-0">
-        {icon}
-      </div>
-      <h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">{title}</h2>
-    </div>
-    <div className="ml-0 mb-10">
-      {children}
-    </div>
-    {!last && <div className="border-t border-border mb-10" />}
-  </motion.section>
-);
 
 export default ProjectDetail;

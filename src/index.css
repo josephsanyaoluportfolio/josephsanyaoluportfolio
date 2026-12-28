@@ -36,12 +36,6 @@
 
     --hero-card: 239 80% 70%;
 
-    --lagos-bus-yellow: 48 94% 53%;
-    --lagos-bus-glass: 205 66% 78%;
-    --lagos-bus-ink: 220 22% 12%;
-    --lagos-night: 222 34% 15%;
-    --lagos-day: 42 100% 68%;
-    --lagos-moon: 45 30% 96%;
 
     --border: 220 10% 88%;
     --input: 220 10% 88%;
@@ -86,12 +80,6 @@
 
     --hero-card: 239 55% 62%;
 
-    --lagos-bus-yellow: 48 94% 53%;
-    --lagos-bus-glass: 205 66% 78%;
-    --lagos-bus-ink: 220 22% 12%;
-    --lagos-night: 222 34% 15%;
-    --lagos-day: 42 100% 68%;
-    --lagos-moon: 45 30% 96%;
 
     --border: 220 15% 18%;
     --input: 220 15% 18%;
@@ -170,65 +158,6 @@
   padding-bottom: 0.22em;
 }
 
-.lagos-scene-day {
-  background-color: hsl(var(--lagos-day) / 0.08);
-}
-
-.lagos-scene-night {
-  background-color: hsl(var(--lagos-night) / 0.56);
-}
-
-.lagos-moon {
-  color: hsl(var(--lagos-moon));
-}
-
-.lagos-star {
-  background-color: hsl(var(--lagos-moon) / 0.9);
-}
-
-.lagos-scene-vignette {
-  background: linear-gradient(180deg, hsl(var(--foreground) / 0.04) 0%, transparent 36%, hsl(var(--foreground) / 0.2) 100%);
-}
-
-.danfo-body {
-  fill: hsl(var(--lagos-bus-yellow));
-}
-
-.danfo-glass {
-  fill: hsl(var(--lagos-bus-glass));
-}
-
-.danfo-ink {
-  fill: hsl(var(--lagos-bus-ink));
-}
-
-.danfo-light {
-  fill: hsl(var(--lagos-day));
-}
-
-.danfo-shadow {
-  fill: hsl(var(--lagos-bus-ink) / 0.28);
-}
-
-.design-express-danfo {
-  animation: danfo-crossing 15s linear infinite;
-}
-
-.danfo-wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: danfo-wheel-spin 1.25s linear infinite;
-}
-
-@keyframes danfo-crossing {
-  from { transform: translateX(-190px); }
-  to { transform: translateX(calc(100vw + 190px)); }
-}
-
-@keyframes danfo-wheel-spin {
-  to { transform: rotate(360deg); }
-}
-
 /* Respect reduced-motion preferences across every animated surface */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -238,15 +167,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .design-express-danfo {
-    animation: none;
-    transform: translateX(40vw);
-  }
-
-  .danfo-wheel {
-    animation: none;
   }
 }
 
