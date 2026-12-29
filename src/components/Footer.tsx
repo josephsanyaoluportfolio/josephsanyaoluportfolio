@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import AnimatedName from "@/components/AnimatedName";
+import SeaScene from "@/components/SeaScene";
 import LagosClock from "@/components/LagosClock";
 import ResumeButton from "@/components/ResumeButton";
 import { MAILTO, onEmailClick } from "@/lib/email";
@@ -9,8 +9,9 @@ const link = "group inline-flex w-fit items-center gap-1 font-sans text-sm text-
 const Arrow = () => <ArrowUpRight size={13} className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />;
 
 const Footer = () => (
-  <footer className="w-full overflow-hidden border-t border-border bg-background">
-    <div className="mx-auto grid max-w-6xl gap-10 px-6 pt-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+  <footer className="relative mt-14 w-full">
+    <SeaScene />
+    <div className="relative mx-auto grid max-w-6xl gap-10 px-6 pt-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
       <div className="sm:col-span-2 lg:col-span-1"><LagosClock /></div>
       <nav aria-label="Footer navigation" className="flex flex-col gap-3">
         <Link to="/work" className={link}>Work <Arrow /></Link>
@@ -25,8 +26,9 @@ const Footer = () => (
         <ResumeButton trigger={<button type="button" className={link}>Resume <Arrow /></button>} />
       </div>
     </div>
-    <p className="mx-auto mt-10 max-w-6xl px-6 font-sans text-xs text-muted-foreground">Joseph Sanyaolu · Senior Product / UX Designer</p>
-    <AnimatedName />
+    <p className="relative mx-auto mt-10 max-w-6xl px-6 font-sans text-xs text-muted-foreground">Joseph Sanyaolu · Senior Product / UX Designer</p>
+    {/* open water for the name and the canoe */}
+    <div aria-hidden="true" className="h-[clamp(13rem,42vw,46rem)]" />
   </footer>
 );
 

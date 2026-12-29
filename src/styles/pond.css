@@ -1,0 +1,9 @@
+/* Words the goldfish swims past bob like leaves on water */
+.leaf-sway { animation: leaf-sway 1.25s ease-in-out; }
+@keyframes leaf-sway {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  20% { translate: 2px -2px; rotate: 0.45deg; }
+  45% { translate: -2px 1px; rotate: -0.4deg; }
+  70% { translate: 1px -1px; rotate: 0.2deg; }
+}
+@media (prefers-reduced-motion: reduce) { .leaf-sway { animation: none; } }
