@@ -1,8 +1,10 @@
 import "@/styles/pond.css";
 import { useEffect, useRef } from "react";
 import { drawGoldfish } from "@/lib/goldfish";
+import { collectFrames, inside, onScreen, passUnder, type Box, type Frame } from "@/lib/frames";
 
 const READABLE = "h1,h2,h3,h4,p,li,dt,dd,blockquote";
+
 
 /**
  * The page as a shallow pond: faint light on the water behind everything, and one goldfish that
@@ -31,25 +33,43 @@ const PondLife = () => {
     };
     size();
 
-    // ---- light dancing on the water ----
+    // ---- light on the water, always behind the page ----
     const drawLight = (t: number) => {
       const w = light.width, h = light.height;
       const img = lctx.createImageData(w, h);
       const scroll = window.scrollY / 9;
+      const phone = W < 768;
+      // phones keep the fine ripples; larger screens get only broad, soft swells with no lines
+      const scale = phone ? 0.16 : 0.045;
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
-          const u = x * 0.16, v = (y + scroll * 0.4) * 0.16;
+          const u = x * scale, v = (y + scroll * 0.4) * scale;
           const a = Math.sin(u + Math.sin(v * 0.7 + t * 0.5) * 1.6 + t * 0.35);
           const b = Math.sin(v * 1.1 + Math.sin(u * 0.8 - t * 0.4) * 1.6 - t * 0.3);
-          const ridge = Math.max(0, 1 - Math.abs(a + b) * 1.5) ** 2;
+          const glow = phone ? Math.max(0, 1 - Math.abs(a + b) * 1.5) ** 2 * 14 : ((a + b + 2) / 4) ** 2 * 11;
           const i = (y * w + x) * 4;
           img.data[i] = 70;
           img.data[i + 1] = 150;
           img.data[i + 2] = 210;
-          img.data[i + 3] = ridge * 14;
+          img.data[i + 3] = glow;
         }
       }
       lctx.putImageData(img, 0, 0);
+    };
+
+    // ---- what the fish swims under ----
+    let frames: Frame[] = [], words: Frame[] = [];
+    let solid: Box[] = [], text: Box[] = [];
+    let scanAt = 0;
+    const scan = (now: number) => {
+      if (now - scanAt > 900) {
+        scanAt = now;
+        const found = collectFrames(document.getElementById("root")!);
+        frames = found.frames;
+        words = found.words.map((el) => ({ el, radius: 6 }));
+      }
+      solid = onScreen(frames, W, H);
+      text = onScreen(words, W, H);
     };
 
     // ---- the fish ----
@@ -61,12 +81,20 @@ const PondLife = () => {
     const length = () => Math.max(50, Math.min(96, W * 0.055));
 
     const pickGoal = (now: number) => {
-      const calm = now - lastMoved > 2500; // reading: stay out in the margins
-      const edge = Math.random() < 0.5 ? 0 : 1;
-      const margin = W < 700 ? 0.12 : 0.16;
-      const x = calm ? (edge ? W * (1 - Math.random() * margin) : W * Math.random() * margin) : W * (0.08 + Math.random() * 0.84);
-      goal = { x, y: H * (0.18 + Math.random() * 0.72) };
-      nextGoal = now + 2600 + Math.random() * 3200;
+      const calm = now - lastMoved > 2500; // reading: keep to open water near the edges
+      let pick = { x: Math.random() < 0.5 ? W * 0.05 : W * 0.95, y: H * (0.2 + Math.random() * 0.7) };
+      for (let tries = 0; tries < 40; tries++) {
+        const margin = calm && tries < 24;
+        const side = Math.random() < 0.5 ? 0 : 1;
+        const x = margin ? W * (side ? 1 - Math.random() * 0.18 : Math.random() * 0.18) : W * (0.04 + Math.random() * 0.92);
+        const y = H * (0.16 + Math.random() * 0.76);
+        if (inside(solid, x, y, 30) || (tries < 30 && inside(text, x, y, 24))) continue;
+        pick = { x, y };
+        break;
+      }
+      goal = pick;
+      // it moves once in a while, not all the time
+      nextGoal = now + (calm ? 5000 + Math.random() * 5000 : 2600 + Math.random() * 2600);
     };
 
     const onScroll = () => {
@@ -83,6 +111,7 @@ const PondLife = () => {
       lastMoved = performance.now();
       if (lastMoved < hiddenUntil) return;
       if (Math.hypot(e.clientX - fish.x, e.clientY - fish.y) > length() * 0.75) return;
+      if (inside(solid, e.clientX, e.clientY)) return; // it is underneath something
       // caught? not quite: it darts off and hides for a while
       ripples.push({ x: fish.x, y: fish.y, born: lastMoved }, { x: fish.x, y: fish.y, born: lastMoved + 140 });
       fleeUntil = lastMoved + 650;
@@ -95,7 +124,7 @@ const PondLife = () => {
     // text the fish passes over sways like a floating leaf
     const shake = () => {
       const nose = { x: fish.x + Math.cos(fish.heading) * length() * 0.3, y: fish.y + Math.sin(fish.heading) * length() * 0.3 };
-      if (nose.x < 0 || nose.y < 0 || nose.x > W || nose.y > H) return;
+      if (nose.x < 0 || nose.y < 0 || nose.x > W || nose.y > H || inside(solid, nose.x, nose.y)) return;
       const hit = document.elementsFromPoint(nose.x, nose.y).find((el) => el.matches(READABLE));
       if (!hit || hit.classList.contains("leaf-sway")) return;
       hit.classList.add("leaf-sway");
@@ -130,6 +159,7 @@ const PondLife = () => {
       fish.depth += ((diving ? 1 : 0) - fish.depth) * dt * 1.2;
       window.__fishSide = fish.x < W / 2 ? "left" : "right";
 
+      scan(now);
       if (now > nextGoal) pickGoal(now);
       const dx = goal.x - fish.x, dy = goal.y - fish.y;
       const dist = Math.hypot(dx, dy);
@@ -138,7 +168,8 @@ const PondLife = () => {
       const fleeing = now < fleeUntil;
       const turnRate = Math.max(-1, Math.min(1, diff)) * (fleeing ? 7 : 1.9);
       fish.heading += turnRate * dt;
-      const want = fleeing ? 620 : Math.min(210, 34 + dist * 0.42);
+      const calm = now - lastMoved > 2500;
+      const want = fleeing ? 620 : Math.min(calm ? 110 : 210, (calm ? 20 : 34) + dist * 0.4);
       fish.speed += (want - fish.speed) * dt * 2.2;
       fish.x += Math.cos(fish.heading) * fish.speed * dt;
       fish.y += Math.sin(fish.heading) * fish.speed * dt;
@@ -162,7 +193,7 @@ const PondLife = () => {
       }
       if (now > nextShake && fish.alpha > 0.8 && fish.depth < 0.3) {
         shake();
-        nextShake = now + 160;
+        nextShake = now + 2600;
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -185,6 +216,8 @@ const PondLife = () => {
         swim: fish.swim, turn: fish.turn,
         alpha: Math.max(0, fish.alpha) * (1 - fish.depth * 0.55) * (reading ? 0.6 : 0.93),
       });
+      passUnder(ctx, text, 0.55);
+      passUnder(ctx, solid, 1);
     };
 
     window.addEventListener("resize", size);
@@ -204,7 +237,7 @@ const PondLife = () => {
 
   return (
     <>
-      <canvas ref={lightRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-30 h-full w-full mix-blend-multiply" />
+      <canvas ref={lightRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 h-full w-full" />
       <canvas ref={fishRef} aria-hidden="true" data-goldfish className="pointer-events-none fixed inset-0 z-40 h-full w-full" />
     </>
   );
