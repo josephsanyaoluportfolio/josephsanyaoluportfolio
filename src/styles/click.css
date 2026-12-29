@@ -1,0 +1,12 @@
+/* Click feedback and page arrival */
+a[href], button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+a[href]:active, button:active:not(:disabled) { scale: 0.97; }
+.click-ring {
+  position: fixed; z-index: 100; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-radius: 9999px; border: 1.5px solid hsl(207 70% 55% / 0.55); pointer-events: none;
+  animation: click-ring 0.55s ease-out forwards;
+}
+@keyframes click-ring { from { transform: scale(0.2); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.page-in { animation: page-in 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes page-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } }

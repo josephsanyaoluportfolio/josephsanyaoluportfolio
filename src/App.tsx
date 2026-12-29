@@ -14,6 +14,8 @@ import Contact from "./pages/Contact";
 import GraphicDesign from "./pages/GraphicDesign";
 import ScrollProgress from "@/components/ScrollProgress";
 import MediaGuard from "@/components/MediaGuard";
+import ClickFeedback from "@/components/ClickFeedback";
+import PageTransition from "@/components/PageTransition";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,10 +28,12 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <MediaGuard />
+        <ClickFeedback />
         <ScrollProgress />
         <div className="min-h-screen flex flex-col overflow-x-clip">
           <Navbar />
           <div className="flex-1 pt-20">
+            <PageTransition>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/work" element={<Work />} />
@@ -39,6 +43,7 @@ const App = () => (
               <Route path="/graphic-design" element={<GraphicDesign />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </PageTransition>
           </div>
           <Footer />
         </div>
