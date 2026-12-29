@@ -76,6 +76,7 @@ const Navbar = () => {
         />
       )}
       <nav
+        data-navbar
         className={cn(
           "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-auto md:min-w-[24rem] md:max-w-2xl transition-all duration-300",
           (visible && !pinnedBelow) || mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"

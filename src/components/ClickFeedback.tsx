@@ -4,12 +4,21 @@ import { playClick } from "@/lib/sound";
 
 const CLICKABLE = 'a[href], button, [role="button"], summary';
 
-/** Every button, project card and link gives a click sound and a small ring where it was pressed. */
+// only the things that matter are heard: the navbar, project links and the main actions
+const MAIN_ACTION = /\b(view|visit)\b|case study|live (site|project)|work together|get in touch|resume|send/i;
+const isImportant = (el: Element) => {
+  if (el.closest("[data-navbar]")) return true;
+  if (el.closest("footer")) return false;
+  if (el.getAttribute("href")?.includes("/work/")) return true;
+  return MAIN_ACTION.test(`${el.textContent ?? ""} ${el.getAttribute("aria-label") ?? ""}`);
+};
+
+/** Important buttons and links give a click sound and a small ring where they were pressed. */
 const ClickFeedback = () => {
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = (event.target as Element | null)?.closest?.(CLICKABLE);
-      if (!target || (target as HTMLButtonElement).disabled) return;
+      if (!target || (target as HTMLButtonElement).disabled || !isImportant(target)) return;
       playClick(target.tagName === "A" ? "link" : "button");
       if (!event.clientX && !event.clientY) return; // keyboard press: sound only
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
