@@ -46,6 +46,14 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const [pinnedBelow, setPinnedBelow] = useState(false);
+  useEffect(() => {
+    const sync = () => setPinnedBelow(document.documentElement.hasAttribute("data-casenav"));
+    window.addEventListener("casenav", sync);
+    sync();
+    return () => window.removeEventListener("casenav", sync);
+  }, []);
+
   // Prevent scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
@@ -70,7 +78,7 @@ const Navbar = () => {
       <nav
         className={cn(
           "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] md:w-auto md:min-w-[24rem] md:max-w-2xl transition-all duration-300",
-          visible ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"
+          (visible && !pinnedBelow) || mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-[calc(100%+2rem)] opacity-0"
         )}
       >
         <div className="bg-background/70 backdrop-blur-xl border border-border rounded-2xl shadow-lg">

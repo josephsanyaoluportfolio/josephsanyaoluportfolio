@@ -22,6 +22,14 @@ export const workMetrics: Record<string, Metric[]> = {
     { value: "38%", label: "increase in engagement" },
     { value: "500+", label: "users across Francophone countries" },
   ],
+  motobills: [
+    { value: "1,900+", label: "registered users in Nigeria" },
+    { value: "1,792", label: "active users in the last 6 months" },
+  ],
+  "closer-fitness": [
+    { value: "604+", label: "sign-ups in the last 4 months" },
+    { value: "56%", label: "increase in user engagement, from a 30% initial result after launch" },
+  ],
   "ywb-halal": [
     { value: "2,000+", label: "active users" },
     { value: "59%", label: "engagement" },

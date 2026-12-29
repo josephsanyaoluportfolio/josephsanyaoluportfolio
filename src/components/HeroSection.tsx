@@ -35,17 +35,17 @@ interface ShapeConfig {
 
 const SHAPES: ShapeConfig[] = [
   // Orange pyramid, top left
-  { src: pyramid, className: "left-[3%] top-[9%] w-16 sm:w-24 md:w-32 lg:w-40", depth: 26, floatDuration: 5.2, floatDistance: 12, baseRotate: -6, hoverRotate: -14, delay: 0.5 },
+  { src: pyramid, className: "left-[2%] top-[2%] w-12 sm:w-24 md:w-32 lg:w-40", depth: 26, floatDuration: 5.2, floatDistance: 12, baseRotate: -6, hoverRotate: -14, delay: 0.5 },
   // Mint star, top right
-  { src: mintStar, className: "right-[4%] top-[5%] w-14 sm:w-20 md:w-28 lg:w-36", depth: 34, floatDuration: 6.1, floatDistance: 10, baseRotate: 8, hoverRotate: 18, delay: 0.65 },
+  { src: mintStar, className: "right-[2%] top-[1%] w-11 sm:w-20 md:w-28 lg:w-36", depth: 34, floatDuration: 6.1, floatDistance: 10, baseRotate: 8, hoverRotate: 18, delay: 0.65 },
   // Purple sphere, mid left (overlaps the display type)
-  { src: purpleSphere, className: "left-[1%] top-[47%] w-16 sm:w-24 md:w-32 lg:w-40", depth: 40, floatDuration: 5.6, floatDistance: 9, baseRotate: 0, hoverRotate: 0, delay: 0.8 },
+  { src: purpleSphere, className: "left-[1%] top-[31%] lg:top-[47%] w-12 sm:w-24 md:w-32 lg:w-40", depth: 40, floatDuration: 5.6, floatDistance: 9, baseRotate: 0, hoverRotate: 0, delay: 0.8 },
   // Green sphere, mid right
-  { src: greenSphere, className: "right-[2%] top-[44%] w-14 sm:w-20 md:w-28 lg:w-36", depth: 30, floatDuration: 6.6, floatDistance: 11, baseRotate: 0, hoverRotate: 0, delay: 0.95 },
+  { src: greenSphere, className: "right-[1%] top-[29%] lg:top-[44%] w-11 sm:w-20 md:w-28 lg:w-36", depth: 30, floatDuration: 6.6, floatDistance: 11, baseRotate: 0, hoverRotate: 0, delay: 0.95 },
   // Blue cylinder, bottom left
-  { src: blueCylinder, className: "left-[7%] bottom-[7%] w-16 sm:w-24 md:w-32 lg:w-40", depth: 24, floatDuration: 6.9, floatDistance: 10, baseRotate: 10, hoverRotate: -12, delay: 1.1 },
+  { src: blueCylinder, className: "left-[3%] top-[47%] lg:left-[7%] lg:top-auto lg:bottom-[7%] w-12 sm:w-24 md:w-32 lg:w-40", depth: 24, floatDuration: 6.9, floatDistance: 10, baseRotate: 10, hoverRotate: -12, delay: 1.1 },
   // Yellow cube, bottom right
-  { src: yellowCube, className: "right-[8%] bottom-[8%] w-16 sm:w-24 md:w-32 lg:w-40", depth: 36, floatDuration: 5.9, floatDistance: 12, baseRotate: -8, hoverRotate: 16, delay: 1.25 },
+  { src: yellowCube, className: "right-[3%] top-[45%] lg:right-[8%] lg:top-auto lg:bottom-[8%] w-12 sm:w-24 md:w-32 lg:w-40", depth: 36, floatDuration: 5.9, floatDistance: 12, baseRotate: -8, hoverRotate: 16, delay: 1.25 },
 ];
 
 interface FloatShapeProps extends ShapeConfig {
@@ -178,14 +178,6 @@ const HeroSection = () => {
           </span>
           !
         </motion.h1>
-        <motion.p
-          className="mt-2 text-sm md:text-lg text-muted-foreground font-sans"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
-        >
-          Senior Product / UX Designer · Product Design since 2020 · Engineering mindset
-        </motion.p>
 
         {/* Typewriter headline — deliberate, readable, orange rotating phrases */}
         <motion.p
@@ -239,8 +231,17 @@ const HeroSection = () => {
           </motion.div>
         </div>
 
+        <motion.p
+          className="mt-7 max-w-md text-balance font-sans text-base font-medium leading-relaxed text-foreground md:max-w-2xl md:text-xl"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.35, ease: "easeOut" }}
+        >
+          I help founders, CEOs and brands build impactful digital products, improve experiences, automate workflows and grow through design, AI and technology.
+        </motion.p>
+
         <motion.div
-          className="mt-6 flex flex-col items-center gap-4 sm:flex-row md:mt-8"
+          className="mt-6 flex flex-col items-center gap-4 sm:flex-row"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.4, ease: "easeOut" }}

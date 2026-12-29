@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import AnimatedName from "@/components/AnimatedName";
 import LagosClock from "@/components/LagosClock";
 import ResumeButton from "@/components/ResumeButton";
+import { MAILTO, onEmailClick } from "@/lib/email";
 
 const link = "group inline-flex w-fit items-center gap-1 font-sans text-sm text-muted-foreground transition-colors hover:text-foreground";
 const Arrow = () => <ArrowUpRight size={13} className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />;
@@ -18,7 +19,7 @@ const Footer = () => (
         <Link to="/contact" className={link}>Contact <Arrow /></Link>
       </nav>
       <div className="flex flex-col gap-3">
-        <a href="mailto:josephsanyaolu22@gmail.com" className={link}>Email <Arrow /></a>
+        <a href={MAILTO} onClick={onEmailClick} className={link}>Email <Arrow /></a>
         <a href="https://www.linkedin.com/in/josephsanyaolu22" target="_blank" rel="noopener noreferrer" className={link}>LinkedIn <Arrow /></a>
         <a href="https://www.behance.net/Josephsanyaolu_" target="_blank" rel="noopener noreferrer" className={link}>Behance <Arrow /></a>
         <ResumeButton trigger={<button type="button" className={link}>Resume <Arrow /></button>} />

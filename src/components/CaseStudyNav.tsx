@@ -33,7 +33,7 @@ const jump = (id: string) => {
   const el = document.getElementById(id);
   if (!el) return;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const offset = window.innerWidth < 1024 ? 150 : 110;
+  const offset = window.innerWidth < 1024 ? 64 : 110;
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: reduced ? "auto" : "smooth" });
 };
 
@@ -41,6 +41,28 @@ const CaseStudyNav = ({ sections }: { sections: NavSection[] }) => {
   const active = useActiveSection(sections);
   const chips = useRef<HTMLDivElement>(null);
   const activeIndex = Math.max(0, sections.findIndex((s) => s.id === active));
+  const bar = useRef<HTMLElement>(null);
+
+  // While the bar is pinned to the top on small screens, the site header stays out of its way
+  useEffect(() => {
+    const update = () => {
+      const el = bar.current;
+      const pinned = !!el && el.offsetParent !== null && el.getBoundingClientRect().top <= 3;
+      if (pinned !== document.documentElement.hasAttribute("data-casenav")) {
+        document.documentElement.toggleAttribute("data-casenav", pinned);
+        window.dispatchEvent(new Event("casenav"));
+      }
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      document.documentElement.removeAttribute("data-casenav");
+      window.dispatchEvent(new Event("casenav"));
+    };
+  }, []);
 
   // Keep the current chip in view without moving the page
   useEffect(() => {
@@ -88,8 +110,9 @@ const CaseStudyNav = ({ sections }: { sections: NavSection[] }) => {
 
       {/* Phones and portrait tablet */}
       <nav
+        ref={bar}
         aria-label="Case study sections"
-        className="sticky top-[5.6rem] z-30 -mx-6 border-y border-border bg-background/90 backdrop-blur-md md:-mx-8 lg:hidden"
+        className="sticky top-0.5 z-30 -mx-6 border-y border-border bg-background/90 backdrop-blur-md md:-mx-8 lg:hidden"
       >
         <div ref={chips} className="no-scrollbar relative flex gap-2 overflow-x-auto px-4 py-2">
           {sections.map((s, i) => (

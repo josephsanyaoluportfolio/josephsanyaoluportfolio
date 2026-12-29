@@ -1,12 +1,12 @@
+import LiveWorkCard from "@/components/LiveWorkCard";
 import { Link } from "react-router-dom";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import SectionLabel from "./SectionLabel";
-import { Badge } from "@/components/ui/badge";
 import { additionalWork } from "@/data/projects";
-import { motion } from "framer-motion";
 
 const MoreWorkSection = () => {
-  const homeWork = additionalWork;
+  // The home page previews two; the Work page lists all of them
+  const homeWork = ["yelen-live", "motobills"].flatMap((slug) => additionalWork.filter((w) => w.slug === slug));
 
   return (
     <section className="bg-card border-t border-border">
@@ -17,34 +17,7 @@ const MoreWorkSection = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {homeWork.map((work, i) => (
-            <motion.a
-              href={work.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit the live ${work.title} website`}
-              whileHover={{ y: -4 }}
-              key={work.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="group block rounded-lg border border-border bg-background p-6 transition-all duration-300 hover:shadow-lg hover:border-accent/30"
-            >
-              <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
-                {work.category}
-              </Badge>
-              <h3 className="font-serif text-xl font-semibold text-card-foreground mb-2">
-                {work.title}
-              </h3>
-              <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-3">
-                {work.description}
-              </p>
-              <span className="inline-flex items-center gap-1 font-sans text-sm font-medium text-foreground transition-all group-hover:gap-2 group-hover:text-accent">
-                  Visit live site <ExternalLink size={14} />
-                </span>
-            </motion.a>
-          ))}
+            {homeWork.map((work, i) => <LiveWorkCard key={work.slug} work={work} index={i} />)}
         </div>
 
         <div className="mt-12 text-center">

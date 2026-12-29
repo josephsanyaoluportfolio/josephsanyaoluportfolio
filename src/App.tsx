@@ -13,6 +13,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import GraphicDesign from "./pages/GraphicDesign";
 import ScrollProgress from "@/components/ScrollProgress";
+import MediaGuard from "@/components/MediaGuard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <MediaGuard />
         <ScrollProgress />
         <div className="min-h-screen flex flex-col overflow-x-clip">
           <Navbar />

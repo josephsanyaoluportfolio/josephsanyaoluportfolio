@@ -1,3 +1,4 @@
+import { onEmailClick } from "@/lib/email";
 import SectionLabel from "@/components/SectionLabel";
 import { motion } from "framer-motion";
 import { Mail, Linkedin } from "lucide-react";
@@ -78,6 +79,7 @@ const Contact = () => {
                   <motion.a
                     key={card.title}
                     href={card.link}
+                    onClick={card.link.startsWith("mailto:") ? onEmailClick : undefined}
                     target={card.target ?? "_blank"}
                     rel="noopener noreferrer"
                     initial={{ opacity: 0, y: 18 }}
