@@ -4,3 +4,6 @@
 @keyframes hero-trace { to { stroke-dashoffset: -1000; } }
 @keyframes hero-thread { to { stroke-dashoffset: -20; } }
 @media (prefers-reduced-motion: reduce) { .hero-trace, .hero-thread { animation: none; } }
+
+.type-caret { display: inline-block; width: 2px; height: 0.95em; margin-left: 3px; vertical-align: -0.1em; background: currentColor; animation: type-caret 1s steps(1) infinite; }
+@keyframes type-caret { 50% { opacity: 0; } }

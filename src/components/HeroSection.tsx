@@ -1,11 +1,10 @@
 import "@/styles/hero.css";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { ArrowRight, AudioLines, Download, PenTool, Search, Sparkle, Zap } from "lucide-react";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
 import ResumeButton from "./ResumeButton";
+import Typewriter from "./Typewriter";
 import { cn } from "@/lib/utils";
 import { OUTLINE } from "@/data/outline";
 import cutout from "@/assets/joseph-cutout.webp";
@@ -15,9 +14,8 @@ import coverShooty from "@/assets/cover-shooty.png";
 import ifeoluwa from "@/assets/voices/tolatrend.jpg";
 import kalil from "@/assets/voices/kalil.jpg";
 
-const PHRASES = ["Clear product direction.", "Working prototypes.", "Products that ship.", "Intuitive interfaces."];
+const PHRASES = ["Intuitive interfaces.", "Clear product direction.", "Working prototypes.", "Products that ship."];
 const FACES = [kalil, ifeoluwa, "/voices/voice-ifeoluwa.jpg", "/voices/voice-abiodun.jpg"];
-const serif = { fontFamily: "'Instrument Serif', 'Playfair Display', serif" };
 const card = "border border-white/70 bg-white/75 shadow-[0_18px_40px_-18px_rgba(20,30,50,0.28)] backdrop-blur-md";
 
 type Pointer = { x: MotionValue<number>; y: MotionValue<number> };
@@ -75,12 +73,6 @@ const SideCard = ({ to, top, title, note, turn }: { to: string; top: React.React
 const HeroSection = () => {
   const ref = useRef<HTMLElement>(null);
   const still = useReducedMotion();
-  const [phrase, setPhrase] = useState(0);
-  useEffect(() => {
-    const timer = window.setInterval(() => setPhrase((p) => (p + 1) % PHRASES.length), 3200);
-    return () => window.clearInterval(timer);
-  }, []);
-
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const pointer = { x: useSpring(px, { stiffness: 50, damping: 18 }), y: useSpring(py, { stiffness: 50, damping: 18 }) };
@@ -128,17 +120,22 @@ const HeroSection = () => {
 
       {/* Headline */}
       <div className="relative z-20 flex flex-col items-center pt-2 text-center sm:pt-4">
-        <motion.h1 style={serif} className="text-[clamp(2.75rem,10vw,7rem)] font-normal leading-[0.95] tracking-tight text-foreground" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-          <span className="block">Hi, I&rsquo;m Joseph.</span>
-          <span className="relative block h-[1.15em] w-[92vw] max-w-5xl">
-            <AnimatePresence initial={false}>
-              <motion.span key={phrase} className="absolute inset-x-0 whitespace-nowrap text-[0.78em] italic sm:text-[0.92em]" initial={{ opacity: 0, y: 22, filter: "blur(6px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -22, filter: "blur(6px)" }} transition={{ duration: 0.6 }}>
-                {PHRASES[phrase]}
-              </motion.span>
-            </AnimatePresence>
+        <motion.h1 className="font-serif text-4xl font-semibold leading-tight tracking-tight text-foreground sm:text-6xl md:text-7xl 2xl:text-8xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          Hi, I&rsquo;m{" "}
+          <span className="font-bold">
+            J<span className="italic">oseph</span>
           </span>
+          !
         </motion.h1>
-        <motion.p className="mt-3 max-w-xl text-balance font-sans text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl md:text-[1.75rem] 2xl:max-w-4xl 2xl:text-4xl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          A product designer with an engineering mindset, turning complex ideas into
+          {/* its own line, so nothing below jumps while it types */}
+          <span className="mt-1 block min-h-[1.4em] whitespace-nowrap font-semibold text-warm">
+            <Typewriter phrases={PHRASES} />
+          </span>
+        </motion.p>
+        <span aria-hidden="true" className="mt-5 block h-px w-28 bg-gradient-to-r from-transparent via-foreground/20 to-transparent sm:w-40" />
+        <motion.p className="mt-5 max-w-xl text-balance font-sans text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:max-w-2xl 2xl:text-lg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           I help founders, CEOs and brands build impactful digital products, improve experiences, automate workflows and grow through design, AI and technology.
         </motion.p>
         <motion.div className="mt-6 flex flex-wrap items-center justify-center gap-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
@@ -174,13 +171,12 @@ const HeroSection = () => {
           <Float pointer={pointer} depth={-8} delay={0.9} className="right-[3%] top-[62%] w-[26%]"><div style={{ transform: "perspective(500px) rotateY(-36deg)" }}><Tile src={coverShooty} /></div></Float>
 
           <motion.div className="absolute inset-0 z-10" style={{ x: headX, y: headY }} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.25 }}>
-            {/* shifted right so the face sits under the headline */}
-            <div className="absolute inset-0 translate-x-[8%]">
+            <div className="absolute inset-0">
               <svg aria-hidden="true" viewBox="0 0 1080 1100" className="absolute inset-0 h-full w-full overflow-visible [mask-image:linear-gradient(to_bottom,#000_80%,transparent_97%)]">
                 <path d={OUTLINE} fill="none" stroke="hsl(215 25% 35% / 0.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
                 <path d={OUTLINE} pathLength={1000} fill="none" stroke="hsl(207 75% 48% / 0.75)" strokeWidth="2.6" strokeLinecap="round" className="hero-trace" />
               </svg>
-              <img src={cutout} alt="Joseph Sanyaolu" className="relative h-full w-full select-none object-contain [mask-image:linear-gradient(to_right,transparent,#000_14%)]" draggable={false} />
+              <img src={cutout} alt="Joseph Sanyaolu" className="relative h-full w-full select-none object-contain [mask-image:linear-gradient(to_bottom,#000_82%,transparent),linear-gradient(to_right,transparent,#000_9%,#000_91%,transparent)] [mask-composite:intersect]" draggable={false} />
             </div>
           </motion.div>
 
