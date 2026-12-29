@@ -1,0 +1,6 @@
+/* Hero: the line travelling round the portrait, and the side threads */
+.hero-trace { stroke-dasharray: 150 850; animation: hero-trace 9s linear infinite; }
+.hero-thread { stroke-dasharray: 5 5; animation: hero-thread 3s linear infinite; }
+@keyframes hero-trace { to { stroke-dashoffset: -1000; } }
+@keyframes hero-thread { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) { .hero-trace, .hero-thread { animation: none; } }
