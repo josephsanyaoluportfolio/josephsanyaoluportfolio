@@ -9,7 +9,7 @@ const link = "group inline-flex w-fit items-center gap-1 font-sans text-sm text-
 const Arrow = () => <ArrowUpRight size={13} className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />;
 
 const Footer = () => (
-  <footer className="relative mt-14 w-full">
+  <footer className="relative z-[15] mt-14 w-full">
     <SeaScene />
     <div className="relative mx-auto grid max-w-6xl gap-10 px-6 pt-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
       <div className="sm:col-span-2 lg:col-span-1"><LagosClock /></div>
