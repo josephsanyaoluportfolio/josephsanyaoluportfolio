@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Briefcase, ArrowRight, Quote, Wrench } from "lucide-react";
-import josephPortrait from "@/assets/joseph-portrait.jpg";
+import AboutPortrait from "@/components/AboutPortrait";
 import { SectionDoodle, ConnectDoodle } from "@/components/Doodles";
 import ResumeButton from "@/components/ResumeButton";
 import WorkingWithMe from "@/components/WorkingWithMe";
@@ -92,19 +92,14 @@ const About = () => {
   return (
       <main>
         {/* Hero with avatar — centered */}
-        <section className="relative max-w-4xl mx-auto px-6 py-14">
+        <section className="relative mx-auto max-w-6xl px-6 py-14">
           <SectionDoodle position="right" />
-          <motion.div {...fadeUp} className="flex flex-col items-center text-center">
-            <motion.div
-              className="mb-8"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-            >
-              <div className="w-[14rem] h-[14rem] rounded-full bg-muted border-2 border-border flex items-center justify-center overflow-hidden">
-                <img src={josephPortrait} alt="Joseph Sanyaolu" className="w-full h-full object-cover object-[center_30%] scale-[1.15]" />
-              </div>
-            </motion.div>
+          <div className="grid items-start gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-14">
+          {/* Stays beside the text while it scrolls on tablet and desktop */}
+          <div className="flex justify-center md:sticky md:top-28">
+            <AboutPortrait />
+          </div>
+          <motion.div {...fadeUp} className="flex min-w-0 flex-col items-center text-center md:items-start md:text-left">
             <SectionLabel>About Me</SectionLabel>
             <p className="mt-4 max-w-2xl font-sans text-lg font-semibold leading-relaxed text-foreground">
               Joseph is a <span className="text-highlight">Civil Engineer</span> by study and a multidisciplinary digital professional specializing in <span className="thin-underline">Product Design, AI Automation &amp; Prompt Engineering, and Quality Assurance</span>. He combines user-centered design, problem-solving, and AI-assisted development to turn complex business needs into intuitive digital products and efficient automated workflows.
@@ -120,7 +115,7 @@ const About = () => {
             </p>
 
             {/* Results, each tied to its product */}
-            <div className="mt-10 grid w-full gap-x-6 gap-y-5 text-left sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid w-full gap-x-6 gap-y-5 text-left sm:grid-cols-2">
               {aboutMetrics.map((group) => (
                 <div key={group.project} className="border-l-2 border-warm/60 pl-4">
                   <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{group.project}</p>
@@ -134,6 +129,7 @@ const About = () => {
               ))}
             </div>
           </motion.div>
+          </div>
         </section>
 
         {/* My Story — left aligned */}
