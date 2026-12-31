@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { startFlatSea } from "@/lib/sea/flat";
 
 declare global {
   interface Window {
@@ -8,36 +9,32 @@ declare global {
 
 /**
  * The footer seen from a drone: surf washing up to the end of the page, pale water, the name
- * resting under the surface and a paddler crossing in a canoe. The 3D code loads separately.
+ * resting under the surface and a paddler crossing in a canoe. It is rendered in 3D where the
+ * computer can manage it, and drawn from snapshots of the same scene where it cannot.
  */
 const SeaScene = () => {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [plain, setPlain] = useState(false); // no 3D graphics on this device
+  const [light, setLight] = useState(false);
 
   useEffect(() => {
+    const canvas = ref.current!;
+    if (light) return startFlatSea(canvas);
     let stop: (() => void) | undefined;
     let gone = false;
+    const giveUp = () => !gone && setLight(true);
     void import("@/lib/sea/scene")
       .then(({ startSea }) => {
-        if (!gone && ref.current) stop = startSea(ref.current);
+        if (!gone) stop = startSea(canvas, giveUp);
       })
-      .catch(() => !gone && setPlain(true));
+      .catch(giveUp);
     return () => {
       gone = true;
       stop?.();
     };
-  }, []);
+  }, [light]);
 
-  return (
-    <>
-      <canvas ref={ref} id="sea" role="img" aria-label="Joseph, under the sea" className="pointer-events-none absolute inset-x-0 -top-20 h-[calc(100%+5rem)] w-full" />
-      {plain && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-end justify-center overflow-hidden bg-gradient-to-b from-[#f2f8fb] to-[#cfe3f2]">
-          <span className="font-serif text-[27vw] font-bold leading-[0.95] text-[#3d6f96]/30">Joseph</span>
-        </div>
-      )}
-    </>
-  );
+  // a canvas can only ever draw one way, so switching means a new one
+  return <canvas key={light ? "light" : "full"} ref={ref} id="sea" role="img" aria-label="Joseph, under the sea" className="pointer-events-none absolute inset-x-0 -top-20 h-[calc(100%+5rem)] w-full" />;
 };
 
 export default SeaScene;

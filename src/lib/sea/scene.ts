@@ -1,16 +1,23 @@
 import * as THREE from "three";
 import { createCanoe } from "./canoe";
+import { boatLane, measureReach } from "./reach";
 import { fragmentShader, vertexShader } from "./water";
 
 const NAME = "Joseph";
 const TILT = -0.62; // how far the canoe is tipped toward the viewer, as a drone would see it
 
 /** Runs the footer sea on the given canvas until the returned function is called. */
-export const startSea = (canvas: HTMLCanvasElement) => {
+export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, premultipliedAlpha: true, antialias: true });
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
+  renderer.debug.onShaderError = () => window.setTimeout(giveUp);
+  const lost = (e: Event) => {
+    e.preventDefault();
+    giveUp();
+  };
+  canvas.addEventListener("webglcontextlost", lost);
 
   let W = 1, H = 1, dpr = 1, above = 80, fontSize = 100, nameTop = 0;
 
@@ -96,20 +103,6 @@ export const startSea = (canvas: HTMLCanvasElement) => {
   };
 
   // ---- layout ----
-  // how much open space lies under the last thing on the page: the surf runs up to just below it
-  const measureReach = () => {
-    const footer = canvas.parentElement!;
-    const page = footer.previousElementSibling;
-    if (!page) return 60;
-    const top = footer.getBoundingClientRect().top;
-    let lowest = -Infinity;
-    page.querySelectorAll("a,button,p,h1,h2,h3,h4,li,img,video,input,textarea").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      if (r.width > 0 && r.height > 0) lowest = Math.max(lowest, r.bottom);
-    });
-    return Math.round(Math.max(56, Math.min(360, top - lowest - 4)));
-  };
-
   const drawName = () => {
     nameCanvas.width = Math.ceil(W);
     nameCanvas.height = Math.ceil(H);
@@ -119,7 +112,7 @@ export const startSea = (canvas: HTMLCanvasElement) => {
     fontSize = (100 * (W - Math.max(20, W * 0.05))) / c.measureText(NAME).width;
     c.font = font(fontSize);
     const total = c.measureText(NAME).width;
-    const baseline = H - fontSize * 0.3;
+    const baseline = H - fontSize * 0.26;
     nameTop = baseline - fontSize * 0.75;
     let x = (W - total) / 2;
     c.fillStyle = "#000";
@@ -134,7 +127,7 @@ export const startSea = (canvas: HTMLCanvasElement) => {
   };
 
   const layout = (force = false) => {
-    const reach = measureReach();
+    const reach = measureReach(canvas);
     if (reach !== above) {
       above = reach;
       canvas.style.top = `${-above}px`;
@@ -144,7 +137,8 @@ export const startSea = (canvas: HTMLCanvasElement) => {
     if (!force && Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
     W = Math.max(1, r.width);
     H = Math.max(1, r.height);
-    dpr = Math.min(window.devicePixelRatio || 1, W > 1600 ? 1 : W > 900 ? 1.25 : 1.6);
+    // never ask a graphics chip for more than about 1.3 million pixels of water
+    dpr = Math.min(window.devicePixelRatio || 1, 1.6, Math.max(0.75, Math.sqrt(1.3e6 / (W * H))));
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
     camera.left = 0;
@@ -160,17 +154,20 @@ export const startSea = (canvas: HTMLCanvasElement) => {
 
   // ---- the journey ----
   const boat = { x: 0, dir: 1, started: false };
+  let lane = 0;
   let clock = 0, lastCycle = 0;
   const boatLength = () => Math.max(150, Math.min(540, W * 0.24));
-  const boatY = (x: number) => nameTop + fontSize * 0.34 + Math.sin((x / W) * Math.PI * 2.2) * fontSize * 0.09;
+  let boatL = 150;
+  const boatY = (x: number) => lane + Math.sin((x / W) * Math.PI * 2.2) * Math.min(fontSize * 0.09, boatL * 0.1);
 
   const frame = (dt: number) => {
     clock += dt;
-    const L = boatLength();
+    const L = (boatL = boatLength());
+    const wanted = boatLane(canvas, nameTop + fontSize * 0.34, L);
+    lane = boat.started ? lane + (wanted - lane) * Math.min(1, dt * 2.5) : wanted;
     if (!boat.started) {
       boat.dir = window.__fishSide === "right" ? -1 : 1;
       boat.x = boat.dir === 1 ? -L * 0.1 : W + L * 0.1; // just at the edge, so he is seen straight away
-      if (still) boat.x = W / 2;
       boat.started = true;
     }
     const stroke = clock * 2.1;
@@ -229,12 +226,20 @@ export const startSea = (canvas: HTMLCanvasElement) => {
     renderer.render(world, camera);
   };
 
-  let raf = 0, prev = performance.now(), visible = false;
+  let raf = 0, prev = performance.now(), visible = false, frames = 0, spent = 0;
   const step = (now: number) => {
     raf = requestAnimationFrame(step);
-    const dt = Math.min(0.05, (now - prev) / 1000);
+    const gap = now - prev;
+    const dt = Math.min(0.05, gap / 1000);
     prev = now;
-    if (visible && !document.hidden) frame(dt);
+    if (!visible || document.hidden) return;
+    frame(still ? dt * 0.6 : dt); // gentler for people who ask for less motion
+    // a computer that cannot keep up gets the lighter sea instead
+    if (gap < 500) {
+      frames++;
+      if (frames > 8) spent += gap;
+      if (frames === 48 && spent / 40 > 70) giveUp();
+    }
   };
   const repaint = (force = false) => {
     layout(force);
@@ -255,13 +260,14 @@ export const startSea = (canvas: HTMLCanvasElement) => {
     if (visible) layout();
   });
   seen.observe(canvas);
-  if (!still) raf = requestAnimationFrame(step);
+  raf = requestAnimationFrame(step);
 
   return () => {
     cancelAnimationFrame(raf);
     window.clearInterval(recheck);
     resize.disconnect();
     seen.disconnect();
+    canvas.removeEventListener("webglcontextlost", lost);
     renderer.dispose();
   };
 };

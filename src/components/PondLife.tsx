@@ -58,27 +58,42 @@ const PondLife = () => {
     };
 
     // ---- what the fish swims under ----
-    let frames: Frame[] = [], words: Frame[] = [];
-    let solid: Box[] = [], text: Box[] = [];
+    let frames: Frame[] = [], words: Frame[] = [], sections: Frame[] = [];
+    let solid: Box[] = [], text: Box[] = [], plain: Box[] = [];
     let scanAt = 0;
     const scan = (now: number) => {
       if (now - scanAt > 900) {
         scanAt = now;
         const found = collectFrames(document.getElementById("root")!);
         frames = found.frames;
+        sections = found.plain;
         words = found.words.map((el) => ({ el, radius: 6 }));
       }
       solid = onScreen(frames, W, H);
       text = onScreen(words, W, H);
+      plain = onScreen(sections, W, H);
     };
 
     // ---- the fish ----
-    const fish = { x: -80, y: H * 0.55, heading: 0, speed: 60, swim: 0, turn: 0, alpha: 1, depth: 0 };
+    const fish = { x: -80, y: H * 0.86, heading: 0, spin: 0, speed: 60, swim: 0, turn: 0, alpha: 1, depth: 0 };
     let goal = { x: W * 0.85, y: H * 0.6 };
     let nextGoal = 0, hiddenUntil = 0, fleeUntil = 0, lastScroll = window.scrollY, lastMoved = performance.now();
     let seaSince = 0, nextRipple = 0, nextShake = 0;
     const ripples: { x: number; y: number; born: number }[] = [];
     const length = () => Math.max(50, Math.min(96, W * 0.055));
+    // at the top of a page the fish calls by every so often, low down, so it is noticed
+    let visitAt = performance.now() + 1500, visitUntil = 0;
+    const visit = (now: number) => {
+      const fromLeft = fish.x < W / 2;
+      if (fish.x < -40 || fish.x > W + 40 || fish.y < 0 || fish.y > H) {
+        fish.x = fromLeft ? -length() * 0.6 : W + length() * 0.6;
+        fish.y = H * 0.88;
+        fish.heading = fromLeft ? 0 : Math.PI;
+      }
+      goal = { x: fromLeft ? W * 0.93 : W * 0.07, y: H * (0.82 + Math.random() * 0.1) };
+      visitUntil = nextGoal = now + 7000;
+      visitAt = now + 15000 + Math.random() * 7000;
+    };
 
     const pickGoal = (now: number) => {
       const calm = now - lastMoved > 2500; // reading: keep to open water near the edges
@@ -160,6 +175,7 @@ const PondLife = () => {
       window.__fishSide = fish.x < W / 2 ? "left" : "right";
 
       scan(now);
+      if (now > visitAt && window.scrollY < H * 0.6 && now > hiddenUntil) visit(now);
       if (now > nextGoal) pickGoal(now);
       const dx = goal.x - fish.x, dy = goal.y - fish.y;
       const dist = Math.hypot(dx, dy);
@@ -167,7 +183,9 @@ const PondLife = () => {
       diff = Math.atan2(Math.sin(diff), Math.cos(diff));
       const fleeing = now < fleeUntil;
       const turnRate = Math.max(-1, Math.min(1, diff)) * (fleeing ? 7 : 1.9);
-      fish.heading += turnRate * dt;
+      // eased, so a change of direction is a curve and never a snap
+      fish.spin += (turnRate - fish.spin) * Math.min(1, dt * (fleeing ? 12 : 3.2));
+      fish.heading += fish.spin * dt;
       const calm = now - lastMoved > 2500;
       const want = fleeing ? 620 : Math.min(calm ? 110 : 210, (calm ? 20 : 34) + dist * 0.4);
       fish.speed += (want - fish.speed) * dt * 2.2;
@@ -217,6 +235,9 @@ const PondLife = () => {
         alpha: Math.max(0, fish.alpha) * (1 - fish.depth * 0.55) * (reading ? 0.6 : 0.93),
       });
       passUnder(ctx, text, 0.55);
+      // mostly under plain sections too; once in a while it is allowed faintly across them
+      const roaming = now % 24000 > 17000 || now < visitUntil;
+      passUnder(ctx, plain, roaming ? 0.35 : 1);
       passUnder(ctx, solid, 1);
     };
 

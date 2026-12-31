@@ -26,16 +26,20 @@ export const collectFrames = (root: Element) => {
   const page = getComputedStyle(document.body).backgroundColor;
   const frames: Frame[] = [];
   const words: Element[] = [];
+  const plain: Frame[] = []; // whole sections of one colour, which the fish may cross now and then
   const walk = (el: Element) => {
     if (el.tagName === "FOOTER" || el.hasAttribute("data-navbar")) return; // the footer is open sea
     const s = getComputedStyle(el);
     if (s.display === "none" || s.visibility === "hidden") return;
+    if (s.pointerEvents === "none") return; // glows and other decoration are just light on the water
     const solid =
       SOLID_TAGS.test(el.tagName) ||
-      s.backgroundImage !== "none" ||
+      s.backgroundImage.includes("url(") ||
       (alphaOf(s.backgroundColor) > 0.04 && s.backgroundColor !== page) ||
       (parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 && alphaOf(s.borderTopColor) > 0.04);
-    if (solid) {
+    if (solid && el.tagName === "SECTION" && !s.backgroundImage.includes("url(")) {
+      plain.push({ el, radius: 0 });
+    } else if (solid) {
       frames.push({ el, radius: parseFloat(s.borderTopLeftRadius) || 0 });
       return;
     }
@@ -43,7 +47,7 @@ export const collectFrames = (root: Element) => {
     for (const child of el.children) walk(child);
   };
   for (const child of root.children) walk(child);
-  return { frames, words };
+  return { frames, words, plain };
 };
 
 /** Boxes of the given elements that are on screen. */

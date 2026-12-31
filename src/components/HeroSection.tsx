@@ -6,8 +6,7 @@ import { ArrowRight, AudioLines, Download, PenTool, Search, Sparkle, Zap } from 
 import ResumeButton from "./ResumeButton";
 import Typewriter from "./Typewriter";
 import { cn } from "@/lib/utils";
-import { OUTLINE } from "@/data/outline";
-import cutout from "@/assets/joseph-cutout.webp";
+import Caricature from "./Caricature";
 import coverDijos from "@/assets/cover-dijos.png";
 import coverVibed from "@/assets/cover-vibed.png";
 import coverShooty from "@/assets/cover-shooty.png";
@@ -76,8 +75,7 @@ const HeroSection = () => {
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const pointer = { x: useSpring(px, { stiffness: 50, damping: 18 }), y: useSpring(py, { stiffness: 50, damping: 18 }) };
-  const headX = useTransform(pointer.x, (v) => v * 7);
-  const headY = useTransform(pointer.y, (v) => v * 4);
+  const headX = useTransform(pointer.x, (v) => v * 5);
 
   const workCard = (
     <SideCard to="/work" turn="-rotate-6" top={<span className="flex h-9 w-9 items-center justify-center rounded-full bg-muted"><AudioLines size={17} /></span>} title="Turn ideas into products." note="Research, design and ship." />
@@ -127,8 +125,8 @@ const HeroSection = () => {
           </span>
           !
         </motion.h1>
-        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl md:text-[1.75rem] 2xl:max-w-4xl 2xl:text-4xl" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          A product designer with an engineering mindset, turning complex ideas into
+        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl lg:max-w-none lg:text-[1.5rem] xl:text-[1.625rem] 2xl:text-[1.75rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <span className="lg:whitespace-nowrap">A product designer with an engineering mindset, turning complex ideas into</span>
           {/* its own line, so nothing below jumps while it types */}
           <span className="mt-1 block min-h-[1.4em] whitespace-nowrap font-semibold text-warm">
             <Typewriter phrases={PHRASES} />
@@ -151,46 +149,42 @@ const HeroSection = () => {
         </motion.div>
       </div>
 
-      {/* Stage: portrait with cards wrapped around it */}
-      <div className="relative mt-4 lg:-mt-2">
-        {/* Desktop side cards, joined to the portrait by hairlines */}
-        <svg aria-hidden="true" viewBox="0 0 1000 500" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full text-foreground/20 lg:block">
-          {["M135 150 C 150 290, 250 330, 345 320", "M865 190 C 850 320, 760 340, 665 330"].map((d) => (
-            <path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" className="hero-thread" />
-          ))}
-        </svg>
-        <Float pointer={pointer} depth={16} delay={0.5} className="left-[3%] top-[2%] z-20 hidden w-44 lg:block xl:left-[7%] xl:w-52">{workCard}</Float>
-        <Float pointer={pointer} depth={20} delay={0.65} className="right-[3%] top-[12%] z-20 hidden w-44 lg:block xl:right-[7%] xl:w-52">{voicesCard}</Float>
-        <div className="absolute bottom-16 left-[3%] z-20 hidden lg:block xl:left-[6%]">{proof}</div>
-        <div className="absolute bottom-16 right-[3%] z-20 hidden lg:block xl:right-[6%]">{note}</div>
+      {/* Phones: the three skills sit in their own row, clear of the figure */}
+      <div className="relative z-20 mt-6 flex flex-wrap justify-center gap-2 sm:hidden">
+        <Orbit to="/work" icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={0} />
+        <Orbit to="/work" icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={0} />
+        <Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={0} />
+      </div>
 
-        <div className="relative mx-auto aspect-[1080/1100] w-full max-w-[40rem] lg:max-w-[38rem] 2xl:max-w-[44rem]">
-          {/* Work tiles behind the head */}
-          <Float pointer={pointer} depth={-10} delay={0.6} className="left-[1%] top-[40%] w-[24%]"><div style={{ transform: "perspective(500px) rotateY(34deg)" }}><Tile src={coverVibed} /></div></Float>
-          <Float pointer={pointer} depth={-14} delay={0.75} className="right-[9%] top-[12%] w-[22%]"><div style={{ transform: "perspective(500px) rotateY(-32deg)" }}><Tile src={coverDijos} /></div></Float>
-          <Float pointer={pointer} depth={-8} delay={0.9} className="right-[3%] top-[62%] w-[26%]"><div style={{ transform: "perspective(500px) rotateY(-36deg)" }}><Tile src={coverShooty} /></div></Float>
+      {/* Stage: the figure has a column to itself, so nothing can ever touch it */}
+      <div className="relative mx-auto mt-8 grid max-w-[84rem] grid-cols-1 justify-items-center gap-x-8 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:mt-6 lg:gap-x-12">
+        <div className="relative hidden w-full flex-col items-end justify-around gap-8 py-6 sm:flex lg:items-center">
+          <Float pointer={pointer} depth={8} delay={0.5} className="!static hidden w-44 lg:block xl:w-52">{workCard}</Float>
+          <Float pointer={pointer} depth={10} delay={0.8} className="!static"><Orbit to="/work" icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={14} /></Float>
+          <Float pointer={pointer} depth={-6} delay={0.6} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(30deg)" }}><Tile src={coverVibed} /></div></Float>
+          <Float pointer={pointer} depth={10} delay={1} className="!static"><Orbit to="/work" icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={8} /></Float>
+          <div className="hidden self-start lg:block">{proof}</div>
+        </div>
 
-          <motion.div className="absolute inset-0 z-10" style={{ x: headX, y: headY }} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.25 }}>
-            <div className="absolute inset-0">
-              <svg aria-hidden="true" viewBox="0 0 1080 1100" className="absolute inset-0 h-full w-full overflow-visible [mask-image:linear-gradient(to_bottom,#000_80%,transparent_97%)]">
-                <path d={OUTLINE} fill="none" stroke="hsl(215 25% 35% / 0.22)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-                <path d={OUTLINE} pathLength={1000} fill="none" stroke="hsl(207 75% 48% / 0.75)" strokeWidth="2.6" strokeLinecap="round" className="hero-trace" />
-              </svg>
-              <img src={cutout} alt="Joseph Sanyaolu" className="relative h-full w-full select-none object-contain [mask-image:linear-gradient(to_bottom,#000_82%,transparent),linear-gradient(to_right,transparent,#000_9%,#000_91%,transparent)] [mask-composite:intersect]" draggable={false} />
-            </div>
-          </motion.div>
+        <motion.div className="w-[min(68vw,17rem)] md:w-[20rem] lg:w-[23rem] xl:w-[25rem] 2xl:w-[29rem]" style={{ x: headX }} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.25 }}>
+          <Caricature />
+        </motion.div>
 
-          <Float pointer={pointer} depth={22} delay={0.8} className="left-[2%] top-[14%] z-20"><Orbit to="/work" icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={24} /></Float>
-          <Float pointer={pointer} depth={28} delay={1} className="left-[4%] top-[70%] z-20"><Orbit to="/work" icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={14} /></Float>
-          <Float pointer={pointer} depth={24} delay={1.15} className="right-[0%] top-[42%] z-20"><Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={-24} /></Float>
+        <div className="relative hidden w-full flex-col items-start justify-around gap-8 py-6 sm:flex lg:items-center">
+          <Float pointer={pointer} depth={8} delay={0.65} className="!static hidden w-44 lg:block xl:w-52">{voicesCard}</Float>
+          <Float pointer={pointer} depth={-8} delay={0.75} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverDijos} /></div></Float>
+          <Float pointer={pointer} depth={10} delay={1.15} className="!static"><Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={-12} /></Float>
+          <Float pointer={pointer} depth={-6} delay={0.9} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverShooty} /></div></Float>
+          <div className="hidden self-end lg:block">{note}</div>
         </div>
       </div>
 
-      {/* Phones and tablets: the side details sit under the portrait */}
-      <div className="relative z-20 -mt-2 pb-10 lg:hidden">
+      {/* Phones and tablets: the two cards stay close under the figure */}
+      <div className="relative z-20 mt-0 pb-10 lg:hidden">
         <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 sm:gap-6">{workCard}{voicesCard}</div>
         <div className="mx-auto mt-8 flex max-w-xl items-end justify-between gap-4">{proof}{note}</div>
       </div>
+      <div className="hidden pb-10 lg:block" />
     </section>
   );
 };

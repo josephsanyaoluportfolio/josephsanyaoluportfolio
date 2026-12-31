@@ -28,7 +28,7 @@ const Footer = () => (
     </div>
     <p className="relative mx-auto mt-10 max-w-6xl px-6 font-sans text-xs text-muted-foreground">Joseph Sanyaolu · Senior Product / UX Designer</p>
     {/* open water for the name and the canoe */}
-    <div aria-hidden="true" className="h-[clamp(13rem,42vw,46rem)]" />
+    <div aria-hidden="true" data-open-water className="h-[clamp(13rem,42vw,46rem)] lg:h-[clamp(14rem,calc(100svh-19rem),32vw)]" />
   </footer>
 );
 

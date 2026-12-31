@@ -59,7 +59,7 @@ const toolGroups = [
   },
   {
     label: "AI & Engineering",
-    items: ["Claude", "ChatGPT", "Cursor", "VSCode", "GitHub", "Supabase", "Vercel", "Expo", "Javascript", "HTML", "CSS", "Prompt Engineer"],
+    items: ["Claude", "Cursor", "VSCode", "GitHub", "Supabase", "Vercel", "Expo", "Javascript", "HTML", "CSS", "Prompt Engineer"],
   },
 ];
 
