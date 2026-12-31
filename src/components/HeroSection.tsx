@@ -14,6 +14,7 @@ import ifeoluwa from "@/assets/voices/tolatrend.jpg";
 import kalil from "@/assets/voices/kalil.jpg";
 
 const PHRASES = ["Intuitive interfaces.", "Clear product direction.", "Working prototypes.", "Products that ship."];
+const LONGEST = PHRASES.reduce((a, b) => (b.length > a.length ? b : a));
 const FACES = [kalil, ifeoluwa, "/voices/voice-ifeoluwa.jpg", "/voices/voice-abiodun.jpg"];
 const card = "border border-white/70 bg-white/75 shadow-[0_18px_40px_-18px_rgba(20,30,50,0.28)] backdrop-blur-md";
 
@@ -125,15 +126,18 @@ const HeroSection = () => {
           </span>
           !
         </motion.h1>
-        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl lg:max-w-none lg:text-[1.5rem] xl:text-[1.625rem] 2xl:text-[1.75rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <span className="lg:whitespace-nowrap">A product designer with an engineering mindset, turning complex ideas into</span>
-          {/* its own line, so nothing below jumps while it types */}
-          <span className="mt-1 block min-h-[1.4em] whitespace-nowrap font-semibold text-warm">
-            <Typewriter phrases={PHRASES} />
+        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl lg:max-w-none lg:text-[1.375rem] xl:text-[1.5rem] 2xl:text-[1.625rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <span className="lg:block">A product designer with an engineering mindset,{" "}</span>
+          <span className="lg:whitespace-nowrap">turning complex ideas into</span>
+          {/* phones and tablets: its own line; desktop: carries on the second line. Both keep their place while it types */}
+          <span className="mt-1 block min-h-[1.4em] whitespace-nowrap font-semibold text-warm lg:ml-[0.3em] lg:mt-0 lg:inline-grid lg:min-h-0 lg:text-left">
+            {/* holds room for the longest phrase */}
+            <span aria-hidden="true" className="invisible hidden [grid-area:1/1] lg:block">{LONGEST}|</span>
+            <span className="[grid-area:1/1]"><Typewriter phrases={PHRASES} /></span>
           </span>
         </motion.p>
         <span aria-hidden="true" className="mt-5 block h-px w-28 bg-gradient-to-r from-transparent via-foreground/20 to-transparent sm:w-40" />
-        <motion.p className="mt-5 max-w-xl text-balance font-sans text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:max-w-2xl 2xl:text-lg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+        <motion.p className="mt-5 max-w-xl text-balance font-sans text-sm leading-relaxed text-muted-foreground sm:text-base lg:max-w-[44rem] 2xl:max-w-[50rem] 2xl:text-lg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           I help founders, CEOs and brands build impactful digital products, improve experiences, automate workflows and grow through design, AI and technology.
         </motion.p>
         <motion.div className="mt-6 flex flex-wrap items-center justify-center gap-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
