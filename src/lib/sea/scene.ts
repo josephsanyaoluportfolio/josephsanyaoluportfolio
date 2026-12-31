@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { createCanoe } from "./canoe";
-import { boatLane, measureReach } from "./reach";
+import { measureReach } from "./reach";
 import { fragmentShader, vertexShader } from "./water";
 
 const NAME = "Joseph";
@@ -13,11 +13,6 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
   renderer.debug.onShaderError = () => window.setTimeout(giveUp);
-  const lost = (e: Event) => {
-    e.preventDefault();
-    giveUp();
-  };
-  canvas.addEventListener("webglcontextlost", lost);
 
   let W = 1, H = 1, dpr = 1, above = 80, fontSize = 100, nameTop = 0;
 
@@ -112,7 +107,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     fontSize = (100 * (W - Math.max(20, W * 0.05))) / c.measureText(NAME).width;
     c.font = font(fontSize);
     const total = c.measureText(NAME).width;
-    const baseline = H - fontSize * 0.26;
+    const baseline = H - fontSize * 0.3;
     nameTop = baseline - fontSize * 0.75;
     let x = (W - total) / 2;
     c.fillStyle = "#000";
@@ -154,17 +149,13 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
 
   // ---- the journey ----
   const boat = { x: 0, dir: 1, started: false };
-  let lane = 0;
   let clock = 0, lastCycle = 0;
   const boatLength = () => Math.max(150, Math.min(540, W * 0.24));
-  let boatL = 150;
-  const boatY = (x: number) => lane + Math.sin((x / W) * Math.PI * 2.2) * Math.min(fontSize * 0.09, boatL * 0.1);
+  const boatY = (x: number) => nameTop + fontSize * 0.34 + Math.sin((x / W) * Math.PI * 2.2) * fontSize * 0.09;
 
   const frame = (dt: number) => {
     clock += dt;
-    const L = (boatL = boatLength());
-    const wanted = boatLane(canvas, nameTop + fontSize * 0.34, L);
-    lane = boat.started ? lane + (wanted - lane) * Math.min(1, dt * 2.5) : wanted;
+    const L = boatLength();
     if (!boat.started) {
       boat.dir = window.__fishSide === "right" ? -1 : 1;
       boat.x = boat.dir === 1 ? -L * 0.1 : W + L * 0.1; // just at the edge, so he is seen straight away
@@ -224,22 +215,16 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     renderer.render(water, flat);
     renderer.clearDepth();
     renderer.render(world, camera);
+    canvas.dataset.canoe = `${boat.x},${y},${L}`; // so the goldfish can keep clear of him
   };
 
-  let raf = 0, prev = performance.now(), visible = false, frames = 0, spent = 0;
+  let raf = 0, prev = performance.now(), visible = false;
   const step = (now: number) => {
     raf = requestAnimationFrame(step);
-    const gap = now - prev;
-    const dt = Math.min(0.05, gap / 1000);
+    const dt = Math.min(0.05, (now - prev) / 1000);
     prev = now;
     if (!visible || document.hidden) return;
     frame(still ? dt * 0.6 : dt); // gentler for people who ask for less motion
-    // a computer that cannot keep up gets the lighter sea instead
-    if (gap < 500) {
-      frames++;
-      if (frames > 8) spent += gap;
-      if (frames === 48 && spent / 40 > 70) giveUp();
-    }
   };
   const repaint = (force = false) => {
     layout(force);
@@ -267,7 +252,6 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     window.clearInterval(recheck);
     resize.disconnect();
     seen.disconnect();
-    canvas.removeEventListener("webglcontextlost", lost);
     renderer.dispose();
   };
 };

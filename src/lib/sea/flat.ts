@@ -1,7 +1,7 @@
 import waterUrl from "@/assets/sea/water.webp";
 import shoreUrl from "@/assets/sea/shore.webp";
 import canoeUrl from "@/assets/sea/canoe.webp";
-import { boatLane, measureReach } from "./reach";
+import { measureReach } from "./reach";
 
 // The same sea and paddler for computers that cannot run the 3D one: drawn from snapshots of it.
 
@@ -74,7 +74,7 @@ export const startFlatSea = (canvas: HTMLCanvasElement) => {
   let tile: HTMLCanvasElement | undefined, surf: HTMLCanvasElement | undefined;
   const rings: { x: number; y: number; age: number; size: number }[] = [];
   const boat = { x: 0, dir: 1, started: false };
-  let clock = 2.1, lastCycle = 0, lane = 0, boatL = 150;
+  let clock = 2.1, lastCycle = 0;
 
   const drawName = () => {
     name.width = Math.ceil(W);
@@ -179,10 +179,8 @@ export const startFlatSea = (canvas: HTMLCanvasElement) => {
     ctx.globalAlpha = 1;
 
     // the paddler
-    const L = (boatL = Math.max(150, Math.min(540, W * 0.24)));
-    const wanted = boatLane(canvas, nameTop + fontSize * 0.34, L);
-    lane = boat.started ? lane + (wanted - lane) * Math.min(1, dt * 2.5) : wanted;
-    const boatY = (x: number) => lane + Math.sin((x / W) * Math.PI * 2.2) * Math.min(fontSize * 0.09, boatL * 0.1);
+    const L = Math.max(150, Math.min(540, W * 0.24));
+    const boatY = (x: number) => nameTop + fontSize * 0.34 + Math.sin((x / W) * Math.PI * 2.2) * fontSize * 0.09;
     if (!boat.started) {
       boat.dir = window.__fishSide === "right" ? -1 : 1;
       boat.x = boat.dir === 1 ? -L * 0.1 : W + L * 0.1;
@@ -194,6 +192,7 @@ export const startFlatSea = (canvas: HTMLCanvasElement) => {
     boat.x += boat.dir * Math.max(48, W * 0.06) * (cycle < 0.6 ? 1.25 : 0.65) * dt;
     if (boat.dir === 1 ? boat.x > W + L * 0.8 : boat.x < -L * 0.8) boat.dir *= -1;
     const y = boatY(boat.x);
+    canvas.dataset.canoe = `${boat.x},${y},${L}`;
     if (cycle < lastCycle) rings.push({ x: boat.x + boat.dir * L * 0.18, y: y + (side ? 1 : -1) * L * 0.16, age: 0, size: L * 0.2 });
     lastCycle = cycle;
 

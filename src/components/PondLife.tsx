@@ -62,7 +62,7 @@ const PondLife = () => {
     let solid: Box[] = [], text: Box[] = [], plain: Box[] = [];
     let scanAt = 0;
     const scan = (now: number) => {
-      if (now - scanAt > 900) {
+      if (!scanAt || (now - scanAt > 2000 && now - lastMoved > 250) || now - scanAt > 8000) {
         scanAt = now;
         const found = collectFrames(document.getElementById("root")!);
         frames = found.frames;
@@ -74,23 +74,48 @@ const PondLife = () => {
       plain = onScreen(sections, W, H);
     };
 
+    // ---- places it keeps right away from: the canoe, and Joseph's caricature ----
+    const length = () => Math.max(50, Math.min(96, W * 0.055));
+    let keep: Box[] = [];
+    const keepClear = () => {
+      keep = [];
+      const gap = length() * 0.8;
+      const sea = document.getElementById("sea");
+      const canoe = sea?.dataset.canoe?.split(",").map(Number);
+      if (sea && canoe) {
+        const r = sea.getBoundingClientRect();
+        const [x, y, L] = canoe;
+        keep.push({ x: r.left + x - L * 0.65 - gap, y: r.top + y - L * 0.45 - gap, w: L * 1.3 + gap * 2, h: L * 0.9 + gap * 2, r: gap });
+      }
+      const me = document.querySelector("[data-caricature]")?.getBoundingClientRect();
+      if (me && me.bottom > -gap && me.top < H) {
+        // phones and tablets: nothing at all from just below the feet upwards
+        if (W < 1024) keep.push({ x: 0, y: -H, w: W, h: H + me.bottom + 12, r: 0 });
+        else keep.push({ x: me.left - gap, y: me.top - gap, w: me.width + gap * 2, h: me.height + gap * 1.5, r: gap });
+      }
+    };
+
     // ---- the fish ----
     const fish = { x: -80, y: H * 0.86, heading: 0, spin: 0, speed: 60, swim: 0, turn: 0, alpha: 1, depth: 0 };
     let goal = { x: W * 0.85, y: H * 0.6 };
     let nextGoal = 0, hiddenUntil = 0, fleeUntil = 0, lastScroll = window.scrollY, lastMoved = performance.now();
-    let seaSince = 0, nextRipple = 0, nextShake = 0;
+    let seaSince = 0, nextRipple = 0, nextShake = 0, carried = 0, veil = 1;
     const ripples: { x: number; y: number; born: number }[] = [];
-    const length = () => Math.max(50, Math.min(96, W * 0.055));
     // at the top of a page the fish calls by every so often, low down, so it is noticed
     let visitAt = performance.now() + 1500, visitUntil = 0;
     const visit = (now: number) => {
+      // where it can swim on the first screen: on phones, only below the caricature's feet
+      const me = document.querySelector("[data-caricature]")?.getBoundingClientRect();
+      const floor = me && W < 1024 ? (me.bottom + 12 + length() * 0.5) / H : 0;
+      if (floor > 0.95) return void (visitAt = now + 1000); // no room yet; try again after a scroll
+      const low = Math.max(floor, 0.82);
       const fromLeft = fish.x < W / 2;
       if (fish.x < -40 || fish.x > W + 40 || fish.y < 0 || fish.y > H) {
         fish.x = fromLeft ? -length() * 0.6 : W + length() * 0.6;
-        fish.y = H * 0.88;
+        fish.y = H * Math.max(low, 0.88);
         fish.heading = fromLeft ? 0 : Math.PI;
       }
-      goal = { x: fromLeft ? W * 0.93 : W * 0.07, y: H * (0.82 + Math.random() * 0.1) };
+      goal = { x: fromLeft ? W * 0.93 : W * 0.07, y: H * (low + Math.random() * Math.max(0, 0.95 - low)) };
       visitUntil = nextGoal = now + 7000;
       visitAt = now + 15000 + Math.random() * 7000;
     };
@@ -103,7 +128,7 @@ const PondLife = () => {
         const side = Math.random() < 0.5 ? 0 : 1;
         const x = margin ? W * (side ? 1 - Math.random() * 0.18 : Math.random() * 0.18) : W * (0.04 + Math.random() * 0.92);
         const y = H * (0.16 + Math.random() * 0.76);
-        if (inside(solid, x, y, 30) || (tries < 30 && inside(text, x, y, 24))) continue;
+        if (inside(keep, x, y) || inside(solid, x, y, 30) || (tries < 30 && inside(text, x, y, 24))) continue;
         pick = { x, y };
         break;
       }
@@ -116,13 +141,11 @@ const PondLife = () => {
       const dy = window.scrollY - lastScroll;
       lastScroll = window.scrollY;
       lastMoved = performance.now();
-      // carried by the water, then swims after the reader
-      fish.y -= Math.max(-70, Math.min(70, dy * 0.45));
-      goal = { x: goal.x, y: dy < 0 ? H * 0.2 : H * 0.78 };
-      nextGoal = lastMoved + 1400;
+      // nudged by the water, but it stays on screen and carries on swimming
+      carried = Math.max(-90, Math.min(90, carried - dy * 0.18));
     };
 
-    const onPointer = (e: PointerEvent) => {
+    const onPointer = (e: MouseEvent) => {
       lastMoved = performance.now();
       if (lastMoved < hiddenUntil) return;
       if (Math.hypot(e.clientX - fish.x, e.clientY - fish.y) > length() * 0.75) return;
@@ -175,8 +198,9 @@ const PondLife = () => {
       window.__fishSide = fish.x < W / 2 ? "left" : "right";
 
       scan(now);
+      keepClear();
       if (now > visitAt && window.scrollY < H * 0.6 && now > hiddenUntil) visit(now);
-      if (now > nextGoal) pickGoal(now);
+      if (now > nextGoal || Math.hypot(goal.x - fish.x, goal.y - fish.y) < 40 || (inside(keep, goal.x, goal.y) && !inside(keep, fish.x, fish.y))) pickGoal(now);
       const dx = goal.x - fish.x, dy = goal.y - fish.y;
       const dist = Math.hypot(dx, dy);
       let diff = Math.atan2(dy, dx) - fish.heading;
@@ -187,10 +211,35 @@ const PondLife = () => {
       fish.spin += (turnRate - fish.spin) * Math.min(1, dt * (fleeing ? 12 : 3.2));
       fish.heading += fish.spin * dt;
       const calm = now - lastMoved > 2500;
-      const want = fleeing ? 620 : Math.min(calm ? 110 : 210, (calm ? 20 : 34) + dist * 0.4);
+      // while the page is moving it keeps up a steady stroke, so it never seems stuck
+      const want = fleeing ? 620 : Math.min(calm ? 110 : 210, (calm ? 34 : 95) + dist * 0.4);
       fish.speed += (want - fish.speed) * dt * 2.2;
       fish.x += Math.cos(fish.heading) * fish.speed * dt;
       fish.y += Math.sin(fish.heading) * fish.speed * dt;
+      const drift = carried * Math.min(1, dt * 6);
+      carried -= drift;
+      fish.y += drift;
+      // never dragged far out of sight, so there is nothing to catch up on
+      if (now > hiddenUntil) {
+        fish.x = Math.max(-120, Math.min(W + 120, fish.x));
+        fish.y = Math.max(-60, Math.min(H + 60, fish.y));
+      }
+      // near the canoe or the caricature it slips under, and surfaces somewhere else
+      const near = inside(keep, fish.x, fish.y, length() * 0.3);
+      veil += ((near ? 0 : 1) - veil) * Math.min(1, dt * (near ? 9 : 2));
+      if (near && veil < 0.05 && now > hiddenUntil) {
+        for (let tries = 0; tries < 30; tries++) {
+          const x = Math.random() < 0.5 ? -length() * 0.6 : W + length() * 0.6;
+          const y = H * (0.08 + Math.random() * 0.86);
+          if (inside(keep, x, y, length())) continue;
+          fish.x = x;
+          fish.y = y;
+          fish.heading = x < 0 ? 0 : Math.PI;
+          fish.spin = 0;
+          pickGoal(now);
+          break;
+        }
+      }
       fish.swim += dt * (4.5 + fish.speed * 0.045);
       fish.turn += (-diff * 0.55 - fish.turn) * dt * 4;
       fish.turn = Math.max(-1, Math.min(1, fish.turn));
@@ -232,27 +281,28 @@ const PondLife = () => {
         x: fish.x, y: fish.y, heading: fish.heading,
         length: length() * (1 - fish.depth * 0.35),
         swim: fish.swim, turn: fish.turn,
-        alpha: Math.max(0, fish.alpha) * (1 - fish.depth * 0.55) * (reading ? 0.6 : 0.93),
+        alpha: Math.max(0, fish.alpha) * veil * (1 - fish.depth * 0.55) * (reading ? 0.6 : 0.93),
       });
       passUnder(ctx, text, 0.55);
       // mostly under plain sections too; once in a while it is allowed faintly across them
       const roaming = now % 24000 > 17000 || now < visitUntil;
       passUnder(ctx, plain, roaming ? 0.35 : 1);
       passUnder(ctx, solid, 1);
+      passUnder(ctx, keep, 1);
     };
 
     window.addEventListener("resize", size);
     if (still) drawLight(0);
     else {
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("pointerdown", onPointer, { passive: true });
+      window.addEventListener("click", onPointer, { passive: true });
       frame = requestAnimationFrame(step);
     }
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", size);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("click", onPointer);
     };
   }, []);
 

@@ -11,17 +11,3 @@ export const measureReach = (canvas: HTMLElement) => {
   });
   return Math.round(Math.max(56, Math.min(360, top - lowest - 4)));
 };
-
-/**
- * Where the canoe should paddle, in canvas pixels: in the open water below the links, and as far up
- * as needed to stay on screen, so he is there as soon as the reader reaches the footer.
- */
-export const boatLane = (canvas: HTMLElement, preferred: number, length: number) => {
-  const water = canvas.parentElement?.querySelector("[data-open-water]")?.getBoundingClientRect();
-  if (!water) return preferred;
-  const top = canvas.getBoundingClientRect().top;
-  const highest = water.top - top + length * 0.16;
-  const lowest = water.bottom - top - length * 0.2;
-  const onScreen = window.innerHeight - top - length * 0.2;
-  return Math.max(highest, Math.min(preferred, lowest, onScreen));
-};
