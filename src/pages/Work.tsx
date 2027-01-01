@@ -12,12 +12,17 @@ import coverVibed from "@/assets/cover-vibed.png";
 import coverShooty from "@/assets/cover-shooty.png";
 import coverDijos from "@/assets/cover-dijos.png";
 import coverEmozioni from "@/assets/cover-emozioni.png";
+import coverJooi from "@/assets/jooi/cover.webp";
+import { useSearchParams } from "react-router-dom";
+import { categories, type CategoryId } from "@/data/portfolio";
+import { CategoryChips, CategoryResults, PipelineGrid } from "@/components/WorkFilters";
 import { SectionDoodle } from "@/components/Doodles";
 import MoreUIProjects from "@/components/MoreUIProjects";
 import MonkeyPostCard from "@/components/MonkeyPostCard";
 import AmbientBackground from "@/components/AmbientBackground";
 
 const projectCovers: Record<string, string> = {
+  "jooi-ai": coverJooi,
   "paytal-fintech": coverPaytal,
   "vibed-eu": coverVibed,
   "shooty-referral": coverShooty,
@@ -29,7 +34,7 @@ type Project = ReturnType<typeof getAllProjects>[number];
 
 const cardTag = (p: Project) => (p.slug === "vibed-eu" ? "Socio-Tech" : p.category);
 
-/* ---------------- Numbered index: 01..05, hover previews, click-to-jump ---------------- */
+/* ---------------- Numbered index: 01..06, hover previews, click-to-jump ---------------- */
 const WorkIndex = ({ projects }: { projects: Project[] }) => {
   const [hovered, setHovered] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
@@ -189,6 +194,9 @@ const PinnedProject = ({ project, index }: { project: Project; index: number }) 
 
 const Work = () => {
   const allProjects = getAllProjects();
+  const [params, setParams] = useSearchParams();
+  const active = categories.find((c) => c.id === params.get("category"))?.id ?? "all";
+  const choose = (id: string) => setParams(id === "all" ? {} : { category: id }, { replace: true });
 
   return (
     <main>
@@ -219,11 +227,17 @@ const Work = () => {
               <h1 className="font-serif text-4xl md:text-5xl font-semibold text-foreground mt-3 mb-4">
                 Selected Projects
               </h1>
-              <p className="text-muted-foreground font-sans mb-14 max-w-xl">
+              <p className="text-muted-foreground font-sans mb-6 max-w-xl">
                 A collection of product design work spanning fintech, e-commerce, edtech, and social impact.
               </p>
+              <CategoryChips active={active} onChoose={choose} />
             </motion.div>
 
+            {active !== "all" && (
+              <CategoryResults category={active as CategoryId} covers={projectCovers} />
+            )}
+            {active === "all" && (
+              <>
             {/* Numbered index */}
             <WorkIndex projects={allProjects} />
 
@@ -233,16 +247,24 @@ const Work = () => {
                 <PinnedProject key={project.slug} project={project} index={i} />
               ))}
             </div>
+              </>
+            )}
           </div>
 
+          {active === "all" && (
+            <>
           {/* Monkey Post PWA - gallery card (not a case study) */}
           <MonkeyPostCard />
 
           {/* More UI explorations - horizontal auto-scroll */}
           <MoreUIProjects />
+            </>
+          )}
         </div>
       </div>
 
+      {active === "all" && (
+        <>
       {/* Neutral chapter break onward */}
       <div className="border-t border-border">
         <div className="max-w-6xl mx-auto px-6 py-20">
@@ -251,6 +273,15 @@ const Work = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {additionalWork.map((work, i) => <LiveWorkCard key={work.slug} work={work} index={i} />)}
           </div>
+        </div>
+      </div>
+
+      {/* Upcoming and NDA-protected work */}
+      <div className="border-t border-border">
+        <div className="max-w-6xl mx-auto px-6 py-20">
+          <SectionLabel>In the Pipeline</SectionLabel>
+          <h2 className="font-serif text-3xl font-semibold text-foreground mt-3 mb-8">Upcoming and Protected Work</h2>
+          <PipelineGrid />
         </div>
       </div>
 
@@ -283,6 +314,8 @@ const Work = () => {
           </motion.div>
         </div>
       </div>
+        </>
+      )}
     </main>
   );
 };

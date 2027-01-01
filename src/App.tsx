@@ -11,6 +11,7 @@ import Index from "./pages/Index";
 import Work from "./pages/Work";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
+import JooiCaseStudy from "./pages/JooiCaseStudy";
 import Contact from "./pages/Contact";
 import GraphicDesign from "./pages/GraphicDesign";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -39,6 +40,7 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/work" element={<Work />} />
+              <Route path="/work/jooi-ai" element={<JooiCaseStudy />} />
               <Route path="/work/:slug" element={<ProjectDetail />} />
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />

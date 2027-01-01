@@ -29,6 +29,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "jooi-ai",
+    title: "Jooi AI",
+    category: "AI & Automation • SaaS",
+    description: "An AI-powered dental receptionist that answers everyday enquiries, hands over to a person when needed and moves from chat to call.",
+    featured: false,
+    role: "Product Designer & Builder",
+    timeline: "Independent project",
+    tags: ["Web App (Responsive)", "AI", "Automation"],
+    // The full story lives on its own page (JooiCaseStudy)
+    overview: "",
+    problemGoal: "",
+    roleDetail: "",
+    researchInsights: [],
+    designExploration: "",
+    finalSolution: "",
+    keyDecisions: [],
+    outcomeReflection: "",
+    improveNext: [],
+  },
+  {
     slug: "vibed-eu",
     title: "Vibed EU",
     category: "Mobile App - Web App (Responsive) Social - Matching",
