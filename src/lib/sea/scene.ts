@@ -14,7 +14,9 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
   renderer.autoClear = false;
   renderer.debug.onShaderError = () => window.setTimeout(giveUp);
 
-  let W = 1, H = 1, dpr = 1, above = 80, fontSize = 100, nameTop = 0;
+  // The scene is composed for a phone. Wider screens show that very picture enlarged: W and H are
+  // its size in the phone's own units, and `zoom` is how much it is magnified on screen.
+  let W = 1, H = 1, dpr = 1, zoom = 1, cssW = 0, cssH = 0, above = 80, fontSize = 100, nameTop = 0;
 
   // ---- water ----
   const nameCanvas = document.createElement("canvas");
@@ -28,12 +30,11 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     uSize: { value: new THREE.Vector2(1, 1) },
     uDpr: { value: 1 },
     uAbove: { value: 80 },
+    uZoom: { value: 1 },
     uName: { value: nameTexture },
     uLetters: { value: letters },
     uRings: { value: rings },
     uBoat: { value: new THREE.Vector4(-999, -999, 1, 100) },
-    uScale: { value: 1 },
-    uNameScale: { value: 1 },
   };
   const water = new THREE.Scene();
   water.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, transparent: true, blending: THREE.NoBlending, depthWrite: false })));
@@ -101,9 +102,11 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
 
   // ---- layout ----
   const drawName = () => {
-    nameCanvas.width = Math.ceil(W);
-    nameCanvas.height = Math.ceil(H);
+    const sharp = Math.min(dpr, 4096 / Math.max(W, H)); // drawn at screen sharpness
+    nameCanvas.width = Math.ceil(W * sharp);
+    nameCanvas.height = Math.ceil(H * sharp);
     const c = nameCanvas.getContext("2d")!;
+    c.scale(nameCanvas.width / W, nameCanvas.height / H);
     const font = (px: number) => `700 ${px}px 'Playfair Display', Georgia, serif`;
     c.font = font(100);
     fontSize = (100 * (W - Math.max(20, W * 0.05))) / c.measureText(NAME).width;
@@ -131,13 +134,17 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
       canvas.style.height = `calc(100% + ${above}px)`;
     }
     const r = canvas.getBoundingClientRect();
-    if (!force && Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
-    W = Math.max(1, r.width);
-    H = Math.max(1, r.height);
+    if (!force && Math.abs(r.width - cssW) < 1 && Math.abs(r.height - cssH) < 1) return;
+    cssW = Math.max(1, r.width);
+    cssH = Math.max(1, r.height);
+    zoom = cssW <= 480 ? 1 : cssW / 390;
+    W = cssW / zoom;
+    H = cssH / zoom;
     // never ask a graphics chip for more than about 1.3 million pixels of water
-    dpr = Math.min(window.devicePixelRatio || 1, 1.6, Math.max(0.75, Math.sqrt(1.3e6 / (W * H))));
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(W, H, false);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.6, Math.max(0.75, Math.sqrt(1.3e6 / (cssW * cssH))));
+    dpr = ratio * zoom; // screen pixels for each of the scene's units
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(cssW, cssH, false);
     camera.left = 0;
     camera.right = W;
     camera.top = H;
@@ -146,24 +153,15 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     uniforms.uSize.value.set(W, H);
     uniforms.uDpr.value = dpr;
     uniforms.uAbove.value = above;
+    uniforms.uZoom.value = zoom;
     drawName();
-    const open = canvas.parentElement!.querySelector("[data-open-water]");
-    if (open) room = (lane() - fontSize * 0.04 - (open.getBoundingClientRect().top - canvas.getBoundingClientRect().top)) / 0.3;
   };
 
   // ---- the journey ----
   const boat = { x: 0, dir: 1, started: false };
   let clock = 0, lastCycle = 0;
-  // On a phone the canoe is large beside the name, so it really troubles the letters. Tablets and
-  // desktops show that same picture enlarged: canoe, pace, wake and the shaking of the name.
-  const PHONE_BOAT = 150, PHONE_NAME = 118;
-  let room = 1e4; // longest canoe that stays below the footer's words
-  const boatLength = () => Math.max(PHONE_BOAT, Math.min(W < 640 ? W * 0.24 : Math.min(560, W * 0.3, room), 560));
-  const boatScale = () => (W < 640 ? 1 : boatLength() / PHONE_BOAT);
-  const nameScale = () => (W < 640 ? 1 : Math.max(1, fontSize / PHONE_NAME));
-  // wider screens paddle lower across the letters, clear of the words above
-  const lane = () => nameTop + fontSize * (W < 640 ? 0.34 : 0.55);
-  const boatY = (x: number) => lane() + Math.sin((x / W) * Math.PI * 2.2) * fontSize * (W < 640 ? 0.09 : 0.04);
+  const boatLength = () => Math.max(150, Math.min(540, W * 0.24));
+  const boatY = (x: number) => nameTop + fontSize * 0.34 + Math.sin((x / W) * Math.PI * 2.2) * fontSize * 0.09;
 
   const frame = (dt: number) => {
     clock += dt;
@@ -176,7 +174,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     const stroke = clock * 2.1;
     const cycle = (stroke / (Math.PI * 2)) % 1;
     const side = Math.floor(stroke / (Math.PI * 2) / 3) % 2 ? -1 : 1; // changes side every third stroke
-    boat.x += boat.dir * 48 * boatScale() * (cycle < 0.6 ? 1.25 : 0.65) * dt;
+    boat.x += boat.dir * Math.max(48, W * 0.06) * (cycle < 0.6 ? 1.25 : 0.65) * dt;
     if (boat.dir === 1 ? boat.x > W + L * 0.8 : boat.x < -L * 0.8) boat.dir *= -1;
     const y = boatY(boat.x);
     const heading = Math.atan((boatY(boat.x + 4) - boatY(boat.x - 4)) / 8) * boat.dir;
@@ -190,8 +188,6 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     shadow.scale.setScalar(L);
     shadow.rotation.z = -heading * boat.dir;
     uniforms.uBoat.value.set(boat.x, y, boat.dir, L);
-    uniforms.uScale.value = boatScale();
-    uniforms.uNameScale.value = nameScale();
 
     // blade position back on screen
     tilt.updateMatrixWorld(true);
@@ -220,7 +216,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
 
     // letters shake as he reaches them, one after another, then settle
     for (const l of letters) {
-      if (Math.abs(boat.x - (l.x + l.y) / 2) < (l.y - l.x) / 2 + (W < 640 ? L * 0.14 : fontSize * 0.18)) l.z = Math.min(1, l.z + dt * 3.2);
+      if (Math.abs(boat.x - (l.x + l.y) / 2) < (l.y - l.x) / 2 + L * 0.14) l.z = Math.min(1, l.z + dt * 3.2);
       l.z *= Math.exp(-dt * 1.15);
     }
 
@@ -229,7 +225,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     renderer.render(water, flat);
     renderer.clearDepth();
     renderer.render(world, camera);
-    canvas.dataset.canoe = `${boat.x},${y},${L}`; // so the goldfish can keep clear of him
+    canvas.dataset.canoe = `${boat.x * zoom},${y * zoom},${L * zoom}`; // so the goldfish can keep clear of him
   };
 
   let raf = 0, prev = performance.now(), visible = false;

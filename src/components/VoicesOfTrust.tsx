@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Play, Quote } from "lucide-react";
+import { Play, Quote } from "lucide-react";
 import SectionLabel from "@/components/SectionLabel";
 import { voices, type Voice } from "@/data/voices";
 
@@ -66,13 +66,7 @@ const VoiceCard = ({ voice, index }: { voice: Voice; index: number }) => {
           </div>
         )}
         <div className="mt-auto">
-          {voice.profile ? (
-            <a href={voice.profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-serif text-lg font-semibold text-foreground underline-offset-4 transition-colors hover:text-link hover:underline">
-              {voice.name} <ArrowUpRight size={15} className="text-warm" />
-            </a>
-          ) : (
-            <p className="font-serif text-lg font-semibold text-foreground">{voice.name}</p>
-          )}
+          <p className="font-serif text-lg font-semibold text-foreground">{voice.name}</p>
           <p className="mt-1 font-sans text-xs leading-relaxed text-muted-foreground">{voice.role}</p>
           {voice.together && <p className="mt-2 inline-block rounded-full border border-border px-2.5 py-1 font-sans text-[11px] text-muted-foreground">Worked together: {voice.together}</p>}
         </div>
