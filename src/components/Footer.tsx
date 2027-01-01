@@ -5,7 +5,7 @@ import LagosClock from "@/components/LagosClock";
 import ResumeButton from "@/components/ResumeButton";
 import { MAILTO, onEmailClick } from "@/lib/email";
 
-const link = "group inline-flex w-fit items-center gap-1 font-sans text-sm text-muted-foreground transition-colors hover:text-foreground";
+const link = "group inline-flex w-fit items-center gap-1 font-sans text-sm text-muted-foreground transition-colors hover:text-link";
 const Arrow = () => <ArrowUpRight size={13} className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" />;
 
 const Footer = () => (

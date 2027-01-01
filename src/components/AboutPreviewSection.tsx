@@ -27,7 +27,7 @@ const AboutPreviewSection = () => {
         <SectionLabel>About Me</SectionLabel>
 
         <p className="font-sans text-lg md:text-xl font-semibold text-foreground mt-6 mb-4 leading-relaxed max-w-3xl">
-          Designing products since 2020, with a graphic design background from 2013 and an engineering mindset, I think{" "}
+          Designing products since 2020, with a graphic design background from 2016 and an engineering mindset, I think{" "}
           <span className="text-highlight">beyond design</span>, understanding the business side of products, identifying gaps, uncovering opportunities, and crafting{" "}
           <span className="thin-underline">thoughtful digital experiences</span> that drive meaningful outcomes for both users and businesses.
         </p>
@@ -49,7 +49,7 @@ const AboutPreviewSection = () => {
 
         <Link
           to="/about"
-          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent hover:gap-3 transition-all font-sans"
+          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-link hover:gap-3 transition-all font-sans"
         >
           Learn More About Me <ArrowRight size={14} />
         </Link>

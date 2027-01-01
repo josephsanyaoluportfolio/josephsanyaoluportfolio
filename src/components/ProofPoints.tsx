@@ -43,7 +43,7 @@ const proofNumbers = [
     decimals: 0,
     static: true,
     label: "Designing products since",
-    annotation: "graphic design since 2013",
+    annotation: "graphic design since 2016",
   },
   {
     value: 1.6,

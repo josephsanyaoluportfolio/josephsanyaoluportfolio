@@ -73,7 +73,7 @@ const FeaturedWorkSection = () => {
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <span className="text-3xl font-serif text-muted-foreground group-hover:text-accent transition-colors">
+                      <span className="text-3xl font-serif text-muted-foreground group-hover:text-link transition-colors">
                         {project.title.charAt(0)}
                       </span>
                     )}
@@ -86,7 +86,7 @@ const FeaturedWorkSection = () => {
                       {project.slug === "vibed-eu" ? "Socio-Tech" : project.category}
                     </Badge>
                     <h3 className={cn(
-                      "font-serif font-semibold text-card-foreground mb-2 transition-colors group-hover:text-accent",
+                      "font-serif font-semibold text-card-foreground mb-2 transition-colors group-hover:text-link",
                       isLead ? "text-2xl md:text-3xl" : "text-xl"
                     )}>
                       {project.title}
@@ -94,7 +94,7 @@ const FeaturedWorkSection = () => {
                     <p className="text-sm text-muted-foreground font-sans leading-relaxed mb-4">
                       {project.description}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-accent group-hover:gap-2 transition-all font-sans">
+                    <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-link group-hover:gap-2 transition-all font-sans">
                       View Case Study <ArrowRight size={14} />
                     </span>
                   </div>
@@ -108,7 +108,7 @@ const FeaturedWorkSection = () => {
       <div className="mt-12 text-center">
         <Link
           to="/work"
-          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent hover:gap-3 transition-all font-sans"
+          className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-link hover:gap-3 transition-all font-sans"
         >
           View More Projects <ArrowRight size={14} />
         </Link>

@@ -199,7 +199,7 @@ const MoreUIProjects = () => {
               />
             </div>
             <div className="p-4">
-              <h3 className="font-serif text-lg text-card-foreground group-hover:text-accent transition-colors">
+              <h3 className="font-serif text-lg text-card-foreground group-hover:text-link transition-colors">
                 {p.title}
               </h3>
               <p className="text-xs text-muted-foreground font-sans mt-1 leading-relaxed">

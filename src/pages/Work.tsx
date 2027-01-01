@@ -97,12 +97,12 @@ const WorkIndex = ({ projects }: { projects: Project[] }) => {
             <span className="font-serif text-sm text-warm flex-shrink-0 pt-1.5">
               {String(i + 1).padStart(2, "0")}
             </span>
-              <span className="font-serif text-2xl md:text-4xl font-semibold text-foreground group-hover:text-accent transition-colors duration-200 leading-tight">
+              <span className="font-serif text-2xl md:text-4xl font-semibold text-foreground group-hover:text-link transition-colors duration-200 leading-tight">
               {project.title}
             </span>
             <span className="ml-auto flex items-center gap-3 sm:gap-5 flex-shrink-0">
               <span className="hidden sm:inline text-xs text-muted-foreground font-sans">{cardTag(project)}</span>
-              <span className="text-muted-foreground group-hover:text-accent group-hover:translate-x-1 transition-all duration-200">
+              <span className="text-muted-foreground group-hover:text-link group-hover:translate-x-1 transition-all duration-200">
                 <ArrowRight size={18} />
               </span>
             </span>
@@ -171,14 +171,14 @@ const PinnedProject = ({ project, index }: { project: Project; index: number }) 
           <Badge variant="secondary" className="font-sans text-xs rounded-full">{cardTag(project)}</Badge>
         </div>
         <h2 className="font-serif text-3xl md:text-4xl font-semibold text-foreground mb-4 leading-tight">
-          <Link to={`/work/${project.slug}`} className="hover:text-accent transition-colors">
+          <Link to={`/work/${project.slug}`} className="hover:text-link transition-colors">
             {project.title}
           </Link>
         </h2>
         <p className="text-muted-foreground font-sans leading-relaxed mb-6">{project.description}</p>
         <Link
           to={`/work/${project.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-accent hover:gap-3 transition-all font-sans"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground hover:text-link hover:gap-3 transition-all font-sans"
         >
           View Case Study <ArrowRight size={15} />
         </Link>

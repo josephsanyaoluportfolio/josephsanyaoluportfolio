@@ -60,7 +60,7 @@ const LiveWorkCard = ({ work, index }: { work: AdditionalWork; index: number }) 
             ))}
           </dl>
         )}
-        <span className="mt-auto inline-flex items-center gap-1 font-sans text-sm font-medium text-foreground transition-all group-hover:gap-2 group-hover:text-accent">
+        <span className="mt-auto inline-flex items-center gap-1 font-sans text-sm font-medium text-foreground transition-all group-hover:gap-2 group-hover:text-link">
           Visit live site <ExternalLink size={14} />
         </span>
       </div>

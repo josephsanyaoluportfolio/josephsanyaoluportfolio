@@ -92,7 +92,7 @@ const CaseStudyNav = ({ sections }: { sections: NavSection[] }) => {
                     type="button"
                     onClick={() => jump(s.id)}
                     aria-current={on ? "true" : undefined}
-                    className={`flex w-full items-baseline gap-3 py-1.5 pl-4 text-left font-sans text-[13px] transition-all duration-300 hover:translate-x-0.5 hover:text-foreground ${
+                    className={`flex w-full items-baseline gap-3 py-1.5 pl-4 text-left font-sans text-[13px] transition-all duration-300 hover:translate-x-0.5 hover:text-link ${
                       on ? "font-semibold text-foreground" : "text-muted-foreground"
                     }`}
                   >

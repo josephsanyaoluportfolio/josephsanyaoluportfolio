@@ -23,6 +23,7 @@
     --muted-foreground: 220 10% 45%;
 
     --accent: 220 80% 55%;
+    --link: 218 85% 30%; /* text hover */
     --accent-foreground: 0 0% 100%;
 
     /* Expressive editorial accents (new redesign system) */
@@ -73,6 +74,7 @@
     --muted-foreground: 220 10% 60%;
 
     --accent: 220 80% 55%;
+    --link: 218 85% 30%; /* text hover */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;

@@ -32,6 +32,8 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     uLetters: { value: letters },
     uRings: { value: rings },
     uBoat: { value: new THREE.Vector4(-999, -999, 1, 100) },
+    uScale: { value: 1 },
+    uNameScale: { value: 1 },
   };
   const water = new THREE.Scene();
   water.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, transparent: true, blending: THREE.NoBlending, depthWrite: false })));
@@ -145,13 +147,23 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     uniforms.uDpr.value = dpr;
     uniforms.uAbove.value = above;
     drawName();
+    const open = canvas.parentElement!.querySelector("[data-open-water]");
+    if (open) room = (lane() - fontSize * 0.04 - (open.getBoundingClientRect().top - canvas.getBoundingClientRect().top)) / 0.3;
   };
 
   // ---- the journey ----
   const boat = { x: 0, dir: 1, started: false };
   let clock = 0, lastCycle = 0;
-  const boatLength = () => Math.max(150, Math.min(540, W * 0.24));
-  const boatY = (x: number) => nameTop + fontSize * 0.34 + Math.sin((x / W) * Math.PI * 2.2) * fontSize * 0.09;
+  // On a phone the canoe is large beside the name, so it really troubles the letters. Tablets and
+  // desktops show that same picture enlarged: canoe, pace, wake and the shaking of the name.
+  const PHONE_BOAT = 150, PHONE_NAME = 118;
+  let room = 1e4; // longest canoe that stays below the footer's words
+  const boatLength = () => Math.max(PHONE_BOAT, Math.min(W < 640 ? W * 0.24 : Math.min(560, W * 0.3, room), 560));
+  const boatScale = () => (W < 640 ? 1 : boatLength() / PHONE_BOAT);
+  const nameScale = () => (W < 640 ? 1 : Math.max(1, fontSize / PHONE_NAME));
+  // wider screens paddle lower across the letters, clear of the words above
+  const lane = () => nameTop + fontSize * (W < 640 ? 0.34 : 0.55);
+  const boatY = (x: number) => lane() + Math.sin((x / W) * Math.PI * 2.2) * fontSize * (W < 640 ? 0.09 : 0.04);
 
   const frame = (dt: number) => {
     clock += dt;
@@ -164,7 +176,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     const stroke = clock * 2.1;
     const cycle = (stroke / (Math.PI * 2)) % 1;
     const side = Math.floor(stroke / (Math.PI * 2) / 3) % 2 ? -1 : 1; // changes side every third stroke
-    boat.x += boat.dir * Math.max(48, W * 0.06) * (cycle < 0.6 ? 1.25 : 0.65) * dt;
+    boat.x += boat.dir * 48 * boatScale() * (cycle < 0.6 ? 1.25 : 0.65) * dt;
     if (boat.dir === 1 ? boat.x > W + L * 0.8 : boat.x < -L * 0.8) boat.dir *= -1;
     const y = boatY(boat.x);
     const heading = Math.atan((boatY(boat.x + 4) - boatY(boat.x - 4)) / 8) * boat.dir;
@@ -178,6 +190,8 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     shadow.scale.setScalar(L);
     shadow.rotation.z = -heading * boat.dir;
     uniforms.uBoat.value.set(boat.x, y, boat.dir, L);
+    uniforms.uScale.value = boatScale();
+    uniforms.uNameScale.value = nameScale();
 
     // blade position back on screen
     tilt.updateMatrixWorld(true);
@@ -206,7 +220,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
 
     // letters shake as he reaches them, one after another, then settle
     for (const l of letters) {
-      if (Math.abs(boat.x - (l.x + l.y) / 2) < (l.y - l.x) / 2 + L * 0.14) l.z = Math.min(1, l.z + dt * 3.2);
+      if (Math.abs(boat.x - (l.x + l.y) / 2) < (l.y - l.x) / 2 + (W < 640 ? L * 0.14 : fontSize * 0.18)) l.z = Math.min(1, l.z + dt * 3.2);
       l.z *= Math.exp(-dt * 1.15);
     }
 

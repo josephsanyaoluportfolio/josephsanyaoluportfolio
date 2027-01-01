@@ -67,7 +67,7 @@ const VoiceCard = ({ voice, index }: { voice: Voice; index: number }) => {
         )}
         <div className="mt-auto">
           {voice.profile ? (
-            <a href={voice.profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-serif text-lg font-semibold text-foreground underline-offset-4 hover:underline">
+            <a href={voice.profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-serif text-lg font-semibold text-foreground underline-offset-4 transition-colors hover:text-link hover:underline">
               {voice.name} <ArrowUpRight size={15} className="text-warm" />
             </a>
           ) : (

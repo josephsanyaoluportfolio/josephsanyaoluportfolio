@@ -94,7 +94,7 @@ const Navbar = () => {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-foreground",
+                  "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-link",
                   isActive(link.to)
                     ? "bg-muted/80 text-foreground"
                     : "text-muted-foreground"
@@ -122,7 +122,7 @@ const Navbar = () => {
                 to={link.to}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-foreground",
+                  "block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted/70 hover:text-link",
                   isActive(link.to)
                     ? "bg-muted/80 text-foreground"
                     : "text-muted-foreground"

@@ -93,7 +93,7 @@ const Contact = () => {
                     </div>
                     <h3 className="font-serif text-lg font-semibold text-foreground mb-1">{card.title}</h3>
                     <p className="text-sm text-muted-foreground font-sans mb-3">{card.description}</p>
-                    <span className="text-sm text-accent font-sans group-hover:underline">{card.linkText}</span>
+                    <span className="text-sm text-accent font-sans transition-colors group-hover:text-link group-hover:underline">{card.linkText}</span>
                   </motion.a>
                 );
               })}

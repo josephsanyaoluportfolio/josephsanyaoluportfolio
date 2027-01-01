@@ -46,7 +46,7 @@ const MonkeyPostCard = () => {
             <Badge variant="secondary" className="mb-3 font-sans text-xs rounded-full">
               Progressive Web App
             </Badge>
-            <h3 className="font-serif text-xl font-semibold text-card-foreground mb-3 group-hover:text-accent transition-colors">
+            <h3 className="font-serif text-xl font-semibold text-card-foreground mb-3 group-hover:text-link transition-colors">
               Monkey Post PWA
             </h3>
             <div className="space-y-3 mb-4">
@@ -56,7 +56,7 @@ const MonkeyPostCard = () => {
                 </p>
               ))}
             </div>
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-accent group-hover:gap-2 transition-all font-sans">
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-foreground group-hover:text-link group-hover:gap-2 transition-all font-sans">
               View prototype <ArrowRight size={14} />
             </span>
           </div>

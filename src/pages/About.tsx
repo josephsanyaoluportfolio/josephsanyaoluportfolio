@@ -109,7 +109,7 @@ const About = () => {
             </p>
             <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-muted-foreground">
               I also have a background in Graphic Design, where I explore visual communication, branding, and creative direction.{" "}
-              <Link to="/graphic-design" className="group inline-flex items-center gap-1 py-1 text-lg font-semibold text-foreground underline decoration-warm decoration-2 underline-offset-4 transition-colors hover:text-warm">
+              <Link to="/graphic-design" className="group inline-flex items-center gap-1 py-1 text-lg font-semibold text-foreground underline decoration-warm decoration-2 underline-offset-4 transition-colors hover:text-link hover:decoration-link">
                 Explore my Graphic Design work <ArrowRight size={17} className="transition-transform group-hover:translate-x-1.5" />
               </Link>
             </p>

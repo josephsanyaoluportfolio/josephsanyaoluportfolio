@@ -16,6 +16,8 @@ export const fragmentShader = /* glsl */ `
   uniform vec4 uLetters[6];  // left, right, stir, unused
   uniform vec4 uRings[10];   // x, y, age, strength
   uniform vec4 uBoat;        // x, y, direction, length
+  uniform float uScale;      // size of the canoe and its wake, 1 on a phone
+  uniform float uNameScale;  // size of the name, 1 on a phone
 
   float hash(vec2 p) {
     p = fract(mod(p, 289.0) * vec2(0.3183099, 0.3678794));
@@ -103,16 +105,18 @@ export const fragmentShader = /* glsl */ `
     // ---- surface ----
     vec2 g = slope(p);
     float boatFoam = 0.0;
+    float k = uScale;
+    vec2 calm = g;             // the sea before the canoe disturbs it
 
     for (int i = 0; i < 10; i++) {
       vec4 r = uRings[i];
       if (r.w <= 0.0) continue;
       vec2 q = p - r.xy;
       float dist = length(q) + 0.001;
-      float front = dist - r.z * 70.0;
-      float env = exp(-front * front / 260.0) * r.w * exp(-r.z * 1.7);
-      g += q / dist * sin(front * 0.42) * env * 0.9;
-      boatFoam += exp(-dist * dist / 130.0) * r.w * exp(-r.z * 5.0);
+      float front = dist - r.z * 70.0 * k;
+      float env = exp(-front * front / (260.0 * k * k)) * r.w * exp(-r.z * 1.7);
+      g += q / dist * sin(front * 0.42 / k) * env * 0.9;
+      boatFoam += exp(-dist * dist / (130.0 * k * k)) * r.w * exp(-r.z * 5.0);
     }
 
     // wake: two arms spreading behind the stern, and churned water between
@@ -122,14 +126,14 @@ export const fragmentShader = /* glsl */ `
     if (behind > 0.0 && behind < len * 3.6) {
       float fade = 1.0 - behind / (len * 3.6);
       float arm = abs(abs(rel.y) - (len * 0.09 + behind * 0.24));
-      float crest = exp(-arm * arm / (60.0 + behind * 0.9)) * fade;
-      g.y += sign(rel.y) * sin(behind * 0.11 - t * 6.0) * crest * 0.55;
-      float churn = exp(-rel.y * rel.y / (len * len * 0.004 + behind * 2.0)) * fade * fade;
-      boatFoam += (crest * 0.5 + churn * 0.8) * smoothstep(0.35, 0.8, fbm(p / 9.0 + vec2(t * 0.4, 0.0)));
+      float crest = exp(-arm * arm / (60.0 * k * k + behind * k * 0.9)) * fade;
+      g.y += sign(rel.y) * sin(behind * 0.11 / k - t * 6.0) * crest * 0.55;
+      float churn = exp(-rel.y * rel.y / (len * len * 0.004 + behind * k * 2.0)) * fade * fade;
+      boatFoam += (crest * 0.5 + churn * 0.8) * smoothstep(0.35, 0.8, fbm(p / (9.0 * k) + vec2(t * 0.4, 0.0)));
     }
     // water breaking round the hull
     float hull = length(rel / vec2(len * 0.53, len * 0.13));
-    boatFoam += exp(-pow((hull - 1.0) * 7.0, 2.0)) * smoothstep(0.3, 0.75, fbm(p / 7.0 - vec2(t * uBoat.z * 1.4, 0.0))) * 0.9;
+    boatFoam += exp(-pow((hull - 1.0) * 7.0, 2.0)) * smoothstep(0.3, 0.75, fbm(p / (7.0 * k) - vec2(t * uBoat.z * 1.4, 0.0))) * 0.9;
 
     vec3 n = normalize(vec3(-g * 0.95, 1.0));
 
@@ -152,17 +156,19 @@ export const fragmentShader = /* glsl */ `
     col += web * 0.06 * (1.0 - smoothstep(20.0, 190.0, d)) * smoothstep(0.0, 14.0, d);
 
     // the name, seen through the moving surface
-    vec2 bend = g * 22.0;
+    // what bends the name: the ripples and the wake, enlarged along with everything else
+    float m = uNameScale;
+    vec2 bend = ((m > 1.001 ? slope(p / m) : calm) + (g - calm)) * 22.0 * m;
     for (int i = 0; i < 6; i++) {
       vec4 l = uLetters[i];
-      float within = smoothstep(l.x - 14.0, l.x + 6.0, p.x) * (1.0 - smoothstep(l.y - 6.0, l.y + 14.0, p.x));
+      float within = smoothstep(l.x - 14.0 * m, l.x + 6.0 * m, p.x) * (1.0 - smoothstep(l.y - 6.0 * m, l.y + 14.0 * m, p.x));
       if (within > 0.0 && l.z > 0.002) {
-        bend += within * l.z * vec2(sin(p.y * 0.055 + t * 8.0) + noised(p / 26.0 + t).y * 0.8, cos(p.x * 0.05 - t * 7.0)) * 17.0;
+        bend += within * l.z * vec2(sin(p.y * 0.055 / m + t * 8.0) + noised(p / (26.0 * m) + t).y * 0.8, cos(p.x * 0.05 / m - t * 7.0)) * 17.0 * m;
       }
     }
     vec2 nameUv = (p + bend) / uSize;
     float ink = texture2D(uName, vec2(nameUv.x, 1.0 - nameUv.y)).a;
-    float under = texture2D(uName, vec2(nameUv.x - 9.0 / uSize.x, 1.0 - nameUv.y + 14.0 / uSize.y)).a;
+    float under = texture2D(uName, vec2(nameUv.x - 9.0 * m / uSize.x, 1.0 - nameUv.y + 14.0 * m / uSize.y)).a;
     col = mix(col, vec3(0.50, 0.66, 0.79), under * 0.13);
     col = mix(col, vec3(0.27, 0.47, 0.64), ink * 0.43);
 

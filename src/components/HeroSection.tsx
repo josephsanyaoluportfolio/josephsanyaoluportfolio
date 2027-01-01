@@ -92,9 +92,12 @@ const HeroSection = () => {
     </div>
   );
   const note = (
-    <div className="text-right lg:text-left">
-      <Sparkle size={18} className="ml-auto fill-foreground text-foreground lg:ml-3" />
-      <p className="mt-2 font-sans text-xs text-muted-foreground sm:text-sm">Product design since 2020.<br />Lagos, working worldwide.</p>
+    <div className="text-right xl:text-left">
+      <Sparkle size={18} className="ml-auto fill-foreground text-foreground xl:ml-3" />
+      <p className="mt-2 font-sans text-[11px] text-muted-foreground min-[360px]:text-xs sm:text-sm">
+        <span className="block min-[360px]:whitespace-nowrap">Helping founders and brands build better products,</span>{" "}
+        <span className="block min-[360px]:whitespace-nowrap">automate workflows and grow through design and AI.</span>
+      </p>
     </div>
   );
 
@@ -126,7 +129,7 @@ const HeroSection = () => {
           </span>
           !
         </motion.h1>
-        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl lg:max-w-none lg:text-[1.375rem] xl:text-[1.5rem] 2xl:text-[1.625rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+        <motion.p className="mt-4 max-w-3xl text-balance font-sans text-lg leading-snug text-foreground/85 sm:text-2xl lg:max-w-none lg:text-[1.25rem] xl:text-[1.375rem] 2xl:text-[1.5rem]" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
           <span className="lg:block">A product designer with an engineering mindset,{" "}</span>
           <span className="lg:whitespace-nowrap">turning complex ideas into</span>
           {/* phones and tablets: its own line; desktop: carries on the second line. Both keep their place while it types */}
@@ -136,20 +139,11 @@ const HeroSection = () => {
             <span className="[grid-area:1/1]"><Typewriter phrases={PHRASES} /></span>
           </span>
         </motion.p>
-        <span aria-hidden="true" className="mt-5 block h-px w-28 bg-gradient-to-r from-transparent via-foreground/20 to-transparent sm:w-40" />
-        <motion.p className="mt-5 max-w-xl text-balance font-sans text-sm leading-relaxed text-muted-foreground sm:text-base lg:max-w-[44rem] 2xl:max-w-[50rem] 2xl:text-lg" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-          I help founders, CEOs and brands build impactful digital products, improve experiences, automate workflows and grow through design, AI and technology.
-        </motion.p>
         <motion.div className="mt-6 flex flex-wrap items-center justify-center gap-3" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
           <Link to="/contact" className="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 font-sans text-sm font-medium text-primary-foreground shadow-lg transition-all hover:-translate-y-0.5 hover:shadow-xl">
             Let&rsquo;s Work Together <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
           </Link>
-          <ResumeButton trigger={
-            <button type="button" className="group inline-flex h-12 items-center gap-2 rounded-full border border-border bg-white px-5 font-sans text-sm font-medium text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground"><Download size={12} /></span>
-              Download Resume
-            </button>
-          } />
+          <ResumeButton className="gap-2 font-sans" />
         </motion.div>
       </div>
 
@@ -179,16 +173,16 @@ const HeroSection = () => {
           <Float pointer={pointer} depth={-8} delay={0.75} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverDijos} /></div></Float>
           <Float pointer={pointer} depth={10} delay={1.15} className="!static"><Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={-12} /></Float>
           <Float pointer={pointer} depth={-6} delay={0.9} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverShooty} /></div></Float>
-          <div className="hidden self-end lg:block">{note}</div>
+          <div className="hidden self-end xl:block">{note}</div>
         </div>
       </div>
 
-      {/* Phones and tablets: the two cards stay close under the figure */}
-      <div className="relative z-20 mt-0 pb-10 lg:hidden">
-        <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 sm:gap-6">{workCard}{voicesCard}</div>
-        <div className="mx-auto mt-8 flex max-w-xl items-end justify-between gap-4">{proof}{note}</div>
+      {/* Phones and tablets: the two cards stay close under the figure. The closing note stays here until the side column is wide enough for its two lines. */}
+      <div className="relative z-20 mt-0 pb-10 xl:hidden">
+        <div className="mx-auto grid max-w-xl grid-cols-2 gap-3 sm:gap-6 lg:hidden">{workCard}{voicesCard}</div>
+        <div className="mx-auto mt-8 flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:mt-2 lg:max-w-[84rem] lg:justify-end"><div className="lg:hidden">{proof}</div><div className="self-end">{note}</div></div>
       </div>
-      <div className="hidden pb-10 lg:block" />
+      <div className="hidden pb-10 xl:block" />
     </section>
   );
 };

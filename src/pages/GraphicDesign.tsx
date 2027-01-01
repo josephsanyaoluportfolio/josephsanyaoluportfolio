@@ -26,7 +26,7 @@ const GraphicDesign = () => {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-14">
-      <Link to="/about" className="mb-8 flex w-fit items-center gap-2 font-sans text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={14} /> Back to About</Link>
+      <Link to="/about" className="mb-8 flex w-fit items-center gap-2 font-sans text-sm text-muted-foreground transition-colors hover:text-link"><ArrowLeft size={14} /> Back to About</Link>
       <SectionLabel>Visual work</SectionLabel>
       <h1 className="mt-3 font-serif text-4xl font-semibold text-foreground md:text-5xl">Graphic Design</h1>
       <p className="mb-10 mt-4 max-w-xl font-sans leading-relaxed text-muted-foreground">A selection of visual identities, creative designs, and graphic design work exploring different styles, ideas, and visual directions.</p>

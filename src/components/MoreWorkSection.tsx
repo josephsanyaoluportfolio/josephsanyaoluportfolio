@@ -23,7 +23,7 @@ const MoreWorkSection = () => {
         <div className="mt-12 text-center">
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent hover:gap-3 transition-all font-sans"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-link hover:gap-3 transition-all font-sans"
           >
             See More Work <ArrowRight size={14} />
           </Link>

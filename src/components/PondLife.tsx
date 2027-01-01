@@ -85,7 +85,7 @@ const PondLife = () => {
       if (sea && canoe) {
         const r = sea.getBoundingClientRect();
         const [x, y, L] = canoe;
-        keep.push({ x: r.left + x - L * 0.65 - gap, y: r.top + y - L * 0.45 - gap, w: L * 1.3 + gap * 2, h: L * 0.9 + gap * 2, r: gap });
+        keep.push({ x: r.left + x - L * 0.6 - gap, y: r.top + y - L * 0.36 - gap, w: L * 1.2 + gap * 2, h: L * 0.72 + gap * 2, r: gap });
       }
       const me = document.querySelector("[data-caricature]")?.getBoundingClientRect();
       if (me && me.bottom > -gap && me.top < H) {

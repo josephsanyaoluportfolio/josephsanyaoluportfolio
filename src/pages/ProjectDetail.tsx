@@ -176,7 +176,7 @@ const ProjectDetail = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors font-sans mb-8">
+          <Link to="/work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-link transition-colors font-sans mb-8">
             <ArrowLeft size={14} /> Back to Work
           </Link>
 
@@ -432,17 +432,17 @@ const ProjectDetail = () => {
       <div className="mx-auto max-w-4xl px-6">
         {/* Navigation between projects */}
         <div className="mt-16 pt-10 border-t border-border flex flex-col sm:flex-row justify-between gap-6 pb-20">
-          <Link to={`/work/${prevProject.slug}`} className="group flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors">
+          <Link to={`/work/${prevProject.slug}`} className="group flex items-center gap-3 text-muted-foreground hover:text-link transition-colors">
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             <div>
               <span className="text-xs uppercase tracking-wider font-sans">Previous</span>
-              <p className="font-serif text-lg text-foreground group-hover:text-accent transition-colors">{prevProject.title}</p>
+              <p className="font-serif text-lg text-foreground group-hover:text-link transition-colors">{prevProject.title}</p>
             </div>
           </Link>
-          <Link to={`/work/${nextProject.slug}`} className="group flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors text-right sm:ml-auto">
+          <Link to={`/work/${nextProject.slug}`} className="group flex items-center gap-3 text-muted-foreground hover:text-link transition-colors text-right sm:ml-auto">
             <div>
               <span className="text-xs uppercase tracking-wider font-sans">Next</span>
-              <p className="font-serif text-lg text-foreground group-hover:text-accent transition-colors">{nextProject.title}</p>
+              <p className="font-serif text-lg text-foreground group-hover:text-link transition-colors">{nextProject.title}</p>
             </div>
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </Link>

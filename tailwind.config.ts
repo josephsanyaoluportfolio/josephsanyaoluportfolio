@@ -39,6 +39,7 @@ export default {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+        link: "hsl(var(--link))",
         warm: {
           DEFAULT: "hsl(var(--accent-warm))",
           soft: "hsl(var(--accent-warm-soft))",
