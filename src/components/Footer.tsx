@@ -11,7 +11,7 @@ const Arrow = () => <ArrowUpRight size={13} className="opacity-0 transition-all 
 const Footer = () => (
   <footer className="relative z-[15] mt-14 w-full">
     <SeaScene />
-    <div className="relative mx-auto grid max-w-6xl gap-10 px-6 pt-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr]">
+    <div className="relative mx-auto grid max-w-6xl gap-10 px-6 pt-10 sm:grid-cols-2 sm:pt-[max(2.5rem,11vw)] lg:grid-cols-[1.6fr_1fr_1fr]">
       <div className="sm:col-span-2 lg:col-span-1"><LagosClock /></div>
       <nav aria-label="Footer navigation" className="flex flex-col gap-3">
         <Link to="/work" className={link}>Work <Arrow /></Link>

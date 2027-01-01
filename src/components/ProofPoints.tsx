@@ -78,11 +78,11 @@ const ProofPoints = () => {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground font-sans">
           Proof, not promises
         </p>
-        <p className="mt-5 max-w-3xl font-serif text-2xl font-semibold leading-snug text-foreground md:text-4xl">
+        <p className="mt-5 max-w-3xl font-serif text-2xl font-semibold leading-[1.6] text-foreground md:text-4xl md:leading-[1.6]">
           I design products that{" "}
           <span className="thin-underline font-bold">ship</span>,{" "}
           <span className="thin-underline font-bold">scale</span>, and{" "}
-          <span className="text-highlight">earn user trust</span> — measured by
+          <span className="text-highlight whitespace-nowrap">earn user trust</span> — measured by
           the outcomes they create.
         </p>
       </Reveal>

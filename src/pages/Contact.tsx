@@ -39,7 +39,7 @@ const contactCards = [
     ),
     title: "Twitter / X",
     description: "Follow me on X",
-    link: "https://x.com/Dreamwurld_ng",
+    link: "https://x.com/Jo_Sanyaolu",
     linkText: "Follow on X",
   },
 ];

@@ -30,7 +30,6 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     uSize: { value: new THREE.Vector2(1, 1) },
     uDpr: { value: 1 },
     uAbove: { value: 80 },
-    uZoom: { value: 1 },
     uName: { value: nameTexture },
     uLetters: { value: letters },
     uRings: { value: rings },
@@ -152,8 +151,7 @@ export const startSea = (canvas: HTMLCanvasElement, giveUp: () => void) => {
     camera.updateProjectionMatrix();
     uniforms.uSize.value.set(W, H);
     uniforms.uDpr.value = dpr;
-    uniforms.uAbove.value = above;
-    uniforms.uZoom.value = zoom;
+    uniforms.uAbove.value = above / zoom;
     drawName();
   };
 

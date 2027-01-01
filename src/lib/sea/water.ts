@@ -12,7 +12,6 @@ export const fragmentShader = /* glsl */ `
   uniform vec2 uSize;        // CSS px
   uniform float uDpr;
   uniform float uAbove;      // px of canvas reaching up over the page
-  uniform float uZoom;       // how much the canoe and name are enlarged over their phone size
   uniform sampler2D uName;
   uniform vec4 uLetters[6];  // left, right, stir, unused
   uniform vec4 uRings[10];   // x, y, age, strength
@@ -90,22 +89,20 @@ export const fragmentShader = /* glsl */ `
 
   void main() {
     vec2 p = vec2(gl_FragCoord.x / uDpr, uSize.y - gl_FragCoord.y / uDpr); // from top-left
-    vec2 s = p * uZoom;  // screen px: the sea itself keeps its own size on every screen
     float t = uTime;
 
     // ---- shoreline ----
-    float lag = noised(vec2(s.x / 420.0, 3.0)).x * 1.5;
+    float lag = noised(vec2(p.x / 420.0, 3.0)).x * 1.5;
     float run = runUp(t + lag);
     float low = uAbove + 26.0;
-    float wobble = (fbm(vec2(s.x / 130.0, t * 0.12)) - 0.47) * 34.0 + (fbm(vec2(s.x / 29.0, t * 0.4)) - 0.47) * 11.0;
+    float wobble = (fbm(vec2(p.x / 130.0, t * 0.12)) - 0.47) * 34.0 + (fbm(vec2(p.x / 29.0, t * 0.4)) - 0.47) * 11.0;
     float shore = max(3.0, mix(low, 9.0, run) + wobble);
-    float d = s.y - shore;                      // > 0 is under water
+    float d = p.y - shore;                      // > 0 is under water
     if (d < -70.0) { gl_FragColor = vec4(0.0); return; }
 
     // ---- surface ----
-    vec2 g = slope(s);
+    vec2 g = slope(p);
     float boatFoam = 0.0;
-    vec2 sea = g;               // before the canoe disturbs it
 
     for (int i = 0; i < 10; i++) {
       vec4 r = uRings[i];
@@ -137,12 +134,14 @@ export const fragmentShader = /* glsl */ `
     vec3 n = normalize(vec3(-g * 0.95, 1.0));
 
     // ---- colour: clear shallows over sand, deepening to a pale sky blue ----
-    float depth = clamp(d / 240.0, 0.0, 1.0);
+    // a wide screen shows a shorter stretch of sea than a phone, so the same colours are spread over it
+    float ds = clamp(uSize.y / 800.0, 0.25, 1.0);
+    float depth = clamp(d / (240.0 * ds), 0.0, 1.0);
     vec3 sand = vec3(0.945, 0.928, 0.890);
     vec3 shallow = vec3(0.855, 0.918, 0.925);
     vec3 deep = vec3(0.790, 0.882, 0.945);
     vec3 col = mix(mix(sand, shallow, smoothstep(0.0, 0.45, depth)), deep, smoothstep(0.3, 1.0, depth));
-    col = mix(col, vec3(0.855, 0.925, 0.972), smoothstep(240.0, 900.0, d));
+    col = mix(col, vec3(0.855, 0.925, 0.972), smoothstep(240.0 * ds, 900.0 * ds, d));
 
     // the water mirrors a pale sky: each ripple shows its lit side and its shaded side
     float facing = dot(n.xy, normalize(vec2(-0.25, -0.97)));
@@ -150,12 +149,12 @@ export const fragmentShader = /* glsl */ `
     col = mix(col, vec3(0.655, 0.785, 0.895), smoothstep(0.0, 0.24, -facing) * 0.6);
 
     // sunlight focused on the bed, only where it is shallow
-    vec2 cq = s / 46.0 + g * 1.6;
+    vec2 cq = p / 46.0 + g * 1.6;
     float web = pow(clamp(cells(cq), 0.0, 1.0), 3.0);
-    col += web * 0.06 * (1.0 - smoothstep(20.0, 190.0, d)) * smoothstep(0.0, 14.0, d);
+    col += web * 0.06 * (1.0 - smoothstep(20.0 * ds, 190.0 * ds, d)) * smoothstep(0.0, 14.0, d);
 
     // the name, seen through the moving surface
-    vec2 bend = ((uZoom > 1.001 ? slope(p) : sea) + (g - sea)) * 22.0;
+    vec2 bend = g * 22.0;
     for (int i = 0; i < 6; i++) {
       vec4 l = uLetters[i];
       float within = smoothstep(l.x - 14.0, l.x + 6.0, p.x) * (1.0 - smoothstep(l.y - 6.0, l.y + 14.0, p.x));
@@ -171,22 +170,22 @@ export const fragmentShader = /* glsl */ `
 
     // glitter
     vec3 h = normalize(vec3(-0.22, -0.42, 0.88));
-    float spec = pow(max(dot(n, h), 0.0), 220.0) * smoothstep(0.45, 0.8, noised(s / 5.0 + t * 1.3).x);
+    float spec = pow(max(dot(n, h), 0.0), 220.0) * smoothstep(0.45, 0.8, noised(p / 5.0 + t * 1.3).x);
     col += spec * 0.75 * smoothstep(4.0, 40.0, d);
 
     // ---- surf ----
-    float grain = fbm(s / 6.0 + vec2(0.0, -t * 0.6));
-    vec2 fq = s / 9.0 + vec2(fbm(s / 34.0 + t * 0.15), fbm(s / 34.0 - t * 0.12)) * 3.4;
-    float lace = smoothstep(0.38, 0.82, cells(fq)) * smoothstep(0.25, 0.7, fbm(s / 23.0 - t * 0.25));
+    float grain = fbm(p / 6.0 + vec2(0.0, -t * 0.6));
+    vec2 fq = p / 9.0 + vec2(fbm(p / 34.0 + t * 0.15), fbm(p / 34.0 - t * 0.12)) * 3.4;
+    float lace = smoothstep(0.38, 0.82, cells(fq)) * smoothstep(0.25, 0.7, fbm(p / 23.0 - t * 0.25));
     float lip = smoothstep(-1.0, 3.0, d) * (1.0 - smoothstep(5.0, 15.0 + grain * 22.0, d));
     float trail = (1.0 - smoothstep(10.0, 46.0 + run * 60.0, d)) * smoothstep(0.0, 6.0, d) * (lace + grain * 0.35);
     // the next wave rolling in from further out
     float c2 = fract((t + lag) / 7.5 + 0.55);
     float waveY = shore + mix(150.0, 14.0, c2) + wobble * 0.6;
-    float roll = exp(-pow((s.y - waveY) / 9.0, 2.0)) * sin(3.14159 * c2);
-    float rollShade = exp(-pow((s.y - waveY - 16.0) / 12.0, 2.0)) * sin(3.14159 * c2);
+    float roll = exp(-pow((p.y - waveY) / 9.0, 2.0)) * sin(3.14159 * c2);
+    float rollShade = exp(-pow((p.y - waveY - 16.0) / 12.0, 2.0)) * sin(3.14159 * c2);
     col = mix(col, vec3(0.62, 0.76, 0.86), rollShade * 0.3);
-    float foam = clamp(lip * (0.75 + grain * 0.6) + trail * 0.85 + roll * (0.3 + lace * 0.7) * smoothstep(0.25, 0.75, fbm(s / 55.0 + t * 0.1)) + boatFoam, 0.0, 1.0);
+    float foam = clamp(lip * (0.75 + grain * 0.6) + trail * 0.85 + roll * (0.3 + lace * 0.7) * smoothstep(0.25, 0.75, fbm(p / 55.0 + t * 0.1)) + boatFoam, 0.0, 1.0);
     // foam casts a soft shade on the water beneath it
     col = mix(col, vec3(0.58, 0.72, 0.82), exp(-pow((d - 20.0) / 9.0, 2.0)) * 0.22);
     col = mix(col, vec3(1.0), foam * (0.86 + grain * 0.25));
@@ -194,14 +193,14 @@ export const fragmentShader = /* glsl */ `
     float alpha = smoothstep(-1.2, 1.2, d) * mix(0.72, 1.0, smoothstep(0.0, 60.0, d));
     if (d < 1.2) {
       // wet sand left glistening where the last wave reached, and the shade under the foam edge
-      float wet = smoothstep(9.0 - 6.0, 18.0, s.y) * smoothstep(-64.0, -6.0, d) * (1.0 - run * 0.75);
+      float wet = smoothstep(9.0 - 6.0, 18.0, p.y) * smoothstep(-64.0, -6.0, d) * (1.0 - run * 0.75);
       float edge = smoothstep(-9.0, 0.0, d);
       vec3 sandWet = mix(vec3(0.74, 0.68, 0.58), vec3(0.52, 0.55, 0.57), edge);
       float sandA = max(wet * (0.22 + grain * 0.1), edge * 0.24);
       col = mix(sandWet, col, alpha);
       alpha = max(alpha, sandA);
     }
-    col += (hash(s + fract(t)) - 0.5) * 0.016;
+    col += (hash(p + fract(t)) - 0.5) * 0.016;
     gl_FragColor = vec4(col * alpha, alpha);
   }
 `;
