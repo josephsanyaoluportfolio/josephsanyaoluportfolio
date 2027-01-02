@@ -100,7 +100,7 @@ const JooiCaseStudy = () => {
                 </div>
               ))}
             </dl>
-            <ViewToggle label="Work project view" targetId="jooi-tldr" />
+            <ViewToggle oneLine label="Work project view" targetId="jooi-tldr" />
           </motion.div>
         </div>
 
