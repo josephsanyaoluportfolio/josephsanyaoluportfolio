@@ -259,9 +259,9 @@ const JooiCaseStudy = () => {
                   <ul className="space-y-3">
                     {J.testing.map((t) => (
                       <li key={t.scenario} className="rounded-2xl border border-border bg-card p-4 md:p-5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h3 className="font-serif text-base font-semibold text-foreground">{t.scenario}</h3>
-                          <span className={`rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold ${statusStyle[t.status]}`}>{t.status}</span>
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="min-w-0 font-serif text-[15px] leading-6 sm:text-base font-semibold text-foreground">{t.scenario}</h3>
+                          <span className={`shrink-0 whitespace-nowrap rounded-full px-2 py-1 font-sans text-[11px] font-semibold leading-4 sm:px-2.5 ${statusStyle[t.status]}`}>{t.status}</span>
                         </div>
                         <dl className="mt-2 grid gap-2 sm:grid-cols-2 sm:gap-4">
                           <div><dt className="font-sans text-[11px] font-semibold text-muted-foreground">Expected</dt><dd className="font-sans text-sm leading-relaxed text-foreground">{t.expected}</dd></div>

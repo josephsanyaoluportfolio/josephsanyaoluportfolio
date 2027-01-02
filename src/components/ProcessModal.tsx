@@ -8,15 +8,15 @@ export type Skill = "research" | "design" | "automate";
 
 const skills = {
   research: {
-    label: "Research", icon: Search, color: "#6b7a1e", title: "How I research",
+    label: "Research", icon: Search, color: "#6b7a1e", title: "Research methodology",
     steps: [["Start with the idea", "What problem, for whom"], ["Search and compare", "Similar products, reviews"], ["Ask questions", "Users and people close to them"], ["Brainstorm", "Write it all, then group it"], ["Find the pattern", "What keeps coming up"], ["Decide", "What to solve first"]],
   },
   design: {
-    label: "Design", icon: PenTool, color: "#5b45a8", title: "How I design",
-    steps: [["Define", "The goal and the user"], ["Map the flow", "Every step and dead end"], ["Sketch", "Quick, rough layouts"], ["Wireframe", "Structure in Figma"], ["Design and prototype", "Components, states, clicks"], ["Test and hand over", "Fix, then build"]],
+    label: "Design", icon: PenTool, color: "#5b45a8", title: "My design process",
+    steps: [["Define", "The problem, the goal and the users"], ["Map the flow", "IA, user flows, user journey and mapping"], ["Sketch / wireframe", "Quick rough layouts on paper or Figma"], ["Design and prototype", "Brand, design system, components, UI, clicks"], ["Test and hand over", "Fix, then build"], ["Track and record", "In some cases: manual QA, GA4, heatmaps"]],
   },
   automate: {
-    label: "Automate", icon: Zap, color: "#b4541b", title: "How I automate",
+    label: "Automate", icon: Zap, color: "#b4541b", title: "Automation workflow",
     steps: [["Spot the repeat", "A task done again and again"], ["Map it", "Trigger, steps, result"], ["Build the workflow", "For example in n8n"], ["Connect", "Data, AI and messages"], ["Plan for failure", "And when a person steps in"], ["Test and adjust", "Run it, watch it, improve"]],
   },
 } as const;
@@ -38,7 +38,7 @@ const ProcessModal = ({ skill, onDone }: { skill: Skill | null; onDone: () => vo
 
   return (
     <Dialog open={!!skill} onOpenChange={(open) => !open && toWork()}>
-      <DialogContent className="max-h-[96dvh] w-[calc(100%-1.5rem)] max-w-2xl gap-3 overflow-y-auto rounded-3xl p-4 sm:gap-4 sm:p-6">
+      <DialogContent className="max-h-[96dvh] w-[calc(100%-1.5rem)] max-w-lg gap-3 overflow-y-auto rounded-3xl p-4 sm:gap-4 sm:p-6 lg:max-w-[60rem]">
         <div role="group" aria-label="My process" className="mr-7 flex gap-1 sm:gap-1.5">
           {(Object.keys(skills) as Skill[]).map((key) => {
             const Icon = skills[key].icon;
@@ -52,19 +52,19 @@ const ProcessModal = ({ skill, onDone }: { skill: Skill | null; onDone: () => vo
         </div>
         <DialogTitle className="font-serif text-2xl font-semibold">{title}</DialogTitle>
         <DialogDescription className="sr-only">Six steps, in order.</DialogDescription>
-        <ol key={current} className="grid grid-cols-1 sm:grid-cols-3 sm:gap-x-6">
+        <ol key={current} className="grid grid-cols-1 lg:grid-cols-3 lg:gap-x-6">
           {steps.map(([name, note], i) => (
-            <motion.li key={name} className="relative pb-3.5 last:pb-0 sm:pb-6 sm:[&:nth-child(4)]:order-6 sm:[&:nth-child(5)]:order-5 sm:[&:nth-child(6)]:order-4 sm:[&:nth-child(n+4)]:pb-0 [@media(max-height:480px)]:pb-3.5" initial={still ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.25 }}>
-              <div className="flex h-full items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 sm:flex-col sm:items-start sm:gap-1 sm:py-3">
+            <motion.li key={name} className="relative pb-3.5 last:pb-0 lg:pb-6 lg:[&:nth-child(4)]:order-6 lg:[&:nth-child(5)]:order-5 lg:[&:nth-child(6)]:order-4 lg:[&:nth-child(n+4)]:pb-0 [@media(max-height:480px)]:pb-3.5" initial={still ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08, duration: 0.25 }}>
+              <div className="flex h-full items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 lg:flex-col lg:items-start lg:gap-1 lg:py-3">
                 <span className="font-mono text-[10px] font-semibold" style={{ color }}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="min-w-0">
-                  <span className="block font-sans text-[13px] font-semibold leading-tight text-foreground">{name}</span>
-                  <span className="block font-sans text-xs leading-snug text-muted-foreground [@media(max-height:480px)]:hidden">{note}</span>
+                  <span className="block whitespace-nowrap font-sans text-[13px] font-semibold leading-tight text-foreground">{name}</span>
+                  <span className="block whitespace-nowrap font-sans text-[clamp(9.5px,3.05vw,12px)] leading-snug text-muted-foreground [@media(max-height:480px)]:hidden">{note}</span>
                 </span>
               </div>
               {i < steps.length - 1 && (
                 // down on phones; on wider screens the path runs right, turns down, then runs back left
-                <svg aria-hidden="true" viewBox="0 0 14 14" width="14" height="14" style={{ color }} className={`absolute bottom-0 left-6 sm:bottom-auto ${i === 2 ? "sm:bottom-1 sm:left-auto sm:right-1/2" : i < 2 ? "sm:left-auto sm:-right-[19px] sm:top-1/2 sm:-translate-y-full sm:-rotate-90" : "sm:-left-[19px] sm:top-1/2 sm:-translate-y-1/2 sm:rotate-90"}`}>
+                <svg aria-hidden="true" viewBox="0 0 14 14" width="14" height="14" style={{ color }} className={`absolute bottom-0 left-6 lg:bottom-auto ${i === 2 ? "lg:bottom-1 lg:left-auto lg:right-1/2" : i < 2 ? "lg:left-auto lg:-right-[19px] lg:top-1/2 lg:-translate-y-full lg:-rotate-90" : "lg:-left-[19px] lg:top-1/2 lg:-translate-y-1/2 lg:rotate-90"}`}>
                   <motion.path d="M7 1 V12 M3 8.5 L7 12.5 L11 8.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" initial={still ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: i * 0.08 + 0.15, duration: 0.25 }} />
                 </svg>
               )}
