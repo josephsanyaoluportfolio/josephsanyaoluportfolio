@@ -74,7 +74,7 @@ const skills = [
 
 const journey = [
   "My journey into the digital world started with Graphic Design, where I developed an interest in creativity, visual communication and turning ideas into meaningful experiences. Over time, that interest grew beyond visuals and led me into Product Design in 2020, where I discovered a deeper passion for understanding people, solving problems and building digital products that make everyday experiences better.",
-  "I started my Product Design journey through self-learning, internships and hands-on projects, continuously developing my skills while gaining practical experience. As I worked with different teams, agencies, startups, entrepreneurs and businesses, I began to understand that great products go beyond good interfaces. They require research, product thinking, structured workflows, testing and a clear understanding of both user and business needs.",
+  "I started my Product Design journey through self-learning with YouTube videos, Udemy courses, internships, and hands-on projects, continuously developing my skills while gaining practical experience. As I worked with different teams, agencies, startups, entrepreneurs and businesses, I began to understand that great products go beyond good interfaces. They require research, product thinking, structured workflows, testing and a clear understanding of both user and business needs.",
   "Along the way, I expanded into QA Testing, learning to validate product experiences, identify issues and contribute to building and shipping reliable products. My curiosity about emerging technology then introduced me to AI Prompt Engineering and Vibe Coding, where I began exploring how AI could accelerate product development, prototyping and problem-solving. This eventually grew into AI Automation, allowing me to explore intelligent workflows, process optimisation and ways to help businesses reduce repetitive tasks and work more efficiently.",
   "Today, I bring these skills together to design digital experiences, build and improve products, test solutions and create smarter workflows. My work has contributed to products across different industries, reaching thousands of users and sellers, improving engagement and referral conversion, and supporting business growth, including a 32% increase in annual revenue, 62% improvement in referral conversion and 38% growth in user engagement across projects.",
   "I've continued investing in my growth through practical experience and professional certifications from organisations including IBM, Microsoft, Google, Cisco and HP LIFE.",
@@ -137,7 +137,6 @@ const About = () => {
           <div className="max-w-4xl mx-auto px-6 py-12">
             <motion.div {...fadeUp}>
               <SectionLabel>My Story</SectionLabel>
-              <h2 className="mb-4 mt-3 font-serif text-2xl font-semibold text-foreground md:text-3xl">My Journey</h2>
               {journey.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)} className="mt-4 max-w-2xl font-sans text-base leading-loose text-muted-foreground">{paragraph}</p>
               ))}
