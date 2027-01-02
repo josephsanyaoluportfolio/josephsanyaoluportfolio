@@ -7,6 +7,7 @@ import ResumeButton from "./ResumeButton";
 import Typewriter from "./Typewriter";
 import { cn } from "@/lib/utils";
 import Caricature from "./Caricature";
+import ProcessModal, { type Skill } from "./ProcessModal";
 import coverDijos from "@/assets/cover-dijos.png";
 import coverVibed from "@/assets/cover-vibed.png";
 import coverShooty from "@/assets/cover-shooty.png";
@@ -43,10 +44,12 @@ const Faces = ({ list, size }: { list: string[]; size: string }) => (
   </span>
 );
 
-/** Small glass label that wraps around the portrait and opens the matching work. */
-const Orbit = ({ to, icon: Icon, tint, title, note, turn }: { to: string; icon: typeof Search; tint: string; title: string; note: string; turn: number }) => (
-  <Link
-    to={to}
+/** Small glass label that wraps around the portrait and shows how I work. */
+const Orbit = ({ onPick, icon: Icon, tint, title, note, turn }: { onPick: (s: Skill) => void; icon: typeof Search; tint: string; title: string; note: string; turn: number }) => (
+  <button
+    type="button"
+    onClick={() => onPick(title.toLowerCase() as Skill)}
+    aria-haspopup="dialog"
     className={cn("flex items-center gap-2 rounded-xl px-2.5 py-2 transition-transform duration-300 hover:scale-110 sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3", card)}
     style={{ transform: `perspective(600px) rotateY(${turn}deg) rotate(${turn / -5}deg)` }}
   >
@@ -55,7 +58,7 @@ const Orbit = ({ to, icon: Icon, tint, title, note, turn }: { to: string; icon: 
       <span className="block font-sans text-xs font-medium text-foreground sm:text-sm">{title}</span>
       <span className="hidden font-sans text-[11px] text-muted-foreground sm:block">{note}</span>
     </span>
-  </Link>
+  </button>
 );
 
 const Tile = ({ src }: { src: string }) => (
@@ -72,6 +75,7 @@ const SideCard = ({ to, top, title, note, turn }: { to: string; top: React.React
 
 const HeroSection = () => {
   const ref = useRef<HTMLElement>(null);
+  const [skill, setSkill] = useState<Skill | null>(null);
   const still = useReducedMotion();
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -149,18 +153,18 @@ const HeroSection = () => {
 
       {/* Phones: the three skills sit in their own row, clear of the figure */}
       <div className="relative z-20 mt-6 flex flex-wrap justify-center gap-2 sm:hidden">
-        <Orbit to="/work" icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={0} />
-        <Orbit to="/work" icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={0} />
-        <Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={0} />
+        <Orbit onPick={setSkill} icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={0} />
+        <Orbit onPick={setSkill} icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={0} />
+        <Orbit onPick={setSkill} icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={0} />
       </div>
 
       {/* Stage: the figure has a column to itself, so nothing can ever touch it */}
       <div className="relative mx-auto mt-8 grid max-w-[84rem] grid-cols-1 justify-items-center gap-x-8 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:mt-6 lg:gap-x-12">
         <div className="relative hidden w-full flex-col items-end justify-around gap-8 py-6 sm:flex lg:items-center">
           <Float pointer={pointer} depth={8} delay={0.5} className="!static hidden w-44 lg:block xl:w-52">{workCard}</Float>
-          <Float pointer={pointer} depth={10} delay={0.8} className="!static"><Orbit to="/work" icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={14} /></Float>
+          <Float pointer={pointer} depth={10} delay={0.8} className="!static"><Orbit onPick={setSkill} icon={Search} tint="bg-[#dff27a]" title="Research" note="Understand real user needs." turn={14} /></Float>
           <Float pointer={pointer} depth={-6} delay={0.6} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(30deg)" }}><Tile src={coverVibed} /></div></Float>
-          <Float pointer={pointer} depth={10} delay={1} className="!static"><Orbit to="/work" icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={8} /></Float>
+          <Float pointer={pointer} depth={10} delay={1} className="!static"><Orbit onPick={setSkill} icon={PenTool} tint="bg-[#cbbcf6]" title="Design" note="Prototype and test ideas." turn={8} /></Float>
           <div className="hidden self-start lg:block">{proof}</div>
         </div>
 
@@ -171,7 +175,7 @@ const HeroSection = () => {
         <div className="relative hidden w-full flex-col items-start justify-around gap-8 py-6 sm:flex lg:items-center">
           <Float pointer={pointer} depth={8} delay={0.65} className="!static hidden w-44 lg:block xl:w-52">{voicesCard}</Float>
           <Float pointer={pointer} depth={-8} delay={0.75} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverDijos} /></div></Float>
-          <Float pointer={pointer} depth={10} delay={1.15} className="!static"><Orbit to="/about" icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={-12} /></Float>
+          <Float pointer={pointer} depth={10} delay={1.15} className="!static"><Orbit onPick={setSkill} icon={Zap} tint="bg-[#ffc59b]" title="Automate" note="AI workflows that save time." turn={-12} /></Float>
           <Float pointer={pointer} depth={-6} delay={0.9} className="!static w-24 md:w-32 xl:w-40"><div style={{ transform: "perspective(500px) rotateY(-30deg)" }}><Tile src={coverShooty} /></div></Float>
           <div className="hidden self-end xl:block">{note}</div>
         </div>
@@ -183,6 +187,7 @@ const HeroSection = () => {
         <div className="mx-auto mt-8 flex max-w-xl flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4 lg:mt-2 lg:max-w-[84rem] lg:justify-end"><div className="lg:hidden">{proof}</div><div className="self-end">{note}</div></div>
       </div>
       <div className="hidden pb-10 xl:block" />
+      <ProcessModal skill={skill} onDone={() => setSkill(null)} />
     </section>
   );
 };

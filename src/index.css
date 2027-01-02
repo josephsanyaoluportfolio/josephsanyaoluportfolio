@@ -179,10 +179,3 @@
     padding-right: 2rem !important;
   }
 }
-
-/* Jooi demo in full screen: nothing of the site sits over it */
-html[data-demo-full] .jooi-layer { position: static; }
-html[data-demo-full] .page-in { animation: none; transform: none; }
-html[data-demo-full] nav[data-navbar],
-html[data-demo-full] [data-goldfish],
-html[data-demo-full] footer { visibility: hidden; }

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowDown, Lightbulb, BookOpen, UserCheck, Search, Users, Route, LayoutDashboard, HeartHandshake, Workflow, Network, Smartphone, ClipboardCheck, Puzzle, TrendingUp, RefreshCw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, MonitorSmartphone, Lightbulb, BookOpen, UserCheck, Search, Users, Route, LayoutDashboard, HeartHandshake, Workflow, Network, Smartphone, ClipboardCheck, Puzzle, TrendingUp, RefreshCw } from "lucide-react";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import ViewToggle from "@/components/ViewToggle";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import { Section, Paragraphs, Tiles, Rows, Rise } from "@/components/CaseSections";
 import AmbientBackground from "@/components/AmbientBackground";
@@ -26,6 +26,7 @@ const sections = [
   { id: "jooi-ai", label: "Human-centred AI" },
   { id: "jooi-screens", label: "Calls & Chats" },
   { id: "jooi-automation", label: "Automation" },
+  { id: "jooi-demo", label: "Live Demo" },
   { id: "jooi-build", label: "Architecture" },
   { id: "jooi-testing", label: "Testing" },
   { id: "jooi-learnings", label: "Challenges" },
@@ -52,18 +53,14 @@ const Pairs = ({ items }: { items: [string, string][] }) => (
 const statusStyle = {
   Observed: "bg-[#0b7a75]/10 text-[#075e5a]",
   "Partly observed": "bg-warm/10 text-warm",
-  "To verify": "bg-muted text-muted-foreground",
 };
 
 const JooiCaseStudy = () => {
-  const [full, setFull] = useState(true);
   const [shot, setShot] = useState<number | null>(null);
   const all = getAllProjects();
   const at = all.findIndex((p) => p.slug === "jooi-ai");
   const prev = all[(at - 1 + all.length) % all.length];
   const next = all[(at + 1) % all.length];
-
-  const toDemo = () => document.getElementById("jooi-demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <main className="relative overflow-clip" style={{ background: "linear-gradient(180deg, #FCFEFD 0%, #F4FAF9 30%, #EAF5F3 70%, #FCFEFD 100%)" }}>
@@ -71,7 +68,7 @@ const JooiCaseStudy = () => {
         { color: "#0b7a75", opacity: 0.03, size: "1200px", blur: "260px", position: { top: "8%", right: "-280px" } },
         { color: "#0b7a75", opacity: 0.04, size: "1300px", blur: "280px", position: { top: "45%", left: "-320px" } },
       ]} />
-      <div className="jooi-layer relative z-10">
+      <div className="relative z-10">
         <div className="mx-auto max-w-4xl px-6 pt-12 md:pt-20">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <Link to="/work" className="mb-8 inline-flex items-center gap-2 font-sans text-sm text-muted-foreground transition-colors hover:text-link">
@@ -85,6 +82,16 @@ const JooiCaseStudy = () => {
               An AI-powered dental receptionist that answers everyday enquiries and knows when to bring in a person.
             </p>
             <div className="my-8 border-t border-border" />
+            <div className="mb-4 flex items-center gap-2">
+              <Clock size={16} className="text-muted-foreground" />
+              <div>
+                <span className="block font-sans text-xs text-muted-foreground">Timeline</span>
+                <span className="font-sans text-sm font-medium text-foreground">3 weeks</span>
+              </div>
+            </div>
+            <div className="mb-8 flex flex-wrap gap-3">
+              {["Web App (Responsive)", "AI", "Automation"].map((tag) => <span key={tag} className="font-sans text-sm text-muted-foreground">{tag}</span>)}
+            </div>
             <dl className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {[["Role", "Product Designer & Builder"], ["Type", "Independent product"], ["Platform", "Responsive web app"], ["Stage", "Launched, early testing"]].map(([t, v]) => (
                 <div key={t}>
@@ -93,13 +100,7 @@ const JooiCaseStudy = () => {
                 </div>
               ))}
             </dl>
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-3">
-              <Button type="button" onClick={toDemo} className="gap-2 rounded-full font-sans">Try the live demo <ArrowDown size={15} /></Button>
-              <div role="group" aria-label="Case study detail level" className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1">
-                <Button type="button" size="sm" variant={full ? "default" : "ghost"} aria-pressed={full} onClick={() => setFull(true)} className="h-8 px-4">Detailed</Button>
-                <Button type="button" size="sm" variant={!full ? "default" : "ghost"} aria-pressed={!full} onClick={() => setFull(false)} className="h-8 px-4">TL;DR</Button>
-              </div>
-            </div>
+            <ViewToggle label="Work project view" targetId="jooi-tldr" />
           </motion.div>
         </div>
 
@@ -108,15 +109,11 @@ const JooiCaseStudy = () => {
           <figcaption className="mt-3 text-center font-sans text-xs text-muted-foreground">Patient chat and reception desk, side by side.</figcaption>
         </figure>
 
-        <div id="jooi-demo" className="mx-auto max-w-6xl scroll-mt-24 px-3 pt-12 sm:px-6">
-          <LiveDemo />
-        </div>
-
         <div className="mx-auto max-w-6xl px-6 pt-6 lg:grid lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:gap-14">
-          {full ? <CaseStudyNav sections={sections} /> : <div />}
+          <CaseStudyNav sections={sections} />
           <div className="min-w-0 divide-y divide-border">
             <Rise className="py-10">
-              <div className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg md:p-8">
+              <div id="jooi-tldr" className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg md:p-8">
                 <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-warm">TL;DR</p>
                 <dl className="divide-y divide-border">
                   {J.jooiTldr.map(([term, text]) => (
@@ -128,9 +125,6 @@ const JooiCaseStudy = () => {
                 </dl>
               </div>
             </Rise>
-
-            {full && (
-              <>
                 <Section id="jooi-idea" icon={Lightbulb} title="The Idea" index={num("jooi-idea")}>
                   <Paragraphs lead items={[
                     "Jooi AI is my own idea. I saw an opportunity to improve how dental clinics communicate with patients and handle everyday administration.",
@@ -203,10 +197,8 @@ const JooiCaseStudy = () => {
                   <p className="mb-6 font-serif text-xl leading-relaxed text-foreground">Jooi is an administrative receptionist, not a medical professional.</p>
                   <Rows items={J.humanAi} marker="ring" />
                 </Section>
-              </>
-            )}
 
-            <Section id="jooi-screens" icon={Smartphone} title="Call Testing and Chats" index={full ? num("jooi-screens") : 1}>
+            <Section id="jooi-screens" icon={Smartphone} title="Call Testing and Chats" index={num("jooi-screens")}>
               <Label>Call picked: from ringing to talking</Label>
               <div className="grid gap-10 rounded-3xl bg-[#10233f]/[0.04] px-4 py-8 sm:grid-cols-2">
                 {J.callScreens.map((s) => <PhoneFrame key={s.step} screen={s} />)}
@@ -217,7 +209,7 @@ const JooiCaseStudy = () => {
               </div>
             </Section>
 
-            <Section id="jooi-automation" icon={Workflow} title="Automation View" index={full ? num("jooi-automation") : 2}>
+            <Section id="jooi-automation" icon={Workflow} title="Automation View" index={num("jooi-automation")}>
               <Paragraphs items={["I built these n8n workflows to show how a message can be checked, answered, escalated or stopped, with each result saved. On the n8n canvas it is titled DentAssist AI."]} />
               <div className="mt-6 space-y-6">
                 {J.n8nShots.map((s, i) => (
@@ -234,8 +226,7 @@ const JooiCaseStudy = () => {
               <ImageLightbox isOpen={shot !== null} onClose={() => setShot(null)} label={shot !== null ? J.n8nShots[shot].title : ""}>
                 {shot !== null ? <img src={J.n8nShots[shot].src} alt={J.n8nShots[shot].title} className="h-auto max-h-[85vh] w-full object-contain" /> : undefined}
               </ImageLightbox>
-              {full && (
-                <div className="mt-8 space-y-3">
+                              <div className="mt-8 space-y-3">
                   {J.workflows.map((w) => (
                     <div key={w.name} className="rounded-2xl border border-border bg-card p-5 md:p-6">
                       <h3 className="font-serif text-lg font-semibold text-foreground">{w.name}</h3>
@@ -250,19 +241,20 @@ const JooiCaseStudy = () => {
                     </div>
                   ))}
                 </div>
-              )}
+            </Section>
+                <Section id="jooi-demo" icon={MonitorSmartphone} title="Live Demo" index={num("jooi-demo")}>
+              <div className="mb-5"><Paragraphs items={["Now test it yourself. Chat as a patient, then switch to the receptionist and answer."]} /></div>
+              <LiveDemo />
             </Section>
 
-            {full && (
-              <>
-                <Section id="jooi-build" icon={Network} title="Architecture and Build" index={num("jooi-build")}>
+            <Section id="jooi-build" icon={Network} title="Architecture and Build" index={num("jooi-build")}>
                   <div className="mb-6"><Paragraphs items={["I took Jooi beyond screens and built it as a working web app with the patient and clinic sides in one place. Calls run over the internet in the browser, with no phone network involved."]} /></div>
                   <Architecture />
                 </Section>
 
                 <Section id="jooi-testing" icon={ClipboardCheck} title="Testing and Validation" index={num("jooi-testing")}>
                   <p className="mb-5 font-sans text-base leading-relaxed text-muted-foreground">
-                    Observed results below come only from captures of my own testing. Anything not captured is marked to verify.
+                    Results from my own testing of the build.
                   </p>
                   <ul className="space-y-3">
                     {J.testing.map((t) => (
@@ -289,10 +281,8 @@ const JooiCaseStudy = () => {
                     </p>
                   </div>
                 </Section>
-              </>
-            )}
 
-            <Section id="jooi-outcome" icon={TrendingUp} title="Where It Stands" index={full ? num("jooi-outcome") : 3}>
+            <Section id="jooi-outcome" icon={TrendingUp} title="Where It Stands" index={num("jooi-outcome")}>
               <div className="rounded-3xl bg-primary p-6 text-primary-foreground shadow-xl md:p-8">
                 <p className="font-sans text-lg leading-relaxed">So far: from concept to a working AI-powered dental receptionist experience.</p>
                 <p className="mt-3 font-sans text-base leading-relaxed opacity-80">
@@ -301,11 +291,9 @@ const JooiCaseStudy = () => {
               </div>
             </Section>
 
-            {full && (
-              <Section id="jooi-next" icon={RefreshCw} title="What's Next" index={num("jooi-next")}>
+                          <Section id="jooi-next" icon={RefreshCw} title="What's Next" index={num("jooi-next")}>
                 <Rows items={J.future} marker="ring" />
               </Section>
-            )}
           </div>
         </div>
 

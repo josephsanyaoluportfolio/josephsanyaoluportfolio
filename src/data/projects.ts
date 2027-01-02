@@ -35,7 +35,7 @@ export const projects: Project[] = [
     description: "An AI-powered dental receptionist that answers everyday enquiries, hands over to a person when needed and moves from chat to call.",
     featured: false,
     role: "Product Designer & Builder",
-    timeline: "Independent project",
+    timeline: "3 weeks",
     tags: ["Web App (Responsive)", "AI", "Automation"],
     // The full story lives on its own page (JooiCaseStudy)
     overview: "",

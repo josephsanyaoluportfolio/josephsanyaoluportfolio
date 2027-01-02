@@ -1,5 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useOverlay } from "@/hooks/useOverlay";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface GalleryLightboxProps {
@@ -27,18 +29,13 @@ const GalleryLightbox = ({ open, slides, title, onClose }: GalleryLightboxProps)
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [open, onClose, next, prev]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, next, prev]);
+  useOverlay(open, onClose);
 
   const touchStartX = useRef<number | null>(null);
   const onTouchStart = (e: React.TouchEvent) => {
@@ -54,7 +51,7 @@ const GalleryLightbox = ({ open, slides, title, onClose }: GalleryLightboxProps)
     touchStartX.current = null;
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -62,7 +59,7 @@ const GalleryLightbox = ({ open, slides, title, onClose }: GalleryLightboxProps)
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[120] touch-none overscroll-contain bg-black/90 flex items-center justify-center p-4"
           onClick={onClose}
         >
           <button
@@ -121,7 +118,8 @@ const GalleryLightbox = ({ open, slides, title, onClose }: GalleryLightboxProps)
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 

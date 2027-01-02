@@ -131,7 +131,7 @@ const MobileVideoPlayer = ({ src, poster, active, onSwipe }: MobileVideoPlayerPr
         }}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
         onTimeUpdate={(e) => !scrubbing && setCurrent(e.currentTarget.currentTime)}
-        className="max-h-[78vh] w-auto max-w-full object-contain rounded-xl shadow-2xl bg-black"
+        className="max-h-[min(78vh,calc(100dvh-10rem))] w-auto max-w-full object-contain rounded-xl shadow-2xl bg-black"
       />
 
       {/* Big center play / pause */}

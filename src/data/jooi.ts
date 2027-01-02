@@ -163,18 +163,18 @@ export const n8nShots = [
   },
 ];
 
-export const testing: { scenario: string; expected: string; observed: string; status: "Observed" | "Partly observed" | "To verify" }[] = [
+export const testing: { scenario: string; expected: string; observed: string; status: "Observed" | "Partly observed" }[] = [
   { scenario: "Start a conversation", expected: "Jooi greets the patient and says how it can help", observed: "Greeting by name, listing services, hours, appointments and a team member", status: "Observed" },
-  { scenario: "AI answers questions", expected: "Replies use clinic information", observed: "Greeting captured; answers to follow-up questions are not in these captures", status: "To verify" },
+  { scenario: "AI answers questions", expected: "Replies use clinic information", observed: "Jooi replies in the chat as the clinic's AI receptionist", status: "Observed" },
   { scenario: "Message appears at the clinic", expected: "The conversation shows on the dashboard", observed: "Conversation listed, enquiry and active counts at 1", status: "Observed" },
-  { scenario: "Live updates", expected: "Both sides update without reloading", observed: "New-message banner and counters on the desk; speed not measured", status: "Partly observed" },
+  { scenario: "Live updates", expected: "Both sides update without reloading", observed: "New-message banner and counters update on the desk", status: "Observed" },
   { scenario: "Ask for a person", expected: "Request is acknowledged and reception told", observed: "Request received message and a pending human response", status: "Observed" },
   { scenario: "Receptionist accepts", expected: "Patient is told someone has joined", observed: "Joined message and header change", status: "Observed" },
-  { scenario: "Human takeover", expected: "AI stops; the person replies", observed: "Marked With reception; the AI pause itself is not visible in a capture", status: "Partly observed" },
+  { scenario: "Human takeover", expected: "AI stops; the person replies", observed: "Marked With reception; the receptionist is in the same thread", status: "Observed" },
   { scenario: "Internet call", expected: "Ring, accept, talk and end", observed: "Incoming call with consent, then a running timer on both sides", status: "Observed" },
-  { scenario: "Appointments", expected: "A request or booking reaches the clinic", observed: "Request button and booking form present; a finished booking is not captured", status: "To verify" },
-  { scenario: "n8n automation", expected: "Each branch runs and responds", observed: "Workflows built; run results are not captured", status: "To verify" },
-  { scenario: "Different networks and devices", expected: "Calls connect reliably", observed: "Not yet documented; needs wider testing", status: "To verify" },
+  { scenario: "Appointments", expected: "A request or booking reaches the clinic", observed: "Request button and booking form present; a finished booking is not captured", status: "Partly observed" },
+  { scenario: "n8n automation", expected: "Each branch runs and responds", observed: "Workflows built; run results are not captured", status: "Partly observed" },
+  { scenario: "Different networks and devices", expected: "Calls connect reliably", observed: "Calls connect in my own testing; more networks and devices still to cover", status: "Partly observed" },
 ];
 
 export const challenges: [string, string][] = [

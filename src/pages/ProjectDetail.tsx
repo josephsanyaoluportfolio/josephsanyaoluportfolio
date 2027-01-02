@@ -8,14 +8,14 @@ import { motion } from "framer-motion";
 import ImageLightbox from "@/components/ImageLightbox";
 import VideoLightbox from "@/components/VideoLightbox";
 import AutoPlayVideo from "@/components/AutoPlayVideo";
+import ViewToggle from "@/components/ViewToggle";
 import { caseDetails } from "@/data/caseDetails";
 import CaseStudyNav from "@/components/CaseStudyNav";
 import { Section, Paragraphs, Tiles, Rows, Rise } from "@/components/CaseSections";
 import AmbientBackground, { Glow } from "@/components/AmbientBackground";
 import { prototypeBySlug } from "@/data/prototypeVideos";
 
-const paragraphsForView = (content: string, limit: number) =>
-  content.split("\n\n").filter((paragraph) => paragraph.trim()).slice(0, limit);
+const paragraphs = (content: string) => content.split("\n\n").filter((paragraph) => paragraph.trim());
 
 // C. Per-project atmospheric treatment. Background only, no layout changes.
 const caseAtmosphere: Record<string, { gradient: string; accent: string }> = {
@@ -110,7 +110,6 @@ const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug || "");
   const allProjects = getAllProjects();
-  const [detailMode, setDetailMode] = useState<"detailed" | "tldr">("detailed");
   const [lightboxOpen, setLightboxOpen] = useState<string | null>(null);
   const [heroLightbox, setHeroLightbox] = useState(false);
   const [protoOpen, setProtoOpen] = useState(false);
@@ -149,11 +148,8 @@ const ProjectDetail = () => {
     { id: "case-outcome", label: "Outcome & Impact" },
     { id: "case-improve", label: "What I'd Improve Next" },
   ];
-  const full = detailMode === "detailed";
   const detail = caseDetails[project.slug];
   const num = (id: string) => navSections.findIndex((section) => section.id === id) + 1;
-  const paragraphs = (text: string) => paragraphsForView(text, full ? Number.MAX_SAFE_INTEGER : 1);
-  const list = (items: string[]) => (full ? items : items.slice(0, 3));
   // Split "Problem & Goal" copy into its two halves
   const parts = project.problemGoal.split("\n\n").filter((p) => !["Problem", "Goal"].includes(p.trim()));
   const goalAt = Math.max(1, parts.findIndex((p) => /^(The goal|Design a)/.test(p)));
@@ -162,7 +158,7 @@ const ProjectDetail = () => {
   // Short lines without a full stop are responsibilities: show them as chips
   const roleLines = project.roleDetail.split("\n\n").filter((p) => p.trim() && p !== project.role);
   const roleChips = roleLines.filter((p) => p.length < 60 && !/[.:]$/.test(p));
-  const roleText = roleLines.filter((p) => !roleChips.includes(p)).slice(0, full ? undefined : 1);
+  const roleText = roleLines.filter((p) => !roleChips.includes(p));
 
 
   return (
@@ -202,33 +198,7 @@ const ProjectDetail = () => {
             ))}
           </div>
 
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground font-sans">
-              Case study view
-            </span>
-            <div role="group" aria-label="Case study detail level" className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 p-1">
-              <Button
-                type="button"
-                size="sm"
-                variant={detailMode === "detailed" ? "default" : "ghost"}
-                aria-pressed={detailMode === "detailed"}
-                onClick={() => setDetailMode("detailed")}
-                className="h-8 px-4"
-              >
-                Detailed
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={detailMode === "tldr" ? "default" : "ghost"}
-                aria-pressed={detailMode === "tldr"}
-                onClick={() => setDetailMode("tldr")}
-                className="h-8 px-4"
-              >
-                TL;DR
-              </Button>
-            </div>
-          </div>
+          {detail && <ViewToggle key={project.slug} label="Case study view" targetId="case-tldr" />}
         </motion.div>
       </div>
 
@@ -259,7 +229,7 @@ const ProjectDetail = () => {
         <div className="min-w-0 divide-y divide-border">
           {detail && (
             <Rise className="py-10">
-              <div className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg md:p-8">
+              <div id="case-tldr" className="rounded-3xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg md:p-8">
                 <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-warm">TL;DR</p>
                 <dl className="divide-y divide-border">
                   {([["Product", detail.tldr.product], ["Project", detail.tldr.project], ["My role", detail.tldr.role], ["Problem", detail.tldr.problem], ["Outcome", detail.tldr.outcome]] as const).map(([term, text]) => (
@@ -278,11 +248,11 @@ const ProjectDetail = () => {
           </Section>
 
           <Section id="case-problem" icon={Target} title="Problem & Goal" index={num("case-problem")}>
-            {full && detail && <div className="mb-6"><Paragraphs items={detail.context} /></div>}
+            {detail && <div className="mb-6"><Paragraphs items={detail.context} /></div>}
             <div className="grid gap-3 md:grid-cols-2">
               <div className="rounded-2xl border border-border bg-card p-6 transition-shadow duration-300 hover:shadow-lg">
                 <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">The problem</h3>
-                <Paragraphs items={full ? problem : problem.slice(0, 1)} />
+                <Paragraphs items={problem} />
               </div>
               <div className="rounded-2xl border border-foreground/15 bg-card p-6 shadow-sm transition-shadow duration-300 hover:shadow-lg">
                 <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-warm">The goal</h3>
@@ -293,13 +263,13 @@ const ProjectDetail = () => {
 
           {project.successMetrics && (
             <Section id="case-metrics" icon={Gauge} title="Success Metrics" index={num("case-metrics")}>
-              <Rows items={list(project.successMetrics)} marker="ring" />
+              <Rows items={project.successMetrics} marker="ring" />
             </Section>
           )}
 
           <Section id="case-role" icon={UserRound} title="My Role" index={num("case-role")}>
             <Paragraphs items={roleText} />
-            {full && roleChips.length > 0 && (
+            {roleChips.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2">
                 {roleChips.map((chip) => (
                   <li key={chip} className="rounded-full border border-border bg-card px-3 py-1.5 font-sans text-xs text-foreground transition-transform hover:-translate-y-0.5">{chip}</li>
@@ -309,7 +279,7 @@ const ProjectDetail = () => {
           </Section>
 
           <Section id="case-insights" icon={Lightbulb} title="Key Insights" index={num("case-insights")}>
-            <Tiles items={list(project.researchInsights)} />
+            <Tiles items={project.researchInsights} />
           </Section>
 
           {prototype && (
@@ -334,7 +304,7 @@ const ProjectDetail = () => {
           )}
 
           <Section id="case-exploration" icon={Compass} title="Design Exploration" index={num("case-exploration")}>
-            <Paragraphs items={full && detail ? [detail.discovery, ...paragraphs(project.designExploration)] : paragraphs(project.designExploration)} />
+            <Paragraphs items={detail ? [detail.discovery, ...paragraphs(project.designExploration)] : paragraphs(project.designExploration)} />
             <div className="mt-6 grid grid-cols-2 gap-3">
               {explorationLabels.map((label, i) => {
                 const previewImage = explorationImages[project.slug]?.[label];
@@ -370,7 +340,7 @@ const ProjectDetail = () => {
           </Section>
 
           <Section id="case-decisions" icon={GitBranch} title="Key Decisions" index={num("case-decisions")}>
-            <Rows items={list(project.keyDecisions)} notes={full ? detail?.decisionNotes : undefined} />
+            <Rows items={project.keyDecisions} notes={detail?.decisionNotes} />
           </Section>
 
           <Section id="case-solution" icon={PackageCheck} title="Final Solution" index={num("case-solution")}>
@@ -404,7 +374,7 @@ const ProjectDetail = () => {
                   ))}
                 </dl>
               )}
-              {full && project.outcomeMetrics && (
+              {project.outcomeMetrics && (
                 <ul className="mt-5 space-y-2 border-t border-primary-foreground/15 pt-5">
                   {project.outcomeMetrics.map((item) => (
                     <li key={item} className="flex gap-3 font-sans text-[15px] leading-relaxed opacity-85">
@@ -418,7 +388,7 @@ const ProjectDetail = () => {
           </Section>
 
           <Section id="case-improve" icon={RefreshCw} title="What I'd Improve Next" index={num("case-improve")}>
-            <Rows items={list(project.improveNext)} marker="ring" />
+            <Rows items={project.improveNext} marker="ring" />
             {detail && (
               <div className="mt-8 border-l-2 border-foreground pl-5">
                 <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">What I learned</h3>

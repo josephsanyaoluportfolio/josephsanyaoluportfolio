@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useOverlay } from "@/hooks/useOverlay";
 import { X } from "lucide-react";
 import MobileVideoPlayer from "./MobileVideoPlayer";
 
@@ -23,25 +25,7 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
     if (open) setIndex(0);
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevTouchAction = document.body.style.touchAction;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.touchAction = "none";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.touchAction = prevTouchAction;
-    };
-  }, [open, onClose]);
+  useOverlay(open, onClose);
 
   const go = (dir: "next" | "prev") => {
     setIndex((i) => {
@@ -52,7 +36,7 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
 
   const multi = items.length > 1;
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -60,7 +44,7 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center overscroll-contain touch-none"
+          className="fixed inset-0 z-[120] bg-black/95 flex flex-col items-center justify-center pt-16 overscroll-contain touch-none"
           onTouchStart={(e) => {
             touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
           }}
@@ -76,10 +60,9 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
         >
           <button
             onClick={onClose}
-            aria-label="Close"
-            className="absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors backdrop-blur-sm"
+            className="absolute right-3 top-3 z-20 inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-4 font-sans text-sm font-semibold text-black transition-colors hover:bg-white/85"
           >
-            <X size={20} />
+            <X size={18} /> Close
           </button>
 
           <div className="relative w-full flex-1 min-h-0 flex items-center justify-center overflow-hidden px-4">
@@ -122,7 +105,8 @@ const VideoLightbox = ({ open, items, onClose }: VideoLightboxProps) => {
           )}
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 

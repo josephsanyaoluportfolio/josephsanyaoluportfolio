@@ -1,5 +1,7 @@
 import { X, ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useOverlay } from "@/hooks/useOverlay";
 import { useState, useCallback, useRef, useEffect } from "react";
 
 interface ImageLightboxProps {
@@ -89,11 +91,13 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
     }
   }, [isOpen]);
 
-  return (
+  useOverlay(isOpen, handleClose);
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
+          className="fixed inset-0 z-[120] flex touch-none items-center justify-center overscroll-contain bg-background"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -110,7 +114,7 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
             <button onClick={handleZoomIn} className="w-9 h-9 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors">
               <ZoomIn size={16} className="text-foreground" />
             </button>
-            <button onClick={handleClose} className="w-9 h-9 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors">
+            <button onClick={handleClose} aria-label="Close" className="w-9 h-9 rounded-full bg-muted border border-border flex items-center justify-center hover:bg-muted/80 transition-colors">
               <X size={18} className="text-foreground" />
             </button>
           </div>
@@ -143,7 +147,8 @@ const ImageLightbox = ({ isOpen, onClose, label, children }: ImageLightboxProps)
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 
