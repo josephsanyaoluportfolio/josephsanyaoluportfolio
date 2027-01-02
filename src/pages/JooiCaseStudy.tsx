@@ -104,9 +104,9 @@ const JooiCaseStudy = () => {
           </motion.div>
         </div>
 
-        <figure className="mx-auto max-w-6xl px-4 sm:px-6">
-          <img src={cover} alt="Jooi AI side by side: the patient chat and the receptionist overview" className="h-auto w-full rounded-2xl border border-border shadow-xl" />
-          <figcaption className="mt-3 text-center font-sans text-xs text-muted-foreground">Patient chat and reception desk, side by side.</figcaption>
+        <figure>
+          <img src={cover} alt="Jooi AI side by side: the patient chat and the receptionist overview" className="block h-auto w-full border-y border-border" />
+          <figcaption className="mt-3 px-6 text-center font-sans text-xs text-muted-foreground">Patient chat and reception desk, side by side.</figcaption>
         </figure>
 
         <div className="mx-auto max-w-6xl px-6 pt-6 lg:grid lg:grid-cols-[13rem_minmax(0,48rem)] lg:justify-center lg:gap-14">
