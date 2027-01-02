@@ -36,14 +36,14 @@ export const CategoryChips = ({ active, onChoose }: { active: string; onChoose: 
 
 const Status = ({ status }: { status: Preview["status"] }) => {
   const locked = status === "NDA Protected";
-  const tone = status === "Launching Soon" ? "bg-[#0b7a75]" : status === "Coming Soon" ? "bg-warm" : "bg-muted-foreground";
+  const tone = status === "Launching Soon" ? "bg-[#0b7a75]" : status === "Coming Soon" || status === "Mobile App coming soon" ? "bg-warm" : "bg-muted-foreground";
   return (
     <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background px-2.5 py-1 font-sans text-[11px] font-semibold text-foreground">
       {locked ? (
         <Lock size={11} />
       ) : (
         <span className="relative flex h-2 w-2">
-          {status !== "Overview only" && <span className={`absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping ${tone}`} />}
+          <span className={`absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping ${tone}`} />
           <span className={`relative h-2 w-2 rounded-full ${tone}`} />
         </span>
       )}
@@ -55,17 +55,30 @@ const Status = ({ status }: { status: Preview["status"] }) => {
 const card = "group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-xl";
 const more = "mt-auto inline-flex items-center gap-1 font-sans text-sm font-medium text-foreground transition-all group-hover:gap-2 group-hover:text-link";
 
-const PreviewCard = ({ preview, onOpen }: { preview: Preview; onOpen: () => void }) => (
-  <button type="button" onClick={onOpen} className={card}>
+const PreviewCard = ({ preview, onOpen }: { preview: Preview; onOpen: () => void }) => {
+  const body = (
     <span className="flex flex-1 flex-col gap-3 p-6">
       <Status status={preview.status} />
       <span className="font-serif text-2xl font-semibold text-card-foreground">{preview.title}</span>
       <span className="font-sans text-xs text-muted-foreground">{preview.categories.map(labelOf).join(" · ")}</span>
       <span className="font-sans text-sm leading-relaxed text-muted-foreground">{preview.overview}</span>
-      <span className={more}>View preview <ArrowRight size={14} /></span>
+      {preview.site && (
+        <span className="block border-t border-border pt-3">
+          <span className="block font-sans text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Key features</span>
+          <span className="mt-2 flex flex-wrap gap-2">
+            {preview.features.map((f) => <span key={f} className="rounded-full bg-secondary px-2.5 py-1 font-sans text-xs text-secondary-foreground">{f}</span>)}
+          </span>
+        </span>
+      )}
+      <span className={more}>{preview.site ? "View site" : "View preview"} <ArrowRight size={14} /></span>
     </span>
-  </button>
-);
+  );
+  return preview.site ? (
+    <a href={preview.site} target="_blank" rel="noopener noreferrer" className={card}>{body}</a>
+  ) : (
+    <button type="button" onClick={onOpen} className={card}>{body}</button>
+  );
+};
 
 const PreviewDialog = ({ preview, onClose }: { preview: Preview | null; onClose: () => void }) => (
   <Dialog open={!!preview} onOpenChange={(open) => !open && onClose()}>
